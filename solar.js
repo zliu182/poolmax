@@ -5,7 +5,15 @@ function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').m
 
 var R = Math.PI / 180, SW = 28, SH = 14.64, HX = 8.4, HY = 7.32, RING = 6.4, PX0 = 18.4, PY0 = 1.3, ROOF = 46;
 var LIM = { L: [4, 12], W: [2.5, 6], tilt: [5, 45], hour: [7, 17] }, HARD = { hour: 1 }, STEP = { L: .1, W: .1, tilt: 1, hour: .25, az: 1 }, THROW = { az: .22, hour: .1 };
-var CITY = [['Sydney', -33.9], ['Perth', -31.9], ['Cape Town', -33.9], ['Barcelona', 41.4], ['Miami', 25.8]];
+/* [city, latitude, country]; the latitude sets the sun angle. Listed by country */
+var CITY = [
+['Adelaide', -34.9, 'Australia'], ['Brisbane', -27.5, 'Australia'], ['Melbourne', -37.8, 'Australia'], ['Perth', -31.9, 'Australia'], ['Sydney', -33.9, 'Australia'],
+['Calgary', 51.1, 'Canada'], ['Montreal', 45.5, 'Canada'], ['Toronto', 43.7, 'Canada'], ['Vancouver', 49.2, 'Canada'],
+['Shanghai', 31.2, 'China'], ['Marseille', 43.3, 'France'], ['Paris', 48.9, 'France'], ['Berlin', 52.5, 'Germany'], ['Athens', 38.0, 'Greece'], ['Rome', 41.9, 'Italy'], ['Tokyo', 35.7, 'Japan'], ['Kuala Lumpur', 3.1, 'Malaysia'], ['Amsterdam', 52.4, 'Netherlands'], ['Lisbon', 38.7, 'Portugal'], ['Singapore', 1.3, ''],
+['Cape Town', -33.9, 'South Africa'], ['Durban', -29.9, 'South Africa'], ['Johannesburg', -26.2, 'South Africa'],
+['Barcelona', 41.4, 'Spain'], ['Madrid', 40.4, 'Spain'], ['Bangkok', 13.8, 'Thailand'], ['Dubai', 25.1, 'UAE'], ['London', 51.5, 'UK'],
+['Houston', 29.8, 'USA'], ['Los Angeles', 34.1, 'USA'], ['Miami', 25.8, 'USA'], ['Orlando', 28.5, 'USA'], ['Phoenix', 33.4, 'USA']];
+var HOME = CITY.findIndex((c) => c[0] === 'Sydney'), place = (c) => c[2] ? c[0] + ', ' + c[2] : c[0];
 var DIR = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'];
 /* sizes, codes and share of the pool surface from the 2026 catalogue; it gives no share for EPDM, so that uses SPASA's 80% */
 var PANELS = [['Ezy', 2, 1, '00142'], ['Ezy', 3, 1, '00146'], ['Ezy', 4, 1, '00148'], ['Maxi', 1.6, .7, '00164'], ['Maxi', 2, .7, '00186'], ['Maxi', 2, 1, '00200'], ['EPDM', 3, .38, '00152'], ['EPDM', 6, .38, '00154'], ['EPDM', 3, .72, '00156'], ['EPDM', 6, .72, '00158']];
@@ -22,7 +30,7 @@ function best(lat) { var b = 0, t; for (t = 0; t <= 60; t += 3) b = Math.max(b, 
 function sunAz(lat, h) { var s = sunVec(lat, h); return Math.atan2(s[0], s[1]) / R; }
 function hull(p) { var s = p.slice().sort((x, y) => x[0] - y[0] || x[1] - y[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = (l) => { var h = []; l.forEach((q) => { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); }); h.pop(); return h; }; return half(s).concat(half(s.slice().reverse())); }
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { L: 9.2, W: 4.6, city: 0, panel: 2, az: 38, tilt: 22, hour: 10, w: 1440, copied: 0 }; this.anim = {}; this.heroRef = (el) => { this.hero = el; }; this.planRef = (el) => { this.plan = el; }; this.quoteRef = (el) => { this.quote = el; }; this.houseRef = (el) => { this.houseEl = el; }; }
+constructor(props) { super(props); this.state = { L: 9.2, W: 4.6, city: HOME, panel: 2, az: 38, tilt: 22, hour: 10, w: 1440, copied: 0 }; this.anim = {}; this.heroRef = (el) => { this.hero = el; }; this.planRef = (el) => { this.plan = el; }; this.quoteRef = (el) => { this.quote = el; }; this.houseRef = (el) => { this.houseEl = el; }; }
 componentDidMount() { this.fit = () => { var w = document.documentElement.clientWidth; if (w !== this.state.w) this.setState({ w: w }); }; this.fit(); window.addEventListener('resize', this.fit); if (!calm() && !this.resumed) { this.state.hour = 7; this.spring('hour', 10, 0, 5); } }
 componentWillUnmount() { window.removeEventListener('resize', this.fit); if (this.stop) this.stop(); Object.keys(this.anim).forEach((k) => cancelAnimationFrame(this.anim[k].id)); clearTimeout(this.tm); }
 fromShared() { this.state.L = Math.round(SHARED.L * 10) / 10; this.state.W = Math.round(SHARED.W * 10) / 10; }
@@ -87,7 +95,7 @@ var B = best(lat), panel = PANELS[s.panel], share = SHARE[panel[0]], needAt = (a
 var hw = 4.6 * Math.cos(t * R), rise = 4.6 * Math.sin(t * R), H = 2.7, a = az * R, lit = (n) => .36 + .64 * Math.max(0, dot(n, sun)) * Math.min(1, I / .75 + .15), front = norm(az, t), back = norm(az + 180, t);
 var P = (x, y, z) => [Math.cos(a) * x + Math.sin(a) * y, -Math.sin(a) * x + Math.cos(a) * y, z], sh = Math.min(3, 1 / Math.max(.1, sun[2])), cast = (p) => [HX + p[0] - sun[0] * p[2] * sh, HY - p[1] + sun[1] * p[2] * sh];
 var pts = []; [[-5, -hw], [5, -hw], [5, hw], [-5, hw]].forEach((q) => { pts.push(cast(P(q[0], q[1], 0)), cast(P(q[0], q[1], H))); }); pts.push(cast(P(5, 0, H + rise)), cast(P(-5, 0, H + rise)));
-var arc = '', tick = '', q, az1; for (i = 7; i <= 17.01; i += .2) { q = sunAz(lat, i) * R; arc += (arc ? 'L' : 'M') + (HX + RING * Math.sin(q)).toFixed(2) + ' ' + (HY - RING * Math.cos(q)).toFixed(2); }
+var arc = '', tick = '', q, az1; for (i = 7; i <= 17.001; i += .02) { q = sunAz(lat, i) * R; arc += (arc ? 'L' : 'M') + (HX + RING * Math.sin(q)).toFixed(2) + ' ' + (HY - RING * Math.cos(q)).toFixed(2); }
 for (i = 7; i <= 17; i++) { q = sunAz(lat, i) * R; tick += 'M' + (HX + (RING - .16) * Math.sin(q)).toFixed(2) + ' ' + (HY - (RING - .16) * Math.cos(q)).toFixed(2) + 'L' + (HX + (RING + .16) * Math.sin(q)).toFixed(2) + ' ' + (HY - (RING + .16) * Math.cos(q)).toFixed(2); }
 az1 = sunAz(lat, s.hour) * R;
 var frac = Math.min(1, need / (ROOF * .92)), cw = 9.6 * frac, mm = Math.round(s.hour * 60 / 5) * 5, clock = Math.floor(mm / 60) + ':' + (mm % 60 < 10 ? '0' : '') + mm % 60;
@@ -95,7 +103,7 @@ var slope = (top) => abs + 'left: 0; width: 100%; height: 50%; ' + (top ? 'top: 
 var gs = ph ? 52 : 60, grip = abs + 'width: ' + gs + 'px; height: ' + gs + 'px; left: ' + -gs / 2 + 'px; top: ' + -gs / 2 + 'px; border-radius: 50%; display: grid; place-items: center; touch-action: none; box-shadow: 0 5px 18px rgba(10,20,30,.4); ';
 var f = clamp(s.hour, 7, 17) - 7, f0 = Math.min(10, Math.floor(f + 1e-6)), fr = f - f0, all = DIR.map((z, n) => needAt(n * 45)), top = Math.max.apply(null, all.concat(need)), trackL = ph ? 54 : v.noteW + 90, trackW = s.w - trackL - (ph ? 54 : v.pad + 40);
 var count = Math.ceil(need / (panel[1] * panel[2]) - 1e-6), size = (q) => q[1] + ' × ' + q[2] + ' m', unit = (panel[0] === 'EPDM' ? 'strip' : 'panel') + (count === 1 ? '' : 's');
-var spec = count + ' ' + KIND[panel[0]] + (count === 1 ? '' : 's') + ', ' + size(panel) + ' (model ' + panel[3] + '), about ' + n0 + ' m² of solar collector for a ' + L.toFixed(1) + ' x ' + W.toFixed(1) + ' m pool near ' + CITY[s.city][0] + ', on a ' + Math.round(t) + '° roof facing ' + DIR[face].toLowerCase() + '.', body = 'Hello,\n\nPlease quote for this:\n' + spec + '\n\nFree roof area: \nRoof material: \n';
+var spec = count + ' ' + KIND[panel[0]] + (count === 1 ? '' : 's') + ', ' + size(panel) + ' (model ' + panel[3] + '), about ' + n0 + ' m² of solar collector for a ' + L.toFixed(1) + ' x ' + W.toFixed(1) + ' m pool near ' + place(CITY[s.city]) + ', on a ' + Math.round(t) + '° roof facing ' + DIR[face].toLowerCase() + '.', body = 'Hello,\n\nPlease quote for this:\n' + spec + '\n\nFree roof area: \nRoof material: \n';
 /* the comparison uses the chosen size for its own type, and the largest size for the other */
 var forType = (type, n) => { var q = panel[0] === type ? panel : PANELS[n], area = pool * SHARE[type] / (day(lat, az, t) / B); return Math.ceil(area / (q[1] * q[2]) - 1e-6) + ' panels of ' + size(q) + ', about ' + Math.round(area) + ' m²'; };
 var choose = (type, n) => () => { if (PANELS[this.state.panel][0] !== type) this.setState({ panel: n }); this.goTo(this.plan); };
@@ -115,7 +123,7 @@ turnAt: abs + 'left: ' + px(-Math.sin(a) * (hw + .3)) + '; top: ' + px(Math.cos(
 gripDark: grip + 'background: ' + ink, gripSun: grip + 'background: #FFCB52; color: ' + ink + '; font-weight: 600; font-size: 18px', upright: ph ? 'transform: rotate(-90deg)' : '', curS: ph ? 'nesw-resize' : 'nwse-resize',
 dragHouse: (e) => this.dragHouse(e), dragSun: (e) => this.dragSun(e, ph), dragSize: (e) => this.sizeGrab(e, g),
 steps: [['Roof pitch', 'tilt', Math.round(t) + '°', 1, '1° less', '1° more'], ['Pool length', 'L', L.toFixed(1) + ' m', .1, '10 cm less', '10 cm more'], ['Pool width', 'W', W.toFixed(1) + ' m', .1, '10 cm less', '10 cm more']].map((z) => ({ name: z[0], val: z[2], less: z[0] + ', ' + z[4], more: z[0] + ', ' + z[5], down: () => this.bump(z[1], -z[3]), up: () => this.bump(z[1], z[3]) })),
-boxSel: 'height: 48px; padding: 0 12px; border: 0; border-radius: 0; background: #E4EAEC; color: ' + ink + '; font: 400 20px/1 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums; cursor: pointer', city: s.city, cityName: CITY[s.city][0], cities: CITY.map((z, n) => ({ v: String(n), t: z[0] })), setCity: (e) => this.pickCity(+e.target.value),
+boxSel: 'height: 48px; padding: 0 12px; border: 0; border-radius: 0; background: #E4EAEC; color: ' + ink + '; font: 400 20px/1 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums; cursor: pointer', city: s.city, cityName: CITY[s.city][0], cities: CITY.map((z, n) => ({ v: String(n), t: place(z) })), setCity: (e) => this.pickCity(+e.target.value),
 need: n0, count: count, unit: unit, code: panel[3], panelIx: String(s.panel), panelOpts: PANELS.map((z, n) => ({ v: String(n), t: KIND[z[0]] + ', ' + size(z) })), quoteOpts: PANELS.map((z, n) => ({ v: String(n), t: KIND[z[0]] + (n === s.panel && count === 1 ? '' : 's') + ', ' + size(z) })), setPanel: (e) => this.setState({ panel: +e.target.value }),
 tilt: Math.round(t), verdict: (panel[0] === 'EPDM' ? 'For EPDM strips we use the general rule of 80% of the pool surface. ' : 'In full sun, ' + panel[0] + ' panels should cover ' + Math.round(share * 100) + '% of the pool surface. ') + (need > ROOF * .92 ? 'This roof face catches ' + pct + '% of the best possible sun. Only about 42 m² fits on this slope, so plan for a second one.' : 'This roof face catches ' + pct + '% of the best possible sun. The figure assumes a clear day in March or September, with no shade.'),
 pairCols: ph ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))', cmpRow: 'display: grid; grid-template-columns: ' + (ph ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 3fr) minmax(0, 5fr) minmax(0, 5fr)') + '; gap: 2px 24px; padding: 14px 0', cmpHead: ph ? 'grid-column: 1 / -1' : '',
