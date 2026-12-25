@@ -51,7 +51,7 @@ class DCLogic {
   var root, live, name, kept = {};
   function show(next, saved) {
     if (live) { kept[name] = Object.assign({}, live.state); live.redraw = null; if (live.componentWillUnmount) live.componentWillUnmount(); }
-    name = next; root.textContent = '';
+    name = next; root.textContent = ''; root.removeAttribute('data-static');
     document.title = document.getElementById('view-' + name).dataset.title;
     var parts = [...document.getElementById('view-' + name).content.childNodes].map(build).filter(Boolean);
     live = new VIEWS[name]({});

@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;400;500;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#FFFFFF}
@@ -41,6 +42,14 @@ select option{font-size:18px;color:#1B2430}
 .bar{transition:width 260ms cubic-bezier(.23,1,.32,1),left 260ms cubic-bezier(.23,1,.32,1)}
 .house{cursor:grab}.house:active{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.obj,.bar{transition:opacity 160ms ease-out;scale:1!important}}
+/* Questions and answers above the quote request */
+.faq details{border-top:1px solid #C9D4D9}
+.faq details:last-child{border-bottom:1px solid #C9D4D9}
+.faq summary{padding:14px 0;font-weight:600;cursor:pointer}
+.faq summary:focus-visible{outline:3px solid #0B6470;outline-offset:3px}
+.faq p{margin:0 0 18px;max-width:36em}
+/* The build writes each page's words into #root; keep them out of sight until the script draws the real page */
+.js #root[data-static]{visibility:hidden}
 /* Quote request at the foot of each page */
 .quote{padding-top:36px;padding-bottom:36px}
 .order{display:grid;grid-template-columns:380px minmax(0,640px);gap:20px 48px;align-items:center}
@@ -68,8 +77,7 @@ select option{font-size:18px;color:#1B2430}
 </style>
 </head>
 <body>
-<div id="root"></div>
-<noscript>Poolmax makes automatic pool covers, solar pool heating and salt chlorinators. For a quote, email monica@poolmaxpool.com or call +86 136 1281 8132.</noscript>
+<div id="root"></div><!--/root-->
 <template id="view-covers" data-title="Automatic Slatted Pool Covers Made to Size | Poolmax" data-description="Poolmax makes automatic slatted pool covers for pools up to 7 × 20 m. Set the pool size, roll position and slat colour, then ask for a trade quote.">
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
@@ -191,6 +199,18 @@ select option{font-size:18px;color:#1B2430}
 </dl>
 </section>
 
+<section class="faq" aria-label="Common questions" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
+<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Common questions</h2>
+<div>
+<details><summary>Which pool shapes can one cover fit?</summary><p>Rectangular, Roman-end, cut-corner and tapered pools. A cover starts at a straight end and can only get narrower from there. For an oval or freeform pool, send us the plan.</p></details>
+<details><summary>Where can the roll go?</summary><p>Under water behind a low wall (model 19200), on the deck (18100), inside a bench (18200), inside a bench that slides on rails (18300), in a lidded pit beside the pool (19100), under a steel lid in the pool floor (19300) or inside an underwater bench (19400).</p></details>
+<details><summary>Can a slatted cover be added to an existing pool?</summary><p>Yes. The above-ground model 18100 stands on the deck at one end of the pool and needs little or no masonry. A submerged cover suits new builds and pools under renovation.</p></details>
+<details><summary>What are the slats made of, and which colours are there?</summary><p>The slats are hollow polycarbonate, 14 mm thick. The colours are solar blue/black, solar clear black, clear blue, crystal, ivory, beige, light blue and grey. The two solar slats have a black layer that takes in sun to warm the water.</p></details>
+<details><summary>What is the warranty on a Poolmax cover?</summary><p>Three years on the slats and the motor.</p></details>
+<details><summary>How do I ask for a quote?</summary><p>Set your pool size, roll position and slat colour on this page, then send the request by email or WhatsApp. Add your country and a photo of the pool.</p></details>
+</div>
+</section>
+
 <section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
 <div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
 <div class="order">
@@ -288,6 +308,18 @@ select option{font-size:18px;color:#1B2430}
 <div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><img src="img/solar.webp" alt="Black solar collectors on the roof of a brick house, with the pool in front" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
 <dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
 </section>
+<section class="faq" aria-label="Common questions" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
+<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Common questions</h2>
+<div>
+<details><summary>How does solar pool heating work?</summary><p>The filter pump sends pool water through black tubes on the roof. The sun heats the water on the way, and it flows back into the pool warmer.</p></details>
+<details><summary>Which solar collectors does Poolmax make?</summary><p>Three kinds. Ezy panels are polypropylene, 1 m wide and 2, 3 or 4 m long. Maxi panels sit under toughened glass and measure 1.6 × 0.7, 2 × 0.7 or 2 × 1 m. EPDM strips are flexible rubber, 0.38 or 0.72 m wide and 3 or 6 m long.</p></details>
+<details><summary>What is the difference between Ezy and Maxi panels?</summary><p>An Ezy panel is one piece of black polypropylene, open to the air. It is light but covers more of the roof. A Maxi panel has toughened glass and insulation that help it hold on to heat. It is much heavier but needs less roof area.</p></details>
+<details><summary>How many panels does my pool need?</summary><p>It depends on the pool size, the type of collector, which way the roof faces, its pitch and where you are. The planner on this page gives an estimate, and we confirm the number in your quote. Cooler climates may need more panels.</p></details>
+<details><summary>Which way should the roof face?</summary><p>A roof facing the equator usually gets the most sun: north in the southern hemisphere and south in the northern hemisphere. The planner compares all eight directions for your city.</p></details>
+<details><summary>How do I ask for a quote?</summary><p>Set your pool size, city, roof and collector on this page, then send the request by email or WhatsApp. Add a photo of the roof.</p></details>
+</div>
+</section>
+
 <section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
 <div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
 <div class="order">
@@ -362,6 +394,18 @@ select option{font-size:18px;color:#1B2430}
 <div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><p style="margin: 28px 0 0; max-width: 30em">The daily dose starts from 4 g of chlorine for every 1,000 litres and is raised to 1.5 or 2 times that for heavier use. This is the <a href="https://www.poolspanews.com/?p=15150">Pool &amp; Spa News</a> sizing rule.</p><img src="img/chlor.webp" alt="Racks of chlorinator control units powered on in rows" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
 <dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
 </section>
+<section class="faq" aria-label="Common questions" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
+<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Common questions</h2>
+<div>
+<details><summary>What does a salt chlorinator do?</summary><p>Pool water with a little salt in it flows between metal plates. A low current turns the salt into chlorine, which cleans the water. Afterwards the chlorine turns back into salt.</p></details>
+<details><summary>Which chlorinator models does Poolmax make?</summary><p>X5CL, X10CL, X15CL, X20CL, X30CL and X50CL. The number is the grams of chlorine the unit makes in an hour.</p></details>
+<details><summary>Can a chlorinator also control solar pool heating?</summary><p>Yes. The CLS models add a solar pump controller and show the water temperature.</p></details>
+<details><summary>What does the control box do?</summary><p>It has two pump timers, a light timer, adjustable output and a self-cleaning cell. It stops if the pump runs dry.</p></details>
+<details><summary>What power supply does it use?</summary><p>230 V or 110 V, with a 12 V 100 W supply for pool lights.</p></details>
+<details><summary>How do I choose a model?</summary><p>It depends on how much water the pool holds, how it is used and how long the pump runs each day. Set these on this page for an estimate, then send the request by email or WhatsApp with your country.</p></details>
+</div>
+</section>
+
 <section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
 <div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
 <div class="order">
