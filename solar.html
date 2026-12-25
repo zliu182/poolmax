@@ -41,6 +41,25 @@ select option{font-size:18px;color:#1B2430}
 .bar{transition:width 260ms cubic-bezier(.23,1,.32,1),left 260ms cubic-bezier(.23,1,.32,1)}
 .house{cursor:grab}.house:active{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.obj,.bar{transition:opacity 160ms ease-out;scale:1!important}}
+/* Quote request at the foot of each page */
+.quote{padding-top:36px;padding-bottom:36px}
+.order{display:grid;grid-template-columns:380px minmax(0,640px);gap:20px 48px;align-items:center}
+.plan{margin:0;min-width:0}
+.plan figcaption{margin-top:10px;font-size:17px}
+.sum h2{margin:0 0 10px;font-weight:600;font-size:22px;line-height:1.2}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
+.fields label{display:block;min-width:0;font-size:16px;color:#4A5563}
+.fields .full{grid-column:span 2}
+.fields select{display:block;width:100%;height:34px;padding:0 2px;border:0;border-bottom:1px solid #8FA3AC;border-radius:0;background:transparent;color:#0B5560;font:400 20px/1 Ysabeau,Optima,sans-serif;font-variant-numeric:lining-nums;cursor:pointer}
+.extra{margin:12px 0 0;font-size:18px;line-height:1.4}
+@media (max-width:1079px){.order{grid-template-columns:320px minmax(0,1fr);column-gap:32px}}
+@media (max-width:759px){.order{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields .full{grid-column:1/-1}}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.send>*{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0 18px;border:0;background:#1B2430;color:#FFFFFF;font:600 18px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
+.send>a:hover{color:#FFFFFF}
+.send>button{background:#FFFFFF;color:#1B2430}
+.quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
+@media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
 </style>
 </head>
 <body>
@@ -168,16 +187,25 @@ select option{font-size:18px;color:#1B2430}
 </section>
 
 <section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
-<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gapS}}px {{pad}}px; display: grid; grid-template-columns: {{quoteCols}}; gap: 40px {{colGap}}px; align-items: center">
-<div style="min-width: 0">
-<div style="font-weight: 300; font-size: {{qSize}}px; line-height: 1.32; letter-spacing: -.022em">Our pool is <select aria-label="Shape" value="{{shape}}" onChange="{{setShape}}" style="{{sel}}"><sc-for list="{{shapeOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>, <select aria-label="Length" value="{{Lt}}" onChange="{{setL}}" style="{{sel}}"><sc-for list="{{Ls}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> by <select aria-label="Width" value="{{Wt}}" onChange="{{setW}}" style="{{sel}}"><sc-for list="{{Ws}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>. Please price a cover in <select aria-label="Slat colour" value="{{colIx}}" onChange="{{setCol}}" style="{{sel}}"><sc-for list="{{colOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> slats, with the roll <select aria-label="Roll position" value="{{mech}}" onChange="{{setMech}}" style="{{sel}}"><sc-for list="{{mechOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px">
-<a class="press solid" href="{{mail}}" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Send on WhatsApp</a>
-<button type="button" class="press solid" onClick="{{copy}}" style="{{btn2}}">{{copyLabel}}</button>
+<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
+<div class="order">
+<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"><div style="{{mini.slats}}"></div></div></div></div><figcaption>{{caption}}</figcaption></figure>
+<div class="sum">
+<h2>Your quote request</h2>
+<div class="fields">
+<label>Shape<select value="{{shape}}" onChange="{{setShape}}"><sc-for list="{{shapeOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Slat colour<select value="{{colIx}}" onChange="{{setCol}}"><sc-for list="{{colOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="full">Roll position<select value="{{mech}}" onChange="{{setMech}}"><sc-for list="{{mechOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 </div>
-<p style="margin: 18px 0 0; max-width: 34em">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. Add your country and a photo of the pool before you send it.</p>
+<div class="send">
+<a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a>
+<button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button>
 </div>
-<div aria-hidden="true" style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"><div style="{{mini.slats}}"></div></div></div>
+<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. Add your country and a photo of the pool before you send it.</p>
+</div>
+</div>
 </div>
 </section>
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, terrace and cutaway pictures are renderings. The small installation pictures come from Poolmax.</footer>
@@ -254,11 +282,26 @@ select option{font-size:18px;color:#1B2430}
 <div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><img src="img/solar.webp" alt="Black solar collectors on the roof of a brick house, with the pool in front" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
 <dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
 </section>
-<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gapS}}px {{pad}}px">
-<div style="max-width: 24em; font-weight: 300; font-size: {{qSize}}px; line-height: 1.32; letter-spacing: -.022em">Our pool is <select aria-label="Length" value="{{Lt}}" onChange="{{setL}}" style="{{sel}}"><sc-for list="{{Ls}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> by <select aria-label="Width" value="{{Wt}}" onChange="{{setW}}" style="{{sel}}"><sc-for list="{{Ws}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>, near <select aria-label="City" value="{{city}}" onChange="{{setCity}}" style="{{sel}}"><sc-for list="{{cities}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>. The roof faces <select aria-label="Roof faces" value="{{faceIx}}" onChange="{{setFace}}" style="{{sel}}"><sc-for list="{{faceOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> at {{tilt}}°. Please price {{count}} <select aria-label="Collector" value="{{panelIx}}" onChange="{{setPanel}}" style="{{sel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> for this roof.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px"><a class="press solid" href="{{mail}}" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}" style="{{btn2}}">{{copyLabel}}</button></div>
-<p style="margin: 18px 0 0; max-width: 34em">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
-</div></section>
+<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
+<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
+<div class="order">
+<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"></div></div></div><figcaption>{{caption}}</figcaption></figure>
+<div class="sum">
+<h2>Your quote request</h2>
+<div class="fields">
+<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>City<select value="{{city}}" onChange="{{setCity}}"><sc-for list="{{cities}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Roof faces<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="full">Collector<select value="{{panelIx}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+</div>
+<p class="extra">Quantity: {{count}}. Roof pitch: {{tilt}}°.</p>
+<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
+</div>
+</div>
+</div>
+</section>
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, roof and terrace pictures are renderings. The brick house and panel pictures come from Poolmax.</footer>
 </div>
 </template>
@@ -313,18 +356,33 @@ select option{font-size:18px;color:#1B2430}
 <div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><p style="margin: 28px 0 0; max-width: 30em">The daily dose starts from 4 g of chlorine for every 1,000 litres and is raised to 1.5 or 2 times that for heavier use. This is the <a href="https://www.poolspanews.com/?p=15150">Pool &amp; Spa News</a> sizing rule.</p><img src="img/chlor.webp" alt="Racks of chlorinator control units powered on in rows" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
 <dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
 </section>
-<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gapS}}px {{pad}}px">
-<div style="max-width: 24em; font-weight: 300; font-size: {{qSize}}px; line-height: 1.32; letter-spacing: -.022em">Our pool is <select aria-label="Length" value="{{Lt}}" onChange="{{setL}}" style="{{sel}}"><sc-for list="{{Ls}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> by <select aria-label="Width" value="{{Wt}}" onChange="{{setW}}" style="{{sel}}"><sc-for list="{{Ws}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>, <select aria-label="Average depth" value="{{Dt}}" onChange="{{setD}}" style="{{sel}}"><sc-for list="{{Ds}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> deep on average{{why}}. Please price <select aria-label="Model" value="{{cell}}" onChange="{{setCell}}" style="{{sel}}"><sc-for list="{{cellOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select> with <select aria-label="Control box" value="{{solar}}" onChange="{{setCtrl}}" style="{{sel}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select>{{run}}.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px"><a class="press solid" href="{{mail}}" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}" style="{{btn2}}">{{copyLabel}}</button></div>
-<p style="margin: 18px 0 0; max-width: 34em">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
-</div></section>
+<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
+<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
+<div class="order">
+<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"></div></div></div><figcaption>{{caption}}</figcaption></figure>
+<div class="sum">
+<h2>Your quote request</h2>
+<div class="fields">
+<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Average depth<select value="{{Dt}}" onChange="{{setD}}"><sc-for list="{{Ds}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Model<select value="{{cell}}" onChange="{{setCell}}"><sc-for list="{{cellOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="full">Control box<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+</div>
+<p class="extra">{{use}}</p>
+<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
+</div>
+</div>
+</div>
+</section>
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>Pool, salt and terrace pictures are renderings. The picture of the control units comes from Poolmax.</footer>
 </div>
 </template>
-<script src="app.js?v=c83bc981"></script>
-<script src="covers.js?v=c83bc981"></script>
-<script src="solar.js?v=c83bc981"></script>
-<script src="salt.js?v=c83bc981"></script>
+<script src="app.js?v=82bd3061"></script>
+<script src="covers.js?v=82bd3061"></script>
+<script src="solar.js?v=82bd3061"></script>
+<script src="salt.js?v=82bd3061"></script>
 <script>startSite();</script>
 </body>
 </html>
