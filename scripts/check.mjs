@@ -47,6 +47,15 @@ for (const view of VIEWS) {
     { encoding: 'utf8', timeout: 60000, maxBuffer: 1 << 26 });
   if (run.error || run.status !== 0) { errors.push(`${view}: browser did not finish (${run.error?.message || `exit ${run.status}`})`); continue; }
   if (!/<div id="root">\s*<\w/.test(run.stdout)) errors.push(`${view}: page is blank`);
+  if (/<div id="root"[^>]*data-static/.test(run.stdout)) errors.push(`${view}: the script did not draw the page`);
+  // What a search engine reads before any script runs: this product's words and facts only.
+  const raw = readFileSync(`dist/${PAGES[view]}`, 'utf8');
+  if (raw.includes('{{')) errors.push(`${view}: HTML still holds {{...}} codes`);
+  if ((raw.match(/<h1/g) || []).length !== 1) errors.push(`${view}: HTML needs exactly one main heading`);
+  try {
+    const graph = JSON.parse(raw.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    if (!graph.find((g) => g['@type'] === 'FAQPage').mainEntity.length) errors.push(`${view}: no questions in the structured data`);
+  } catch { errors.push(`${view}: structured data is missing or broken`); }
   const title = readFileSync(`dist/${PAGES[view]}`, 'utf8').match(/<title>([^<]*)/)?.[1];
   if (!title || titles.has(title)) errors.push(`${view}: needs its own search title`);
   titles.add(title);
