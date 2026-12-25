@@ -203,6 +203,20 @@ select option{font-size:18px;color:#1B2430}
 <p style="margin: 28px 0 0; max-width: 32em">Water enters the wide pipe at the bottom, rises through the thin tubes and picks up heat on the way.</p>
 <p style="margin: 16px 0 0; max-width: 32em">Plan for Ezy panels on 70% of the pool surface, or glazed Maxi panels on 30%. The general rule from <a href="https://spasa.com.au/pool-and-spa-owners/faqs-tips-and-tricks/solar-pool-heating">SPASA Australia</a> is at least 80%, so add panels if you want a margin. A roof that gets less sun needs more.</p></div>
 </section>
+<section aria-label="Ezy and Maxi panels compared" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px; padding-bottom: 34px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Ezy or Maxi?</h2><p style="margin: 0; max-width: 27em">Ezy is light but covers more of the roof. Maxi is much heavier, but needs less than half the area.</p></div>
+<div style="display: grid; grid-template-columns: {{pairCols}}; gap: 44px 40px">
+<sc-for list="{{pair}}" as="q"><div style="min-width: 0"><img src="{{q.img}}" alt="{{q.alt}}" width="1000" height="600" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover"><h3 style="margin: 22px 0 6px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">{{q.name}}</h3><p style="margin: 0 0 18px; max-width: 30em">{{q.text}}</p><button type="button" class="press solid" onClick="{{q.pick}}" style="{{btn}}">{{q.label}}</button></div></sc-for>
+</div>
+<div role="table" aria-label="Ezy and Maxi panel details" style="margin-top: 48px">
+<div role="row" style="{{cmpRow}}; font-weight: 600"><span role="columnheader" aria-label="Detail" style="{{cmpHead}}"></span><span role="columnheader">Ezy</span><span role="columnheader">Maxi</span></div>
+<sc-for list="{{compare}}" as="r"><div role="row" style="{{cmpRow}}; border-top: 1px solid #C3CDD1"><span role="rowheader" style="{{cmpHead}}; font-weight: 600">{{r.k}}</span><span role="cell">{{r.a}}</span><span role="cell">{{r.b}}</span></div></sc-for>
+</div>
+<div style="margin-top: {{gapS}}px; display: grid; grid-template-columns: {{pairCols}}; gap: 30px 40px; align-items: center">
+<div style="position: relative; min-width: 0"><img src="img/maxi-layers.webp" alt="Maxi panel cut open to show the glass, tubes, insulation and tray. It is 2 m long and 1 m wide" width="860" height="632" loading="lazy" style="display: block; width: 100%; height: auto"><svg viewBox="0 0 860 632" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="713" cy="436" r="22" fill="#1B2430"></circle><text x="713" y="446" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">1</text><circle cx="660" cy="606" r="22" fill="#1B2430"></circle><text x="660" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">2</text><circle cx="565" cy="606" r="22" fill="#1B2430"></circle><text x="565" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">3</text><circle cx="486" cy="606" r="22" fill="#1B2430"></circle><text x="486" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">4</text><circle cx="740" cy="288" r="22" fill="#1B2430"></circle><text x="740" y="298" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">5</text><circle cx="40" cy="186" r="22" fill="#1B2430"></circle><text x="40" y="196" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">6</text><circle cx="232" cy="121" r="22" fill="#1B2430"></circle><text x="232" y="131" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">7</text></svg></div>
+<div style="min-width: 0"><h3 style="margin: 0 0 14px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">Inside a Maxi panel</h3><ol style="margin: 0; padding-left: 1.4em; max-width: 30em"><li style="padding: 4px 0 4px 6px">Toughened glass lets the sun in and keeps the wind off.</li><li style="padding: 4px 0 4px 6px">Silicone rubber tubes carry the pool water and take up the heat.</li><li style="padding: 4px 0 4px 6px">Insulation slows heat loss through the back.</li><li style="padding: 4px 0 4px 6px">A tray closes the panel underneath.</li><li style="padding: 4px 0 4px 6px">An aluminium frame holds it all together.</li><li style="padding: 4px 0 4px 6px">PPR header pipes bring the water in and out.</li><li style="padding: 4px 0 4px 6px">PPR swivel unions join one panel to the next.</li></ol></div>
+</div>
+</section>
 <div style="position: relative">
 <section ref="{{planRef}}" aria-label="Your house from above">
 <div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Turn the house to match yours</h2><p style="margin: 0; max-width: 27em">North is up. Turn the roof, move the sun along its path, and pull the pool to size.</p></div>
@@ -245,7 +259,7 @@ select option{font-size:18px;color:#1B2430}
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px"><a class="press solid" href="{{mail}}" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener" style="{{btn}}; display: inline-flex; align-items: center; text-decoration: none">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}" style="{{btn2}}">{{copyLabel}}</button></div>
 <p style="margin: 18px 0 0; max-width: 34em">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
 </div></section>
-<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, roof and terrace pictures are renderings. The brick house picture comes from Poolmax.</footer>
+<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, roof and terrace pictures are renderings. The brick house and panel pictures come from Poolmax.</footer>
 </div>
 </template>
 <template id="view-salt" data-title="Salt Water Pool Chlorinators, 5 to 50 g/h | Poolmax" data-description="Salt chlorinators for pools up to 100 m³, with pump and light timers and optional solar heating control. Find the right model, then ask for a trade quote.">
@@ -307,10 +321,10 @@ select option{font-size:18px;color:#1B2430}
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>Pool, salt and terrace pictures are renderings. The picture of the control units comes from Poolmax.</footer>
 </div>
 </template>
-<script src="app.js?v=d4bd4e82"></script>
-<script src="covers.js?v=d4bd4e82"></script>
-<script src="solar.js?v=d4bd4e82"></script>
-<script src="salt.js?v=d4bd4e82"></script>
+<script src="app.js?v=c83bc981"></script>
+<script src="covers.js?v=c83bc981"></script>
+<script src="solar.js?v=c83bc981"></script>
+<script src="salt.js?v=c83bc981"></script>
 <script>startSite();</script>
 </body>
 </html>
