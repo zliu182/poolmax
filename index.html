@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300;400;500;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#FFFFFF}
@@ -41,6 +42,14 @@ select option{font-size:18px;color:#1B2430}
 .bar{transition:width 260ms cubic-bezier(.23,1,.32,1),left 260ms cubic-bezier(.23,1,.32,1)}
 .house{cursor:grab}.house:active{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.obj,.bar{transition:opacity 160ms ease-out;scale:1!important}}
+/* Questions and answers above the quote request */
+.faq details{border-top:1px solid #C9D4D9}
+.faq details:last-child{border-bottom:1px solid #C9D4D9}
+.faq summary{padding:14px 0;font-weight:600;cursor:pointer}
+.faq summary:focus-visible{outline:3px solid #0B6470;outline-offset:3px}
+.faq p{margin:0 0 18px;max-width:36em}
+/* The build writes each page's words into #root; keep them out of sight until the script draws the real page */
+.js #root[data-static]{visibility:hidden}
 /* Quote request at the foot of each page */
 .quote{padding-top:36px;padding-bottom:36px}
 .order{display:grid;grid-template-columns:380px minmax(0,640px);gap:20px 48px;align-items:center}
@@ -66,329 +75,174 @@ select option{font-size:18px;color:#1B2430}
 .quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
 @media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://poolmaxpool.ca/#company","name":"Poolmax","legalName":"Shenzhen Poolmax Pool Equipment Co., Ltd.","url":"https://poolmaxpool.ca/","logo":"https://poolmaxpool.ca/img/logo.webp","email":"monica@poolmaxpool.com","telephone":"+86-136-1281-8132","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressCountry":"CN"}},{"@type":"FAQPage","@id":"https://poolmaxpool.ca/#faq","url":"https://poolmaxpool.ca/","name":"Automatic Slatted Pool Covers Made to Size | Poolmax","inLanguage":"en","publisher":{"@id":"https://poolmaxpool.ca/#company"},"mainEntity":[{"@type":"Question","name":"Which pool shapes can one cover fit?","acceptedAnswer":{"@type":"Answer","text":"Rectangular, Roman-end, cut-corner and tapered pools. A cover starts at a straight end and can only get narrower from there. For an oval or freeform pool, send us the plan."}},{"@type":"Question","name":"Where can the roll go?","acceptedAnswer":{"@type":"Answer","text":"Under water behind a low wall (model 19200), on the deck (18100), inside a bench (18200), inside a bench that slides on rails (18300), in a lidded pit beside the pool (19100), under a steel lid in the pool floor (19300) or inside an underwater bench (19400)."}},{"@type":"Question","name":"Can a slatted cover be added to an existing pool?","acceptedAnswer":{"@type":"Answer","text":"Yes. The above-ground model 18100 stands on the deck at one end of the pool and needs little or no masonry. A submerged cover suits new builds and pools under renovation."}},{"@type":"Question","name":"What are the slats made of, and which colours are there?","acceptedAnswer":{"@type":"Answer","text":"The slats are hollow polycarbonate, 14 mm thick. The colours are solar blue/black, solar clear black, clear blue, crystal, ivory, beige, light blue and grey. The two solar slats have a black layer that takes in sun to warm the water."}},{"@type":"Question","name":"What is the warranty on a Poolmax cover?","acceptedAnswer":{"@type":"Answer","text":"Three years on the slats and the motor."}},{"@type":"Question","name":"How do I ask for a quote?","acceptedAnswer":{"@type":"Answer","text":"Set your pool size, roll position and slat colour on this page, then send the request by email or WhatsApp. Add your country and a photo of the pool."}}]}]}</script>
 </head>
 <body>
-<div id="root"></div>
-<noscript>Poolmax makes automatic pool covers, solar pool heating and salt chlorinators. For a quote, email monica@poolmaxpool.com or call +86 136 1281 8132.</noscript>
-<template id="view-covers" data-title="Automatic Slatted Pool Covers Made to Size | Poolmax" data-description="Poolmax makes automatic slatted pool covers for pools up to 7 × 20 m. Set the pool size, roll position and slat colour, then ask for a trade quote.">
+<div id="root" data-static>
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 45px">
 <span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt</a><button type="button" class="press solid" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button><!----></nav>
 </header>
 
-<section ref="{{heroRef}}" aria-label="Pool and cover" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(90deg, rgb(140,168,194), rgb(127,157,187))">
-<div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px">
+<section aria-label="Pool and cover" style="position: relative; overflow: hidden; height: 900px; background: linear-gradient(90deg, rgb(140,168,194), rgb(127,157,187))">
+<div style="position: absolute; left: -44px; top: 0px; width: 1440px; height: 900px">
 <img src="img/open.webp" alt="Long pool beside a low modern house in evening sun" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none">
-<img src="{{sceneNew}}" alt="" draggable="false" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: {{heroClip}}; user-select: none">
-<input class="vh" type="range" aria-label="Cover drawn, percent" min="0" max="100" step="5" value="{{Cr}}" onInput="{{setC}}" onChange="{{setC}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
-<div class="grip" onPointerDown="{{dragHero}}" style="position: absolute; left: {{hx}}%; top: {{hy}}%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: ew-resize; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M11 8L4 15L11 22M19 8L26 15L19 22" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div>
+<img alt="" draggable="false" src="img/hc4.webp" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: polygon(0.57% 14.43%, 30.28% 4.87%, 58.55% 20.75%, 22.93% 41.87%); user-select: none">
+<input class="vh" type="range" aria-label="Cover drawn, percent" min="0" max="100" step="5" style="position: absolute; opacity: 0; width: 1px; height: 1px">
+<div class="grip" style="position: absolute; left: 47.59421999999999%; top: 63.272189999999995%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: ew-resize; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M11 8L4 15L11 22M19 8L26 15L19 22" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div>
 </div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">A cover cut to your pool</h1>
-<div style="position: absolute; left: 0; bottom: 0; width: 336px; box-sizing: border-box; min-width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Polycarbonate slats float on the water and roll away when you swim. Poolmax makes them to size for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Set your pool size</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
+<h1 style="position: absolute; left: 45px; top: 40px; margin: 0; font-weight: 300; font-size: 82px; line-height: .96; letter-spacing: -.035em; max-width: none; pointer-events: none">A cover cut to your pool</h1>
+<div style="position: absolute; left: 0; bottom: 0; width: 336px; box-sizing: border-box; min-width: 381px; background: #FFFFFF; padding: 22px 28px 0 45px"><p style="margin: 0 0 18px; line-height: 1.35">Polycarbonate slats float on the water and roll away when you swim. Poolmax makes them to size for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" style="min-height: 54px; padding: 0 26px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 20px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Set your pool size</button><!----></div></div>
 </section>
 
-<section aria-label="The slats" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{slatCols}}; gap: 40px {{colGap}}px; align-items: end">
+<section aria-label="The slats" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 120px 45px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 95px; align-items: end">
 <img src="img/edge.webp" alt="White slats meeting dark water at the edge of the cover" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover">
 <div style="min-width: 0">
-<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Air inside each slat keeps the heat in the water</h2>
+<h2 style="margin: 0; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Air inside each slat keeps the heat in the water</h2>
 <p style="margin: 28px 0 0; max-width: 32em">The slats are 14 mm thick and hollow. They cover the pool from wall to wall, and each square metre can float a load of 100 kg.</p>
 <p style="margin: 16px 0 0; max-width: 32em">Covering a pool when nobody swims cuts its heating by <a href="https://www.energy.gov/node/1266136">50 to 70%</a>, says the US Department of Energy.</p>
 </div>
 </section>
 
 <div style="position: relative">
-<section ref="{{planRef}}" aria-label="Your pool from above">
-<div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px">
-<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Draw your pool</h2>
+<section aria-label="Your pool from above">
+<div style="padding: 0 45px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px">
+<h2 style="margin: 0; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em">Draw your pool</h2>
 <p style="margin: 0; max-width: 27em">Pull the corner until the size is right. Then pull the cover across.</p>
 </div>
-<div style="position: relative; overflow: hidden; height: {{stage.h}}px; background: #A69D90">
-<div style="{{stage.box}}">
+<div style="position: relative; overflow: hidden; height: 706px; background: #A69D90">
+<div style="position: absolute; left: 0; top: 0; width: 1351.0px; height: 706.2px; transform-origin: 0 0; transform: none">
 <img src="img/pave.webp" alt="Paved terrace seen from above, with two loungers and a tree" draggable="false" style="position: absolute; inset: 0; width: 101%; height: 101%; max-width: none; display: block; user-select: none">
-<div style="position: absolute; left: {{stage.ox}}px; top: {{stage.oy}}px; width: 0; height: 0">
-<div style="{{copeBox}}"><div style="{{copeFill}}"></div></div>
-<div style="{{poolBox}}">
-<div style="{{unitWaterA}}"></div><div style="{{unitWaterB}}"></div>
-<div style="{{shadeDeep}}"></div>
-<div style="{{coverBox}}"></div>
-<div style="{{coverCast}}"></div>
-<div style="{{shadeEdge}}"></div>
+<div style="position: absolute; left: 199.57954545454544px; top: 118.98011363636363px; width: 0; height: 0">
+<div style="position: absolute; left: -76.8px; top: -76.8px; width: 859.7px; height: 506.6px; filter: drop-shadow(0 0 1px rgba(30,25,20,.7))"><div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(img/cop.webp) 0 0 / 383.8px #8F887D; clip-path: polygon(42.2px 42.2px, 817.5px 42.2px, 817.5px 464.4px, 42.2px 464.4px)"></div></div>
+<div style="position: absolute; left: -76.8px; top: -76.8px; width: 859.7px; height: 506.6px; background: url(img/water.webp) 53.7px 61.4px / 982.5px 491.3px no-repeat #3F8F96; clip-path: polygon(76.8px 76.8px, 783.0px 76.8px, 783.0px 429.9px, 76.8px 429.9px)">
+<div style="position: absolute; left: 76.9px; width: 70.3px; top: 76.8px; height: 176.6px; opacity: .5; background-image: url(img/pr4.webp); background-size: 100% 506.6px; background-repeat: no-repeat; background-position: 0 -23.0px;"></div><div style="position: absolute; left: 76.9px; width: 70.3px; top: 253.3px; height: 176.6px; opacity: .5; background-image: url(img/pr4.webp); background-size: 100% 506.6px; background-repeat: no-repeat; background-position: 0 calc(100% + 23.0px);"></div>
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(3,42,52,.5); clip-path: polygon(evenodd, 76.8px 76.8px, 783.0px 76.8px, 783.0px 429.9px, 76.8px 429.9px, 76.8px 76.8px, 109.0px 96.7px, 109.0px 449.8px, 815.2px 449.8px, 815.2px 96.7px, 109.0px 96.7px)"></div>
+<div style="position: absolute; background-image: url(img/ps4.webp); background-size: 77.4px 460.6px; background-repeat: repeat-x; background-position: right top; left: 93.6px; width: 392.7px; top: 79.1px; height: 348.5px;"></div>
+<div style="position: absolute; left: 486.4px; width: 26.1px; top: 76.8px; height: 353.1px; background: linear-gradient(90deg, rgba(3,36,46,.62), rgba(3,36,46,.5) 72%, rgba(3,36,46,0))"></div>
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(20,24,40,.42); clip-path: polygon(evenodd, 76.8px 76.8px, 783.0px 76.8px, 783.0px 429.9px, 76.8px 429.9px, 76.8px 76.8px, 84.4px 81.4px, 84.4px 434.5px, 790.6px 434.5px, 790.6px 81.4px, 84.4px 81.4px)"></div>
 </div>
-<div style="{{railA}}"></div><div style="{{railB}}"></div>
-<div style="{{apron}}"></div>
-<div class="unit" style="{{unitBox}}"><div style="{{unitA}}"></div><div style="{{unitB}}"></div></div>
-<div style="{{dimL}}"><span style="{{dimLineA}}"></span><output aria-label="Length" style="{{dimTextL}}">{{Lt}} m</output><span style="{{dimLineB}}"></span></div>
-<div style="{{dimW}}"><span style="{{dimLineC}}"></span><output aria-label="Width" style="{{dimTextW}}">{{Wt}} m</output><span style="{{dimLineD}}"></span></div>
-<div style="{{coverGripAt}}"><div class="grip" onPointerDown="{{dragCover}}" aria-hidden="true" style="{{grip}}; cursor: {{curC}}"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M11 8L4 15L11 22M19 8L26 15L19 22" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div></div>
-<div style="{{sizeGripAt}}"><div class="grip" onPointerDown="{{dragSize}}" aria-hidden="true" style="{{gripDark}}; cursor: {{curS}}"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M7 14V7H14M16 23H23V16M7 7L23 23" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg></div></div>
+<div style="display: none"></div><div style="display: none"></div>
+<div style="display: none"></div>
+<div class="unit" style="display: none"><div style="position: absolute; left: 0; width: 100%; top: 0; height: 50.2%; background-image: url(img/pr4.webp); background-size: 100% 506.6px; background-repeat: no-repeat; background-position: 0 0;"></div><div style="position: absolute; left: 0; width: 100%; bottom: 0; height: 50.2%; background-image: url(img/pr4.webp); background-size: 100% 506.6px; background-repeat: no-repeat; background-position: 0 100%;"></div></div>
+<div style="position: absolute; left: 0; top: -72.9px; width: 706.2px; height: 30.7px; display: flex; align-items: center; gap: 12px; color: #1B2430"><span style="flex: 1; align-self: center; height: 14px; border-left: 2px solid #1B2430; background: linear-gradient(#1B2430, #1B2430) 0 50% / 100% 2px no-repeat"></span><output aria-label="Length" style="font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; ">9.2 m</output><span style="flex: 1; align-self: center; height: 14px; border-right: 2px solid #1B2430; background: linear-gradient(#1B2430, #1B2430) 0 50% / 100% 2px no-repeat"></span></div>
+<div style="position: absolute; left: 748.4px; top: 0; width: 30.7px; height: 353.1px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #1B2430"><span style="flex: 1; width: 14px; border-top: 2px solid #1B2430; background: linear-gradient(#1B2430, #1B2430) 50% 0 / 2px 100% no-repeat"></span><output aria-label="Width" style="font-weight: 400; font-size: 32px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg)">4.6 m</output><span style="flex: 1; width: 14px; border-bottom: 2px solid #1B2430; background: linear-gradient(#1B2430, #1B2430) 50% 0 / 2px 100% no-repeat"></span></div>
+<div style="position: absolute; left: 409.6px; top: 176.6px"><div class="grip" aria-hidden="true" style="position: absolute; width: 60px; height: 60px; left: -30px; top: -30px; border-radius: 50%; display: grid; place-items: center; touch-action: none; box-shadow: 0 5px 18px rgba(10,20,30,.4); background: #FFFFFF; cursor: ew-resize"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M11 8L4 15L11 22M19 8L26 15L19 22" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div></div>
+<div style="position: absolute; left: 706.2px; top: 353.1px"><div class="grip" aria-hidden="true" style="position: absolute; width: 60px; height: 60px; left: -30px; top: -30px; border-radius: 50%; display: grid; place-items: center; touch-action: none; box-shadow: 0 5px 18px rgba(10,20,30,.4); background: #1B2430; cursor: nwse-resize"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M7 14V7H14M16 23H23V16M7 7L23 23" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg></div></div>
 </div>
 </div>
 </div>
-<div style="padding: 26px {{pad}}px 0; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between">
-<sc-for list="{{steps}}" as="d" hint-placeholder-count="2">
-<div><span style="display: block; margin-bottom: 6px">{{d.name}}</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="{{d.less}}" onClick="{{d.down}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 92px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">{{d.val}} m</span><button type="button" class="press solid" aria-label="{{d.more}}" onClick="{{d.up}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div>
-</sc-for>
+<div style="padding: 26px 45px 0; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between">
+
+<div><span style="display: block; margin-bottom: 6px">Length</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="Length, 10 cm less" style="width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: #1B2430; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 92px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">9.2 m</span><button type="button" class="press solid" aria-label="Length, 10 cm more" style="width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: #1B2430; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div>
+
+<div><span style="display: block; margin-bottom: 6px">Width</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="Width, 10 cm less" style="width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: #1B2430; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 92px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">4.6 m</span><button type="button" class="press solid" aria-label="Width, 10 cm more" style="width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: #1B2430; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div>
+<!---->
 <div role="group" aria-label="Pool shape"><span style="display: block; margin-bottom: 6px">Shape</span><div style="display: flex; gap: 6px">
-<sc-for list="{{shapes}}" as="z" hint-placeholder-count="4"><button type="button" class="press" aria-label="{{z.name}}" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="width: 72px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; background: {{z.bg}}; color: {{z.fg}}"><svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true"><path d="{{z.d}}" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></sc-for>
+<button type="button" class="press" aria-label="Rectangular" aria-pressed="true" style="width: 72px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; background: #1B2430; color: #FFFFFF"><svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.0 3.0L44.0 3.0L44.0 23.0L2.0 23.0Z"></path></svg></button><button type="button" class="press" aria-label="Roman-end" aria-pressed="false" style="width: 72px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; background: #E4EAEC; color: #1B2430"><svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.0 3.0L34.0 3.0L35.0 3.0L36.0 3.2L36.9 3.4L37.8 3.8L38.7 4.2L39.6 4.7L40.3 5.3L41.1 5.9L41.7 6.7L42.3 7.4L42.8 8.3L43.2 9.2L43.6 10.1L43.8 11.0L44.0 12.0L44.0 13.0L44.0 14.0L43.8 15.0L43.6 15.9L43.2 16.8L42.8 17.7L42.3 18.6L41.7 19.3L41.1 20.1L40.3 20.7L39.6 21.3L38.7 21.8L37.8 22.2L36.9 22.6L36.0 22.8L35.0 23.0L34.0 23.0L2.0 23.0Z"></path></svg></button><button type="button" class="press" aria-label="Cut-corner" aria-pressed="false" style="width: 72px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; background: #E4EAEC; color: #1B2430"><svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.0 3.0L38.0 3.0L44.0 9.0L44.0 17.0L38.0 23.0L2.0 23.0Z"></path></svg></button><button type="button" class="press" aria-label="Tapered" aria-pressed="false" style="width: 72px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; cursor: pointer; background: #E4EAEC; color: #1B2430"><svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2.0 3.0L44.0 7.4L44.0 23.0L2.0 23.0Z"></path></svg></button><!---->
 </div></div>
-<div><span style="display: block; margin-bottom: 6px">{{openText}}</span><button type="button" class="press solid" onClick="{{toggle}}" style="{{btn}}">{{toggleLabel}}</button></div>
+<div><span style="display: block; margin-bottom: 6px">18 of 42 m² still open</span><button type="button" class="press solid" style="min-height: 54px; padding: 0 26px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 20px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Open the pool</button></div>
 </div>
-<p style="margin: 22px 0 0; padding: 0 {{pad}}px; max-width: 46em">A cover starts at a straight end and can only get narrower from there, so one roll fits these four shapes. For an oval or freeform pool, <a href="{{planMail}}">send us the plan</a>. The picture stops at 12 × 6 m, but we make covers for pools up to 7 × 20 m. For a larger pool, <a href="{{bigMail}}">send us the size</a>.</p>
+<p style="margin: 22px 0 0; padding: 0 45px; max-width: 46em">A cover starts at a straight end and can only get narrower from there, so one roll fits these four shapes. For an oval or freeform pool, <a href="mailto:monica@poolmaxpool.com?subject=Pool%20plan%3A%20oval%20or%20freeform&amp;body=Hello%2C%0A%0AOur%20pool%20is%20oval%20or%20freeform.%20The%20plan%20is%20attached.%0A%0ACountry%3A%20%0A">send us the plan</a>. The picture stops at 12 × 6 m, but we make covers for pools up to 7&nbsp;×&nbsp;20&nbsp;m. For a larger pool, <a href="mailto:monica@poolmaxpool.com?subject=Quote%3A%20cover%20for%20a%20larger%20pool&amp;body=Hello%2C%0A%0APlease%20quote%20for%20a%20cover%20for%20this%20pool%3A%0ALength%3A%20%0AWidth%3A%20%0AShape%3A%20%0AWhere%20the%20roll%20should%20go%3A%20%0ASlat%20colour%3A%20%0A%0ACountry%3A%20%0ANew%20or%20existing%20pool%3A%20%0A">send us the size</a>.</p>
 </section>
 
-<section aria-label="Where the roll goes" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px 0">
-<div style="display: grid; grid-template-columns: {{rollCols}}; gap: 28px 0; align-items: center">
-<div style="padding: 0 {{padIn}}px 0 {{pad}}px; min-width: 0">
-<h2 style="margin: 0 0 26px; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">What does the site need?</h2>
+<section aria-label="Where the roll goes" style="margin-top: 120px; background: #E4EAEC; padding: 84px 0">
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px 0; align-items: center">
+<div style="padding: 0 28px 0 45px; min-width: 0">
+<h2 style="margin: 0 0 26px; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em">What does the site need?</h2>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><button type="button" class="need" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; font: {{n.wt}} 25px/1.25 Ysabeau, Optima, sans-serif; color: {{n.fg}}; text-decoration: {{n.line}}; text-decoration-thickness: 2px; text-underline-offset: 8px">{{n.need}}</button></sc-for>
+<button type="button" class="need" aria-pressed="true" style="min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; font: 600 25px/1.25 Ysabeau, Optima, sans-serif; color: #1B2430; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px">The cover should disappear</button><button type="button" class="need" aria-pressed="false" style="min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; font: 400 25px/1.25 Ysabeau, Optima, sans-serif; color: #1B2430; text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 8px">No digging on an existing pool</button><button type="button" class="need" aria-pressed="false" style="min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; font: 400 25px/1.25 Ysabeau, Optima, sans-serif; color: #1B2430; text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 8px">Hide the roll, keep the skimmer</button><button type="button" class="need" aria-pressed="false" style="min-height: 52px; padding: 8px 0; border: 0; background: none; text-align: left; cursor: pointer; font: 400 25px/1.25 Ysabeau, Optima, sans-serif; color: #1B2430; text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 8px">The unit has to move away</button><!---->
 </div>
 </div>
 <div style="position: relative; aspect-ratio: 5 / 3; min-width: 0">
-<sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><img class="fade" src="{{n.sec}}" alt="{{n.secAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: {{n.op}}"></sc-for>
+<img class="fade" src="img/sec_u.webp" alt="Cut through a pool: the roll sits under water behind a low wall" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 1"><img class="fade" src="img/sec_d.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0"><img class="fade" src="img/sec_b.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0"><img class="fade" src="img/sec_r.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0"><!---->
 </div>
 </div>
-<div style="padding: 32px {{pad}}px 0; display: grid; grid-template-columns: {{noteCols}}; gap: 22px 40px; align-items: center">
-<img src="{{photo}}" alt="{{photoAlt}}" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
-<div style="max-width: 36em" aria-live="polite"><h3 style="margin: 0 0 8px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">{{mechTitle}}</h3><p style="margin: 0">{{mechWhy}}</p><p style="margin: 8px 0 0; font-weight: 600">{{mechFit}}</p></div>
+<div style="padding: 32px 45px 0; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px 40px; align-items: center">
+<img style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover" src="img/submerged.webp" alt="White submerged slatted cover closed over a courtyard pool">
+<div style="max-width: 36em" aria-live="polite"><h3 style="margin: 0 0 8px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">Submerged slatted cover</h3><p style="margin: 0">The roll sits below the waterline, behind a low wall, and nothing stands on the deck. It suits new builds and pools under renovation.</p><p style="margin: 8px 0 0; font-weight: 600">Model 19200, for pools up to 7&nbsp;×&nbsp;20&nbsp;m.</p></div>
 </div>
-<p style="margin: 32px 0 0; padding: 0 {{pad}}px; max-width: 46em">The roll can also go in a lidded pit beside the pool (model 19100, up to 7 × 20 m), under a steel lid in the pool floor (19300, up to 6 × 20 m), or inside an underwater bench (19400).</p>
+<p style="margin: 32px 0 0; padding: 0 45px; max-width: 46em">The roll can also go in a lidded pit beside the pool (model 19100, up to 7&nbsp;×&nbsp;20&nbsp;m), under a steel lid in the pool floor (19300, up to 6&nbsp;×&nbsp;20&nbsp;m), or inside an underwater bench (19400).</p>
 </section>
 
-<section aria-label="Slat colour" style="padding-top: {{gap}}px">
-<div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px">
-<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Pick a slat colour</h2>
+<section aria-label="Slat colour" style="padding-top: 120px">
+<div style="padding: 0 45px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px">
+<h2 style="margin: 0; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em">Pick a slat colour</h2>
 <p style="margin: 0; max-width: 27em">Light slats blend with pale stone. Dark slats make the pool look deeper. The two solar slats have a black layer that takes in sun to warm the water. Screens shift colour, so ask for samples.</p>
 </div>
-<div style="position: relative; overflow: hidden; height: {{colH}}px; background: #A69D90">
-<div style="position: absolute; left: {{pic2.x}}px; top: {{pic2.y}}px; width: {{pic2.w}}px; height: {{pic2.h}}px">
-<img src="img/open.webp" alt="{{colAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
-<img src="{{sceneOld}}" alt="" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: {{fullClip}}">
-<img src="{{sceneNew}}" alt="" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: {{wipeClip}}">
+<div style="position: relative; overflow: hidden; height: 608px; background: #A69D90">
+<div style="position: absolute; left: 0px; top: -220px; width: 1351px; height: 844px">
+<img src="img/open.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block" alt="The same pool closed with ivory slats">
+<img alt="" src="img/hc4.webp" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: polygon(0.57% 14.43%, 30.28% 4.87%, 99.43% 43.71%, 65.79% 94.46%)">
+<img alt="" src="img/hc4.webp" style="position: absolute; left: 15%; top: 52%; width: 80%; height: 36%; display: block; clip-path: polygon(0.57% 14.43%, 30.28% 4.87%, 99.43% 43.71%, 65.79% 94.46%)">
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat({{swN}}, minmax(0, 1fr))">
-<sc-for list="{{cols}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: {{c.wt}} 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: {{swH}}px; background-image: url({{c.img}}); background-size: {{swT}}px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px {{swPad}}px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid {{c.bar}}">{{c.name}}</span></span></button></sc-for>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr))">
+<button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps0.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Solar blue/black</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps1.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Solar clear black</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps2.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Clear blue</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps3.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Crystal</span></span></button><button type="button" aria-pressed="true" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 600 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps4.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid #1B2430">Ivory</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps5.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Beige</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps6.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Light blue</span></span></button><button type="button" aria-pressed="false" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; background: #FFFFFF; cursor: pointer; text-align: left; font: 400 20px/1.2 Ysabeau, Optima, sans-serif; color: #1B2430"><span style="display: block; height: 190px; background-image: url(img/ps7.webp); background-size: 270px auto; background-repeat: repeat-x"></span><span style="display: block; padding: 14px 0 12px 18px"><span style="display: inline-block; padding-bottom: 4px; border-bottom: 3px solid transparent">Grey</span></span></button><!---->
 </div>
 </section>
 
-<div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
-<span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
+<div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px 45px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
+<span style="line-height: 1.25">9.2 × 4.6 m rectangular, ivory, roll under water</span>
+<button type="button" class="press solid" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
 </div>
 </div>
 
 <section aria-label="At night" style="position: relative">
-<img src="img/dusk.webp" alt="Closed cover glowing turquoise at dusk beside the lit house" style="display: block; width: 100%; height: {{duskH}}px; object-fit: cover; object-position: 50% 78%">
-<h2 style="{{duskText}}">Pool lights shine through the closed cover</h2>
+<img src="img/dusk.webp" alt="Closed cover glowing turquoise at dusk beside the lit house" style="display: block; width: 100%; height: 860px; object-fit: cover; object-position: 50% 78%">
+<h2 style="margin: 0; font-weight: 300; font-size: 61px; line-height: 1.05; letter-spacing: -.03em; position: absolute; left: 45px; bottom: 40px; max-width: 11em; color: #FFFFFF">Pool lights shine through the closed cover</h2>
 </section>
 
-<section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
-<h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2>
-<dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px">
-<sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for>
+<section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 120px 45px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 95px">
+<h2 style="margin: 0; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px">
+<div><dt style="font-weight: 600">Largest pool</dt><dd style="margin: 2px 0 0">7&nbsp;×&nbsp;20&nbsp;m for the four positions above</dd></div><div><dt style="font-weight: 600">Slats</dt><dd style="margin: 2px 0 0">Hollow polycarbonate, 14 mm thick, 4.6 kg per m²</dd></div><div><dt style="font-weight: 600">Drive</dt><dd style="margin: 2px 0 0">Low-voltage 285 W motor inside the roll, with a remote control</dd></div><div><dt style="font-weight: 600">Warranty</dt><dd style="margin: 2px 0 0">Three years on slats and motor</dd></div><div><dt style="font-weight: 600">Lead time</dt><dd style="margin: 2px 0 0">[YOUR LEAD TIME]</dd></div><div><dt style="font-weight: 600">Minimum order</dt><dd style="margin: 2px 0 0">[YOUR MOQ]</dd></div><div><dt style="font-weight: 600">Selling into France</dt><dd style="margin: 2px 0 0">Safety covers there follow NF P 90‑308. Status: [YOUR CERTIFICATE]</dd></div><!---->
 </dl>
 </section>
 
-<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
-<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
+<section class="faq" aria-label="Common questions" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 45px 120px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 95px">
+<h2 style="margin: 0; font-weight: 300; font-size: 68px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Common questions</h2>
+<div>
+<details><summary>Which pool shapes can one cover fit?</summary><p>Rectangular, Roman-end, cut-corner and tapered pools. A cover starts at a straight end and can only get narrower from there. For an oval or freeform pool, send us the plan.</p></details>
+<details><summary>Where can the roll go?</summary><p>Under water behind a low wall (model 19200), on the deck (18100), inside a bench (18200), inside a bench that slides on rails (18300), in a lidded pit beside the pool (19100), under a steel lid in the pool floor (19300) or inside an underwater bench (19400).</p></details>
+<details><summary>Can a slatted cover be added to an existing pool?</summary><p>Yes. The above-ground model 18100 stands on the deck at one end of the pool and needs little or no masonry. A submerged cover suits new builds and pools under renovation.</p></details>
+<details><summary>What are the slats made of, and which colours are there?</summary><p>The slats are hollow polycarbonate, 14 mm thick. The colours are solar blue/black, solar clear black, clear blue, crystal, ivory, beige, light blue and grey. The two solar slats have a black layer that takes in sun to warm the water.</p></details>
+<details><summary>What is the warranty on a Poolmax cover?</summary><p>Three years on the slats and the motor.</p></details>
+<details><summary>How do I ask for a quote?</summary><p>Set your pool size, roll position and slat colour on this page, then send the request by email or WhatsApp. Add your country and a photo of the pool.</p></details>
+</div>
+</section>
+
+<section aria-label="Your request" style="background: #E4EAEC">
+<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: 45px; padding-right: 45px">
 <div class="order">
-<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"><div style="{{mini.slats}}"></div></div></div></div><figcaption>{{caption}}</figcaption></figure>
+<figure class="plan"><div aria-hidden="true"><div style="position: relative; width: 380px; height: 210px; overflow: hidden; background: url(img/pave.webp) -34px -26px / 499px"><div style="position: absolute; inset: 0; background: #958D80; clip-path: polygon(46.8px 26.9px, 333.2px 26.9px, 333.2px 182.9px, 46.8px 182.9px)"></div><div style="position: absolute; inset: 0; clip-path: polygon(59.6px 39.7px, 320.4px 39.7px, 320.4px 170.1px, 59.6px 170.1px)"><div style="position: absolute; inset: 0; background: url(img/ps4.webp) 0 0 / 28.6px auto repeat"></div></div></div></div><figcaption>9.2 × 4.6 m, about 42 m² of cover</figcaption></figure>
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Shape<select value="{{shape}}" onChange="{{setShape}}"><sc-for list="{{shapeOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Slat colour<select value="{{colIx}}" onChange="{{setCol}}"><sc-for list="{{colOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="full">Roll position<select value="{{mech}}" onChange="{{setMech}}"><sc-for list="{{mechOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Shape<select><option value="rect">Rectangular</option><option value="roman">Roman-end</option><option value="cut">Cut-corner</option><option value="taper">Tapered</option><!----></select></label>
+<label>Length<select><option value="4.0">4.0 m</option><option value="4.5">4.5 m</option><option value="5.0">5.0 m</option><option value="5.5">5.5 m</option><option value="6.0">6.0 m</option><option value="6.5">6.5 m</option><option value="7.0">7.0 m</option><option value="7.5">7.5 m</option><option value="8.0">8.0 m</option><option value="8.5">8.5 m</option><option value="9.0">9.0 m</option><option value="9.2">9.2 m</option><option value="9.5">9.5 m</option><option value="10.0">10.0 m</option><option value="10.5">10.5 m</option><option value="11.0">11.0 m</option><option value="11.5">11.5 m</option><option value="12.0">12.0 m</option><!----></select></label>
+<label>Width<select><option value="2.5">2.5 m</option><option value="3.0">3.0 m</option><option value="3.5">3.5 m</option><option value="4.0">4.0 m</option><option value="4.5">4.5 m</option><option value="4.6">4.6 m</option><option value="5.0">5.0 m</option><option value="5.5">5.5 m</option><option value="6.0">6.0 m</option><!----></select></label>
+<label>Slat colour<select><option value="0">Solar blue/black</option><option value="1">Solar clear black</option><option value="2">Clear blue</option><option value="3">Crystal</option><option value="4">Ivory</option><option value="5">Beige</option><option value="6">Light blue</option><option value="7">Grey</option><!----></select></label>
+<label class="full">Roll position<select><option value="sub">Under water</option><option value="above">On the deck</option><option value="bench">Inside a bench</option><option value="slide">On rails</option><!----></select></label>
 </div>
 <div class="send">
-<a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a>
-<button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button>
+<a class="press solid" href="mailto:monica@poolmaxpool.com?subject=Quote%3A%20Submerged%20slatted%20cover%2C%209.2%20x%204.6%20m&amp;body=Hello%2C%0A%0APlease%20quote%20for%20this%20cover%3A%0ASubmerged%20slatted%20cover%20(model%2019200)%20for%20a%209.2%20x%204.6%20m%20rectangular%20pool%2C%20ivory%20slats%2C%20about%2042%20m%C2%B2%20of%20cover.%0A%0ACountry%3A%20%0ANew%20or%20existing%20pool%3A%20%0A">Email this request</a><a class="press solid" target="_blank" rel="noopener" href="https://wa.me/8613612818132?text=Hello%2C%0A%0APlease%20quote%20for%20this%20cover%3A%0ASubmerged%20slatted%20cover%20(model%2019200)%20for%20a%209.2%20x%204.6%20m%20rectangular%20pool%2C%20ivory%20slats%2C%20about%2042%20m%C2%B2%20of%20cover.%0A%0ACountry%3A%20%0ANew%20or%20existing%20pool%3A%20%0A">Send on WhatsApp</a>
+<button type="button" class="press solid">Copy the text</button>
 </div>
 <p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. Add your country and a photo of the pool before you send it.</p>
 </div>
 </div>
 </div>
 </section>
-<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, terrace and cutaway pictures are renderings. The small installation pictures come from Poolmax.</footer>
+<footer style="padding: 20px 45px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, terrace and cutaway pictures are renderings. The small installation pictures come from Poolmax.</footer>
 </div>
-</template>
-<template id="view-solar" data-title="Solar Pool Heating Panels, Sized for Your Roof | Poolmax" data-description="Polypropylene, glazed and EPDM solar collectors for swimming pools. Work out how many panels a pool and roof need, then ask Poolmax for a trade quote.">
-<div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" style="padding: 10px 0; text-decoration: none">Covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
-</header>
-<section ref="{{heroRef}}" aria-label="House through the day" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
-<div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><sc-for list="{{frames}}" as="f" hint-placeholder-count="11"><img src="{{f.src}}" alt="{{f.alt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: {{f.op}}"></sc-for></div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">Heat the pool from the roof</h1>
-<div style="{{track}}"><span style="{{trackBack}}"></span><span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #1B2430"></span><sc-for list="{{ticks}}" as="t" hint-placeholder-count="11"><span style="position: absolute; left: {{t.x}}%; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; background: #1B2430"></span></sc-for>
-<input class="vh" type="range" aria-label="Time of day" min="7" max="17" step="0.5" value="{{hour}}" onInput="{{setHour}}" onChange="{{setHour}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
-<div class="grip" onPointerDown="{{dragTime}}" style="position: absolute; left: {{hourX}}%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: #FFCB52; display: grid; place-items: center; cursor: ew-resize; touch-action: none; font-weight: 600; box-shadow: 0 6px 24px rgba(10,20,30,.35)">{{clock}}</div></div>
-<div style="position: absolute; left: 0; bottom: 0; width: {{capW}}; box-sizing: border-box; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Pool water runs through black tubes on the roof and comes back warm. Poolmax makes the panels for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your collector</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
-</section>
-<section aria-label="The collector" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{slatCols}}; gap: 40px {{colGap}}px; align-items: end">
-<img src="img/tubes.webp" alt="Rows of thin black tubes joining a wider header pipe on a metal roof" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 30% 50%">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">The filter pump lifts the water, the sun heats it</h2>
-<p style="margin: 28px 0 0; max-width: 32em">Water enters the wide pipe at the bottom, rises through the thin tubes and picks up heat on the way.</p>
-<p style="margin: 16px 0 0; max-width: 32em">Plan for Ezy panels on 70% of the pool surface, or glazed Maxi panels on 30%. The general rule from <a href="https://spasa.com.au/pool-and-spa-owners/faqs-tips-and-tricks/solar-pool-heating">SPASA Australia</a> is at least 80%, so add panels if you want a margin. A roof that gets less sun needs more.</p></div>
-</section>
-<section aria-label="Ezy and Maxi panels compared" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px; padding-bottom: 34px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Ezy or Maxi?</h2><p style="margin: 0; max-width: 27em">Ezy is light but covers more of the roof. Maxi is much heavier, but needs less than half the area.</p></div>
-<div style="display: grid; grid-template-columns: {{pairCols}}; gap: 44px 40px">
-<sc-for list="{{pair}}" as="q"><div style="min-width: 0"><img src="{{q.img}}" alt="{{q.alt}}" width="1000" height="600" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover"><h3 style="margin: 22px 0 6px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">{{q.name}}</h3><p style="margin: 0 0 18px; max-width: 30em">{{q.text}}</p><button type="button" class="press solid" onClick="{{q.pick}}" style="{{btn}}">{{q.label}}</button></div></sc-for>
-</div>
-<div role="table" aria-label="Ezy and Maxi panel details" style="margin-top: 48px">
-<div role="row" style="{{cmpRow}}; font-weight: 600"><span role="columnheader" aria-label="Detail" style="{{cmpHead}}"></span><span role="columnheader">Ezy</span><span role="columnheader">Maxi</span></div>
-<sc-for list="{{compare}}" as="r"><div role="row" style="{{cmpRow}}; border-top: 1px solid #C3CDD1"><span role="rowheader" style="{{cmpHead}}; font-weight: 600">{{r.k}}</span><span role="cell">{{r.a}}</span><span role="cell">{{r.b}}</span></div></sc-for>
-</div>
-<div style="margin-top: {{gapS}}px; display: grid; grid-template-columns: {{pairCols}}; gap: 30px 40px; align-items: center">
-<div style="position: relative; min-width: 0"><img src="img/maxi-layers.webp" alt="Maxi panel cut open to show the glass, tubes, insulation and tray. It is 2 m long and 1 m wide" width="860" height="632" loading="lazy" style="display: block; width: 100%; height: auto"><svg viewBox="0 0 860 632" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="713" cy="436" r="22" fill="#1B2430"></circle><text x="713" y="446" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">1</text><circle cx="660" cy="606" r="22" fill="#1B2430"></circle><text x="660" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">2</text><circle cx="565" cy="606" r="22" fill="#1B2430"></circle><text x="565" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">3</text><circle cx="486" cy="606" r="22" fill="#1B2430"></circle><text x="486" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">4</text><circle cx="740" cy="288" r="22" fill="#1B2430"></circle><text x="740" y="298" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">5</text><circle cx="40" cy="186" r="22" fill="#1B2430"></circle><text x="40" y="196" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">6</text><circle cx="232" cy="121" r="22" fill="#1B2430"></circle><text x="232" y="131" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">7</text></svg></div>
-<div style="min-width: 0"><h3 style="margin: 0 0 14px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">Inside a Maxi panel</h3><ol style="margin: 0; padding-left: 1.4em; max-width: 30em"><li style="padding: 4px 0 4px 6px">Toughened glass lets the sun in and keeps the wind off.</li><li style="padding: 4px 0 4px 6px">Silicone rubber tubes carry the pool water and take up the heat.</li><li style="padding: 4px 0 4px 6px">Insulation slows heat loss through the back.</li><li style="padding: 4px 0 4px 6px">A tray closes the panel underneath.</li><li style="padding: 4px 0 4px 6px">An aluminium frame holds it all together.</li><li style="padding: 4px 0 4px 6px">PPR header pipes bring the water in and out.</li><li style="padding: 4px 0 4px 6px">PPR swivel unions join one panel to the next.</li></ol></div>
-</div>
-</section>
-<div style="position: relative">
-<section ref="{{planRef}}" aria-label="Your house from above">
-<div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Turn the house to match yours</h2><p style="margin: 0; max-width: 27em">North is up. Turn the roof, move the sun along its path, and pull the pool to size.</p></div>
-<div style="position: relative; overflow: hidden; height: {{stage.h}}px; background: #4C5C2C"><div style="{{stage.box}}">
-<img src="img/lawn.webp" alt="Lawn and paved terrace seen from above" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none">
-<div style="{{cope}}"></div><div style="{{water}}"><span style="{{waterFill}}"></span><span style="{{waterShade}}"></span></div><output style="{{poolText}}">{{Lt}} × {{Wt}} m</output>
-<div style="{{shadowWrap}}"><div style="{{shadow}}"></div></div>
-<svg viewBox="0 0 28 14.64" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><path d="{{sunPath}}" fill="none" stroke="#FFFFFF" stroke-width=".05"></path><path d="{{sunTicks}}" fill="none" stroke="#FFFFFF" stroke-width=".05"></path><path d="M1.2 13.9V11.6M.85 12.2L1.2 11.6L1.55 12.2" fill="none" stroke="#FFFFFF" stroke-width=".07"></path></svg>
-<div ref="{{houseRef}}" style="{{houseAt}}">
-<div class="house" onPointerDown="{{dragHouse}}" style="{{house}}"><div style="{{slopeA}}"><span style="{{shadeA}}"></span><span style="{{coll}}"><span style="{{collGlow}}"></span></span></div><div style="{{slopeB}}"><span style="{{shadeB}}"></span></div><span style="{{ridge}}"></span></div>
-<div style="{{turnAt}}"><div class="grip" onPointerDown="{{dragHouse}}" aria-hidden="true" style="{{gripDark}}; cursor: grab"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M5 17A10.5 10.5 0 0 1 25 17M1.5 12.5L5 17.5L10 14M28.500 12.5L25 17.5L20 14" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg></div></div>
-<div style="{{sunAt}}"><div class="grip" onPointerDown="{{dragSun}}" aria-hidden="true" style="{{gripSun}}; cursor: grab"><span style="{{upright}}">{{clock}}</span></div></div>
-</div>
-<div style="{{sizeAt}}"><div class="grip" onPointerDown="{{dragSize}}" aria-hidden="true" style="{{gripDark}}; cursor: {{curS}}"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M7 14V7H14M16 23H23V16M7 7L23 23" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg></div></div>
-</div></div>
-<div style="padding: 26px {{pad}}px 0; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
-<label style="max-width: 100%"><span style="display: block; margin-bottom: 6px">Collector</span><select value="{{panelIx}}" onChange="{{setPanel}}" style="{{boxSel}}; max-width: 100%"><sc-for list="{{panelOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label><span style="display: block; margin-bottom: 6px">Roof is near</span><select value="{{city}}" onChange="{{setCity}}" style="{{boxSel}}"><sc-for list="{{cities}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<sc-for list="{{steps}}" as="d" hint-placeholder-count="3"><div><span style="display: block; margin-bottom: 6px">{{d.name}}</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="{{d.less}}" onClick="{{d.down}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 84px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">{{d.val}}</span><button type="button" class="press solid" aria-label="{{d.more}}" onClick="{{d.up}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div></sc-for>
-<div style="max-width: 100%"><span style="display: block">{{count}} {{unit}}, model {{code}}</span><output style="display: block; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -.03em">{{need}} m²</output></div>
-</div>
-<p style="margin: 20px 0 0; padding: 0 {{pad}}px; max-width: 46em" aria-live="polite">{{verdict}}</p>
-<p style="margin: 8px 0 0; padding: 0 {{pad}}px; max-width: 46em">Cooler climates may need more panels. We’ll confirm the number in your quote.</p>
-</section>
-<section aria-label="Compare roof faces" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px {{pad}}px">
-<div style="max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: {{faceCols}}; gap: 34px {{colGap}}px; align-items: center">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which side of the roof?</h2><p style="margin: 24px 0 0; max-width: 28em">Each bar is the collector your pool needs on that face, near {{cityName}} at a {{tilt}}° pitch. The shortest bar costs least. Pick one to turn the house.</p></div>
-<div style="min-width: 0"><sc-for list="{{faces}}" as="f" hint-placeholder-count="8"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 3px 0; border: 0; background: none; color: #1B2430; text-align: left; cursor: pointer; font: {{f.wt}} 20px/1.2 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums tabular-nums"><span>{{f.name}}</span><span style="display: flex; align-items: center; gap: 12px"><span class="bar" style="display: block; flex: none; height: 30px; width: calc({{f.f}} * (100% - 76px)); background: {{f.bg}}"></span><span style="white-space: nowrap">{{f.m2}} m²</span></span></button></sc-for></div>
-</div></section>
-<div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
-<span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
-</div>
-</div>
-<section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><img src="img/solar.webp" alt="Black solar collectors on the roof of a brick house, with the pool in front" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
-<dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
-</section>
-<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
-<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
-<div class="order">
-<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"></div></div></div><figcaption>{{caption}}</figcaption></figure>
-<div class="sum">
-<h2>Your quote request</h2>
-<div class="fields roof">
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Roof faces<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="half">City<select value="{{city}}" onChange="{{setCity}}"><sc-for list="{{cities}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="half">Collector<select value="{{panelIx}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-</div>
-<p class="extra">Quantity: {{count}}. Roof pitch: {{tilt}}°.</p>
-<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
-<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
-</div>
-</div>
-</div>
-</section>
-<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>House, roof and terrace pictures are renderings. The brick house and panel pictures come from Poolmax.</footer>
-</div>
-</template>
-<template id="view-salt" data-title="Salt Water Pool Chlorinators, 5 to 50 g/h | Poolmax" data-description="Salt chlorinators for pools up to 100 m³, with pump and light timers and optional solar heating control. Find the right model, then ask for a trade quote.">
-<div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" style="padding: 10px 0; text-decoration: none">Covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar</a><a href="salt.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
-</header>
-<section ref="{{heroRef}}" aria-label="Clear water spreading through a green pool" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
-<div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><img src="img/murky.webp" alt="Green pool beside a low house, turning clear from the far end" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none"><sc-for list="{{spread}}" as="f" hint-placeholder-count="4"><img src="img/clear.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; opacity: {{f.op}}; clip-path: {{f.clip}}"></sc-for></div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">Clear water, made from salt</h1>
-<div style="position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">A salt chlorinator sits in the pump room and makes chlorine from the pool's own water. Poolmax makes it for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your cell</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
-<input class="vh" type="range" aria-label="How far the clear water has spread" min="0" max="100" step="5" value="{{Xr}}" onInput="{{setX}}" onChange="{{setX}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
-<div style="position: absolute; left: {{hx}}px; top: {{hy}}px; width: 0; height: 0"><span style="{{tag}}">Pull the clear water across</span><div class="grip" onPointerDown="{{dragX}}" style="position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: grab; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="transform: rotate(-27deg)"><path d="M10 9L2 17L10 25M24 9L32 17L24 25" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div></div>
-</section>
-<section aria-label="How it works" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{slatCols}}; gap: 40px {{colGap}}px; align-items: end">
-<img src="img/saltpile.webp" alt="Heap of coarse white salt crystals" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">The salt is used again and again</h2>
-<p style="margin: 28px 0 0; max-width: 32em">Pool water with a little salt in it flows between metal plates. A low current turns the salt into chlorine, which cleans the water.</p>
-<p style="margin: 16px 0 0; max-width: 32em">Afterwards the chlorine turns back into salt. The plates wear out slowly, so the size of the cell and its daily hours decide how long it lasts.</p></div>
-</section>
-<div style="position: relative">
-<section ref="{{planRef}}" aria-label="Your pool from above">
-<div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">What gets into the water?</h2><p style="margin: 0; max-width: 27em">Pull the corner to set the size. Then add everything that makes the pool work harder.</p></div>
-<div style="position: relative; overflow: hidden; height: {{stage.h}}px; background: #A79F93"><div style="{{stage.box}}">
-<img src="img/pave.webp" alt="Paved terrace seen from above" draggable="false" style="position: absolute; inset: 0; width: 101%; height: 101%; max-width: none; display: block; user-select: none">
-<div style="{{cope}}"></div><div style="{{water}}"><span style="{{waterShade}}"></span><img class="obj" src="img/leaves.webp" alt="" draggable="false" style="{{leaves}}"><img class="obj" src="img/ring.webp" alt="" draggable="false" style="{{ring}}"><img class="obj" src="img/ball.webp" alt="" draggable="false" style="{{ball}}"></div>
-<img class="obj" src="img/dog.webp" alt="" draggable="false" style="{{dog}}"><img class="obj" src="img/parasol.webp" alt="" draggable="false" style="{{parasol}}"><img class="obj" src="img/beds.webp" alt="" draggable="false" style="{{beds}}">
-<output style="{{poolText}}">{{Lt}} × {{Wt}} m</output>
-<div style="{{sizeAt}}"><div class="grip" onPointerDown="{{dragSize}}" aria-hidden="true" style="{{gripDark}}; cursor: {{curS}}"><svg width="28" height="28" viewBox="0 0 30 30"><path d="M7 14V7H14M16 23H23V16M7 7L23 23" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg></div></div>
-</div></div>
-<div style="padding: 22px {{pad}}px 0; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{loads}}" as="l" hint-placeholder-count="5"><button type="button" class="press solid" aria-pressed="{{l.on}}" onClick="{{l.pick}}" style="min-height: 50px; padding: 0 20px; border: 0; background: {{l.bg}}; color: {{l.fg}}; font: 600 19px/1.2 Ysabeau, Optima, sans-serif; cursor: pointer">{{l.name}}</button></sc-for></div>
-<div style="padding: 26px {{pad}}px 0; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
-<sc-for list="{{steps}}" as="d" hint-placeholder-count="3"><div><span style="display: block; margin-bottom: 6px">{{d.name}}</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="{{d.less}}" onClick="{{d.down}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 84px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">{{d.val}}</span><button type="button" class="press solid" aria-label="{{d.more}}" onClick="{{d.up}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div></sc-for>
-<div style="max-width: 100%"><span style="display: block">Chlorine needed</span><output style="display: block; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -.03em">{{grams}} g a day</output></div>
-</div>
-<p style="margin: 20px 0 0; padding: 0 {{pad}}px; max-width: 46em" aria-live="polite">{{verdict}}</p>
-</section>
-<section aria-label="Choose a cell" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px {{pad}}px"><div style="max-width: 1344px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">How long should the pump run?</h2><p style="margin: 0; max-width: 27em">A larger cell does the day's work in fewer hours and lasts longer. A smaller one needs more pump time.</p></div>
-<div style="display: grid; grid-template-columns: {{bandCols}}; margin-top: 34px"><span style="{{bandPad}}"></span><div style="display: flex; justify-content: space-between; padding-bottom: 6px"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><span style="{{bandPad}}"></span></div>
-<sc-for list="{{cells}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" aria-label="{{c.label}}" onClick="{{c.pick}}" style="display: grid; grid-template-columns: {{bandCols}}; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: #1B2430; text-align: left; cursor: pointer; font: 400 20px/1.25 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums tabular-nums"><span style="{{c.name}}">{{c.g}}</span><span style="{{band}}"><span class="bar" style="{{c.bar}}">{{c.h}}</span></span><span style="{{c.lifeCss}}">{{c.life}}</span></button></sc-for>
-<p style="margin: 22px 0 0; max-width: 46em">{{note}}</p>
-</div></section>
-<div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
-<span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
-</div>
-</div>
-<section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Before you order</h2><p style="margin: 28px 0 0; max-width: 30em">The daily dose starts from 4 g of chlorine for every 1,000 litres and is raised to 1.5 or 2 times that for heavier use. This is the <a href="https://www.poolspanews.com/?p=15150">Pool &amp; Spa News</a> sizing rule.</p><img src="img/chlor.webp" alt="Racks of chlorinator control units powered on in rows" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 32px"></div>
-<dl style="margin: 0; display: grid; grid-template-columns: {{dlCols}}; gap: 26px 48px; align-content: start"><sc-for list="{{facts}}" as="f" hint-placeholder-count="6"><div><dt style="font-weight: 600">{{f.k}}</dt><dd style="margin: 2px 0 0">{{f.v}}</dd></div></sc-for></dl>
-</section>
-<section ref="{{quoteRef}}" aria-label="Your request" style="background: #E4EAEC">
-<div class="quote" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: {{pad}}px; padding-right: {{pad}}px">
-<div class="order">
-<figure class="plan"><div aria-hidden="true"><div style="{{mini.box}}"><div style="{{mini.cope}}"></div><div style="{{mini.pool}}"></div></div></div><figcaption>{{caption}}</figcaption></figure>
-<div class="sum">
-<h2>Your quote request</h2>
-<div class="fields">
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Average depth<select value="{{Dt}}" onChange="{{setD}}"><sc-for list="{{Ds}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Model<select value="{{cell}}" onChange="{{setCell}}"><sc-for list="{{cellOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="full">Control box<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-</div>
-<p class="extra">{{use}}</p>
-<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
-<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
-</div>
-</div>
-</div>
-</section>
-<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Australia, Europe, South Africa, Asia and the USA.<br>Pool, salt and terrace pictures are renderings. The picture of the control units comes from Poolmax.</footer>
-</div>
-</template>
-<script src="app.js?v=5795dc96"></script>
-<script src="covers.js?v=5795dc96"></script>
-<script src="solar.js?v=5795dc96"></script>
-<script src="salt.js?v=5795dc96"></script>
+</div><!--/root-->
+<script src="views.js?v=5354856f"></script>
+<script src="app.js?v=5354856f"></script>
+<script src="covers.js?v=5354856f"></script>
+<script src="solar.js?v=5354856f"></script>
+<script src="salt.js?v=5354856f"></script>
 <script>startSite();</script>
 </body>
 </html>
