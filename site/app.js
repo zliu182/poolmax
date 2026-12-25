@@ -1,6 +1,12 @@
 /* Small view layer. Each view is a <template> with {{holes}} and a class with renderVals().
    sc-for repeats its children, sc-if shows them; attributes and text update in place. */
 var VIEWS = {}, SHARED = { L: 9.2, W: 4.6 };
+/* Plan of the buyer's pool beside the quote request, on the pages that show plain water */
+function poolPlan(s, L, W) {
+  var k = (s.w < 760 ? Math.min(s.w - 36, 360) : s.w < 1080 ? 320 : 380) / 13.4, px = (m) => (m * k).toFixed(1) + 'px';
+  var rect = (pad) => 'position: absolute; left: ' + px((13.4 - L) / 2 - pad) + '; top: ' + px((7.4 - W) / 2 - pad) + '; width: ' + px(L + 2 * pad) + '; height: ' + px(W + 2 * pad) + '; ';
+  return { box: 'position: relative; width: ' + px(13.4) + '; height: ' + px(7.4) + '; overflow: hidden; background: url(img/pave.webp) ' + px(-1.2) + ' ' + px(-.9) + ' / ' + px(17.6), cope: rect(.45) + 'background: #958D80', pool: rect(0) + 'background: url(img/water.webp) center / cover #3F8F96' };
+}
 class DCLogic {
   constructor(props) { this.props = props; this.state = {}; }
   setState(u) {
