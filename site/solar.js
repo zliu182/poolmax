@@ -120,7 +120,7 @@ faceCols: ph ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 7fr)', faces: DIR.ma
 short: ph ? count + ' ' + unit + ', ' + n0 + ' m²' : count + ' ' + KIND[panel[0]] + (count === 1 ? '' : 's') + ', ' + size(panel) + ', for a ' + L.toFixed(1) + ' × ' + W.toFixed(1) + ' m pool, roof facing ' + DIR[face].toLowerCase(),
 facts: [['Ezy panels', 'Polypropylene, 1 m wide and 2, 3 or 4 m long. 4.7 to 8.1 kg each'], ['Maxi panels', 'Under toughened glass in an aluminium frame. 1.6 × 0.7, 2 × 0.7 or 2 × 1 m. 22 to 34 kg each'], ['EPDM strips', 'Flexible rubber, 0.38 or 0.72 m wide and 3 or 6 m long. 3 to 12 kg each'], ['Pressure', '10 psi in use, tested at 30 psi'], ['Flow', '10 l/min for an Ezy panel, 20 l/min for a Maxi panel, 10 l/min per m² of EPDM'], ['Warranty', 'Five years on all three'], ['Price per m²', '[YOUR PRICE]'], ['Lead time', '[YOUR LEAD TIME]']].map((z) => ({ k: z[0], v: z[1] })),
 Lt: L.toFixed(1), Wt: W.toFixed(1), Ls: this.opts(4, 12, .5, L, 1, ' m'), Ws: this.opts(2.5, 6, .5, W, 1, ' m'), setL: (e) => set('L', +e.target.value), setW: (e) => set('W', +e.target.value),
-ask: 'Add a photo of the roof before you send it.', mail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: solar pool heating, ' + count + ' x model ' + panel[3]) + '&body=' + encodeURIComponent(body), copy: () => this.copyText(body)
+ask: 'Add a photo of the roof before you send it.', chat: 'https://wa.me/8613612818132?text=' + encodeURIComponent(body), mail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: solar pool heating, ' + count + ' x model ' + panel[3]) + '&body=' + encodeURIComponent(body), copy: () => this.copyText(body)
 });
 }
 }
