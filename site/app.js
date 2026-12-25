@@ -46,6 +46,7 @@ class DCLogic {
   function show(next, saved) {
     if (live) { kept[name] = Object.assign({}, live.state); live.redraw = null; if (live.componentWillUnmount) live.componentWillUnmount(); }
     name = next; root.textContent = '';
+    document.title = document.getElementById('view-' + name).dataset.title;
     var parts = [...document.getElementById('view-' + name).content.childNodes].map(build).filter(Boolean);
     live = new VIEWS[name]({});
     if (saved || kept[name]) { live.resumed = true; Object.assign(live.state, saved || kept[name]); }
@@ -55,13 +56,23 @@ class DCLogic {
     parts.forEach((b) => root.append(b.el));
     c.redraw(); if (c.componentDidMount) c.componentDidMount();
   }
-  var wanted = () => { var h = location.hash.slice(1); return VIEWS[h] ? h : 'covers'; };
+  /* each view has its own page (index, solar, salt), so search engines can list them; #solar links from before still work */
+  var viewOf = (url) => { var h = url.hash.slice(1), f = url.pathname.split('/').pop().replace(/\.html$/, ''); return VIEWS[h] ? h : VIEWS[f] ? f : 'covers'; };
+  var wanted = () => viewOf(location);
   self.startSite = function () {
     root = document.getElementById('root');
     var hot = self.claude && self.claude.hot;
     var go = (d) => { d = d || {}; if (d.shared) Object.assign(SHARED, d.shared); show(wanted(), d.name === wanted() ? d.state : null); };
     if (hot && hot.snapshot) hot.snapshot(() => ({ name: name, state: live && live.state, shared: SHARED }));
     if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);
-    addEventListener('hashchange', () => { if (wanted() !== name) { show(wanted()); scrollTo(0, 0); } });
+    var sync = () => { if (wanted() !== name) { show(wanted()); scrollTo(0, 0); } };
+    addEventListener('hashchange', sync); addEventListener('popstate', sync);
+    /* switch pages in place, so the pool size carries over */
+    document.addEventListener('click', (e) => {
+      var a = e.target.closest('nav a');
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try { history.pushState(null, '', a.href); } catch (err) { return; }
+      e.preventDefault(); sync();
+    });
   };
 })();
