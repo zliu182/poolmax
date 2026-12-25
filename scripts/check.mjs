@@ -5,7 +5,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const VIEWS = ['covers', 'solar', 'salt'];
+const PAGES = { covers: 'index.html', solar: 'solar.html', salt: 'salt.html' };
+const VIEWS = Object.keys(PAGES);
 const CHROME = process.env.CHROME || 'google-chrome';
 const errors = [];
 const warnings = [];
@@ -38,12 +39,19 @@ for (const file of files) {
 }
 
 // Open each product page in a real browser: it must draw, with no script errors or missing files.
+const titles = new Set();
 for (const view of VIEWS) {
-  const url = `${pathToFileURL(resolve('dist/index.html'))}#${view}`;
+  if (!existsSync(`dist/${PAGES[view]}`)) { errors.push(`${PAGES[view]} is missing`); continue; }
+  const url = pathToFileURL(resolve('dist', PAGES[view])).href;
   const run = spawnSync(CHROME, ['--headless', '--no-sandbox', '--enable-logging=stderr', '--virtual-time-budget=5000', '--dump-dom', url],
     { encoding: 'utf8', timeout: 60000, maxBuffer: 1 << 26 });
   if (run.error || run.status !== 0) { errors.push(`${view}: browser did not finish (${run.error?.message || `exit ${run.status}`})`); continue; }
   if (!/<div id="root">\s*<\w/.test(run.stdout)) errors.push(`${view}: page is blank`);
+  const title = readFileSync(`dist/${PAGES[view]}`, 'utf8').match(/<title>([^<]*)/)?.[1];
+  if (!title || titles.has(title)) errors.push(`${view}: needs its own search title`);
+  titles.add(title);
+  // The page sets its title from the view it drew, so a different title means the wrong product is showing.
+  if (!run.stdout.includes(`<title>${title}</title>`)) errors.push(`${view}: shows a different product or title`);
   for (const line of run.stderr.split('\n')) {
     if (/CONSOLE/.test(line) && /Uncaught|ERR_FILE_NOT_FOUND/.test(line)) errors.push(`${view}: ${line.replace(/^\[[^\]]*\]\s*/, '')}`);
   }

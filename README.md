@@ -3,6 +3,7 @@
 | Where | What |
 | --- | --- |
 | `site/` | The website. Edit files here. |
+| `site/index.html` | All three product pages. The build also writes `solar.html` and `salt.html` from it, using the search title and description on each `<template>`. |
 | `scripts/` | Build, check and publish steps |
 | `production` branch | The finished site that Hostinger serves. Written by GitHub, never edited by hand. |
 
