@@ -1,6 +1,8 @@
 /* Small view layer. Each view is a <template> with {{holes}} and a class with renderVals().
    sc-for repeats its children, sc-if shows them; attributes and text update in place. */
-var VIEWS = {}, SHARED = { L: 9.2, W: 4.6 };
+var VIEWS = {}, SHARED = { L: 9.2, W: 4.6, set: {}, company: '', country: '' };
+/* sizes are shown to 10 cm, or to 1 cm when the buyer typed it that way */
+function metres(n) { return n.toFixed(Math.round(n * 100) % 10 ? 2 : 1); }
 /* Plan of the buyer's pool beside the quote request, on the pages that show plain water */
 function poolPlan(s, L, W) {
   var k = (s.w < 760 ? Math.min(s.w - 36, 360) : s.w < 1080 ? 320 : 380) / 13.4, px = (m) => (m * k).toFixed(1) + 'px';
@@ -13,7 +15,40 @@ class DCLogic {
     Object.assign(this.state, typeof u === 'function' ? u(this.state) : u);
     if (this.redraw && !this.queued) { this.queued = true; queueMicrotask(() => { this.queued = false; if (this.redraw) this.redraw(); }); }
   }
+  /* Quote requests use where a value is heading, not where its animation is, so a request copied mid-turn is right */
+  aim(k) { return this.anim[k] ? this.anim[k].to : this.state[k]; }
+  size(k, l) { var r = this.stop ? 10 : 100; return Math.min(l[1], Math.max(l[0], Math.round(this.aim(k) * r) / r)); }
+  /* The page opens on an example pool. Only what the buyer has set counts as chosen; pool length and width count on every page */
+  has(k) { return k === 'L' || k === 'W' ? !!SHARED.set[k] && SHARED[k] <= this.max[k] : !!(this.state.set || {})[k]; }
+  mark(keys, off) {
+    keys.forEach((k) => {
+      if (this.has(k) === !off) return;
+      if (k === 'L' || k === 'W') { SHARED.set[k] = !off; SHARED[k] = Math.min(SHARED[k], this.max[k]); this.setState({}); }
+      else this.setState({ set: Object.assign({}, this.state.set, { [k]: !off }) });
+    });
+  }
+  fromShared() { this.from = {}; ['L', 'W'].forEach((k) => { this.from[k] = this.state[k] = Math.min(SHARED[k], this.max[k]); }); }
+  share(L, W) { [['L', L], ['W', W]].forEach((z) => { if (z[1] !== this.from[z[0]]) this.from[z[0]] = SHARED[z[0]] = z[1]; }); }
+  /* a list in the quote request; the empty first line means not chosen yet */
+  pick(k, f) { return (e) => { var v = e.target.value; this.mark([k], v === ''); if (v !== '') f(v); }; }
+  /* a typed number: used as soon as it is in range, and never replaced by an older value while it is not */
+  typed(k, l) {
+    var use = (n) => { this.halt(k); this.setState({ [k]: n }); this.mark([k]); }, read = (e) => parseFloat(e.target.value);
+    return {
+      input: (e) => { var n = read(e); if (n >= l[0] && n <= l[1]) use(n); else this.mark([k], true); },
+      change: (e) => { var n = read(e); if (isNaN(n)) { e.target.value = ''; this.mark([k], true); return; } n = Math.min(l[1], Math.max(l[0], n)); e.target.value = n; use(n); }
+    };
+  }
+  /* who is asking and for how many, on every page */
+  buyer(s, unit) {
+    var says = (k, v) => k + ': ' + (v || '').trim();
+    return { company: SHARED.company, country: SHARED.country, qty: s.qty || '', setCompany: (e) => { SHARED.company = e.target.value; this.setState({}); }, setCountry: (e) => { SHARED.country = e.target.value; this.setState({}); }, setQty: (e) => this.setState({ qty: e.target.value }),
+      lines: [says(unit, s.qty), says('Company', SHARED.company), says('Country', SHARED.country)] };
+  }
 }
+/* one line of a quote request */
+function told(name, known, value) { return name + ': ' + (known ? value : 'not chosen yet'); }
+var CHOOSE = [{ v: '', t: 'Choose' }];
 (function () {
   var get = (v, p) => p.trim().split('.').reduce((a, k) => (a == null ? a : a[k]), v);
   var fill = (t, v) => t.replace(/{{([^}]+)}}/g, (m, p) => { var x = get(v, p); return x == null ? '' : x; });
@@ -32,7 +67,7 @@ class DCLogic {
       el.removeAttribute(name);
       if (name === 'ref') { sets.push((v) => { if (!now.ref) { now.ref = 1; get(v, src.slice(2, -2))(el); } }); return; }
       if (/^on/.test(name)) { sets.push((v) => { if (!now[name]) el.addEventListener(name.slice(2), (e) => now[name](e)); now[name] = get(v, src.slice(2, -2)); }); return; }
-      if (name === 'value' && tag !== 'option') { value = (v) => { var x = fill(src, v); if (el.value !== x) el.value = x; }; return; }
+      if (name === 'value' && tag !== 'option') { value = (v) => { var x = fill(src, v), typing = tag === 'input' && el.type !== 'range' && document.activeElement === el; if (el.value !== x && !typing) el.value = x; }; return; }
       sets.push((v) => { var x = fill(src, v); if (now[name] !== x) { now[name] = x; el.setAttribute(name, x); } });
     });
     [...node.childNodes].forEach((c) => { var b = build(c); if (!b) return; el.append(...[].concat(b.el)); if (b.set) sets.push(b.set); });

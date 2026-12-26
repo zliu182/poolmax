@@ -1,8 +1,8 @@
-(function () { var t = document.createElement('template'); t.id = 'view-covers'; t.dataset.title = "Automatic Slatted Pool Covers Made to Size | Poolmax"; t.innerHTML = String.raw`
+(function () { var t = document.createElement('template'); t.id = 'view-covers'; t.dataset.title = "Automatic Slatted Pool Cover Manufacturer | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
 <span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="./" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">{{nav.a}}</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">{{nav.b}}</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">{{nav.c}}</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 
 <section ref="{{heroRef}}" aria-label="Pool and cover" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(90deg, rgb(140,168,194), rgb(127,157,187))">
@@ -12,8 +12,8 @@
 <input class="vh" type="range" aria-label="Cover drawn, percent" min="0" max="100" step="5" value="{{Cr}}" onInput="{{setC}}" onChange="{{setC}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
 <div class="grip" onPointerDown="{{dragHero}}" style="position: absolute; left: {{hx}}%; top: {{hy}}%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: ew-resize; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M11 8L4 15L11 22M19 8L26 15L19 22" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div>
 </div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">A cover cut to your pool</h1>
-<div style="position: absolute; left: 0; bottom: 0; width: 336px; box-sizing: border-box; min-width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Polycarbonate slats float on the water and roll away when you swim. Poolmax makes them to size for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Set your pool size</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
+<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none"><span style="display: block; margin: 0 0 12px 3px; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: 0">Automatic slatted pool covers</span>A cover cut to your pool</h1>
+<div style="position: absolute; left: 0; bottom: 0; width: 336px; box-sizing: border-box; min-width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Polycarbonate slats float on the water and roll away when you swim. Poolmax manufactures them to size for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Set your pool size</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
 </section>
 
 <section aria-label="The slats" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{slatCols}}; gap: 40px {{colGap}}px; align-items: end">
@@ -62,7 +62,7 @@
 </div></div>
 <div><span style="display: block; margin-bottom: 6px">{{openText}}</span><button type="button" class="press solid" onClick="{{toggle}}" style="{{btn}}">{{toggleLabel}}</button></div>
 </div>
-<p style="margin: 22px 0 0; padding: 0 {{pad}}px; max-width: 46em">A cover starts at a straight end and can only get narrower from there, so one roll fits these four shapes. For an oval or freeform pool, <a href="{{planMail}}">send us the plan</a>. The picture stops at 12 × 6 m, but covers on the deck, in a bench or on rails go up to 7 × 20 m. For a larger pool, <a href="{{bigMail}}">send us the size</a>.</p>
+<p style="margin: 22px 0 0; padding: 0 {{pad}}px; max-width: 46em">A cover starts at a straight end and can only get narrower from there, so one roll fits these four shapes. For an oval or freeform pool, <a href="{{planMail}}">send us the plan</a>. The drawing stops at 12 × 6 m, but you can type a size up to 20 × 7 m in the quote request. Covers on the deck, in a bench or on rails go that far. For a larger pool, <a href="{{bigMail}}">send us the size</a>.</p>
 </section>
 
 <section aria-label="Where the roll goes" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px 0">
@@ -81,13 +81,13 @@
 <img src="{{photo}}" alt="{{photoAlt}}" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
 <div style="max-width: 36em" aria-live="polite"><h3 style="margin: 0 0 8px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">{{mechTitle}}</h3><p style="margin: 0">{{mechWhy}}</p><p style="margin: 8px 0 0; font-weight: 600">{{mechFit}}</p></div>
 </div>
-<p style="margin: 32px 0 0; padding: 0 {{pad}}px; max-width: 46em">The roll can also go in a lidded pit beside the pool (model 19100), under a steel lid in the pool floor (19300, up to 6 × 20 m), or inside an underwater bench (19400, for pools up to 6 m wide).</p>
+<p style="margin: 32px 0 0; padding: 0 {{pad}}px; max-width: 46em">The roll can also go in a lidded pit beside the pool (model 19100), under a steel lid in the pool floor (19300, up to 6 × 20 m), or inside an underwater bench (19400, for pools up to 6 m wide). You can choose these in the quote request.</p>
 </section>
 
 <section aria-label="Slat colour" style="padding-top: {{gap}}px">
 <div style="padding: 0 {{pad}}px 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px">
 <h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Pick a slat colour</h2>
-<p style="margin: 0; max-width: 27em">Light slats blend with pale stone. Dark slats make the pool look deeper. The two solar slats have a black layer that takes in sun to warm the water. Screens shift colour, so ask for samples.</p>
+<p style="margin: 0; max-width: 27em">Light slats blend with pale stone. Dark slats make the pool look deeper. The two solar slats have a black layer that takes in sun to warm the water. Colours can look different on your screen, so ask for samples.</p>
 </div>
 <div style="position: relative; overflow: hidden; height: {{colH}}px; background: #A69D90">
 <div style="position: absolute; left: {{pic2.x}}px; top: {{pic2.y}}px; width: {{pic2.w}}px; height: {{pic2.h}}px">
@@ -129,7 +129,8 @@
 <details><summary>What is the warranty on a Poolmax cover?</summary><p>Three years on the slats and the motor.</p></details>
 <details><summary>What is the largest pool a cover can fit?</summary><p>Covers on the deck (18100), in a bench (18200) or on rails (18300) fit pools up to 7 × 20 m. Submerged covers have a tighter width limit, so send us your pool size.</p></details>
 <details><summary>How long does an order take, and is there a minimum?</summary><p>A cover takes 15 days to make, plus shipping. There is no minimum order, so you can order a single cover.</p></details>
-<details><summary>How do I ask for a quote?</summary><p>Set your pool size, roll position and slat colour on this page, then send the request by email or WhatsApp. Add your country and a photo of the pool.</p></details>
+<details><summary>Do you supply dealers and importers?</summary><p>Yes. Poolmax supplies pool builders, dealers and importers, and exports to Oceania, Europe, Asia, North America and South America. Tell us your company, country and quantity in the request.</p></details>
+<details><summary>How do I ask for a quote?</summary><p>Set your pool size, roll position and slat colour on this page, add your company and country, then send the request by email or WhatsApp.</p></details>
 </div>
 </section>
 
@@ -140,17 +141,21 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
+<label>Length (4 to 20 m)<input type="number" inputmode="decimal" min="4" max="20" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 7 m)<input type="number" inputmode="decimal" min="2.5" max="7" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
 <label>Shape<select value="{{shape}}" onChange="{{setShape}}"><sc-for list="{{shapeOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Slat colour<select value="{{colIx}}" onChange="{{setCol}}"><sc-for list="{{colOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="full">Roll position<select value="{{mech}}" onChange="{{setMech}}"><sc-for list="{{mechOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label>Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
+<label>Covers needed<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
 </div>
+<sc-if value="{{check}}"><p class="extra">{{check}}</p></sc-if>
 <div class="send">
 <a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a>
 <button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button>
 </div>
-<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. Add your country and a photo of the pool before you send it.</p>
+<p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. If you have a pool plan or photo, attach it.</p>
 </div>
 </div>
 </div>
@@ -158,25 +163,25 @@
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>House, terrace and cutaway pictures are renderings. The small installation pictures come from Poolmax.</footer>
 </div>
 `; document.body.appendChild(t); })();
-(function () { var t = document.createElement('template'); t.id = 'view-solar'; t.dataset.title = "Solar Pool Heating Panels, Sized for Your Roof | Poolmax"; t.innerHTML = String.raw`
+(function () { var t = document.createElement('template'); t.id = 'view-solar'; t.dataset.title = "Solar Pool Heating Panel Manufacturer | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
 <span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" style="padding: 10px 0; text-decoration: none">Covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="./" style="padding: 10px 0; text-decoration: none">{{nav.a}}</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">{{nav.b}}</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">{{nav.c}}</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="House through the day" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><sc-for list="{{frames}}" as="f" hint-placeholder-count="11"><img src="{{f.src}}" alt="{{f.alt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: {{f.op}}"></sc-for></div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">Heat the pool from the roof</h1>
+<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none"><span style="display: block; margin: 0 0 12px 3px; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: 0">Solar pool heating panels</span>Heat the pool from the roof</h1>
 <div style="{{track}}"><span style="{{trackBack}}"></span><span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #1B2430"></span><sc-for list="{{ticks}}" as="t" hint-placeholder-count="11"><span style="position: absolute; left: {{t.x}}%; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; background: #1B2430"></span></sc-for>
 <input class="vh" type="range" aria-label="Time of day" min="7" max="17" step="0.5" value="{{hour}}" onInput="{{setHour}}" onChange="{{setHour}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
 <div class="grip" onPointerDown="{{dragTime}}" style="position: absolute; left: {{hourX}}%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: #FFCB52; display: grid; place-items: center; cursor: ew-resize; touch-action: none; font-weight: 600; box-shadow: 0 6px 24px rgba(10,20,30,.35)">{{clock}}</div></div>
-<div style="position: absolute; left: 0; bottom: 0; width: {{capW}}; box-sizing: border-box; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Pool water runs through black tubes on the roof and comes back warm. Poolmax makes the panels for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your collector</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
+<div style="position: absolute; left: 0; bottom: 0; width: {{capW}}; box-sizing: border-box; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Pool water runs through black tubes on the roof and comes back warm. Poolmax manufactures the panels for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your collector</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
 </section>
 <section aria-label="The collector" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{slatCols}}; gap: 40px {{colGap}}px; align-items: end">
 <img src="img/tubes.webp" alt="Rows of thin black tubes joining a wider header pipe on a metal roof" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 30% 50%">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">The filter pump lifts the water, the sun heats it</h2>
+<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Pool water circulates through the panels, and the sun heats it</h2>
 <p style="margin: 28px 0 0; max-width: 32em">Water enters the wide pipe at the bottom, rises through the thin tubes and picks up heat on the way.</p>
-<p style="margin: 16px 0 0; max-width: 32em">Plan for Ezy panels on 70% of the pool surface, or glazed Maxi panels on 30%. The general rule from <a href="https://spasa.com.au/pool-and-spa-owners/faqs-tips-and-tricks/solar-pool-heating">SPASA Australia</a> is at least 80%, so add panels if you want a margin. A roof that gets less sun needs more.</p></div>
+<p style="margin: 16px 0 0; max-width: 32em">In full sun, Poolmax plans for Ezy panels on 70% of the pool surface, or glazed Maxi panels on 30%. The general guide from <a href="https://spasa.com.au/pool-and-spa-owners/faqs-tips-and-tricks/solar-pool-heating">SPASA Australia</a> is more cautious, at least 80%. Tell us if you want to size to that.</p></div>
 </section>
 <section aria-label="Ezy and Maxi panels compared" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px; padding-bottom: 34px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em">Ezy or Maxi?</h2><p style="margin: 0; max-width: 27em">Ezy is light but covers more of the roof. Maxi is much heavier, but needs less than half the area.</p></div>
@@ -187,6 +192,7 @@
 <div role="row" style="{{cmpRow}}; font-weight: 600"><span role="columnheader" aria-label="Detail" style="{{cmpHead}}"></span><span role="columnheader">Ezy</span><span role="columnheader">Maxi</span></div>
 <sc-for list="{{compare}}" as="r"><div role="row" style="{{cmpRow}}; border-top: 1px solid #C3CDD1"><span role="rowheader" style="{{cmpHead}}; font-weight: 600">{{r.k}}</span><span role="cell">{{r.a}}</span><span role="cell">{{r.b}}</span></div></sc-for>
 </div>
+<p style="margin: 20px 0 0; max-width: 46em">There is also a flexible EPDM rubber strip, 0.38 or 0.72 m wide and 3 or 6 m long. Choose it under Collector below.</p>
 <div style="margin-top: {{gapS}}px; display: grid; grid-template-columns: {{pairCols}}; gap: 30px 40px; align-items: center">
 <div style="position: relative; min-width: 0"><img src="img/maxi-layers.webp" alt="Maxi panel cut open to show the glass, tubes, insulation and tray. It is 2 m long and 1 m wide" width="860" height="632" loading="lazy" style="display: block; width: 100%; height: auto"><svg viewBox="0 0 860 632" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="713" cy="436" r="22" fill="#1B2430"></circle><text x="713" y="446" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">1</text><circle cx="660" cy="606" r="22" fill="#1B2430"></circle><text x="660" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">2</text><circle cx="565" cy="606" r="22" fill="#1B2430"></circle><text x="565" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">3</text><circle cx="486" cy="606" r="22" fill="#1B2430"></circle><text x="486" y="616" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">4</text><circle cx="740" cy="288" r="22" fill="#1B2430"></circle><text x="740" y="298" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">5</text><circle cx="40" cy="186" r="22" fill="#1B2430"></circle><text x="40" y="196" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">6</text><circle cx="232" cy="121" r="22" fill="#1B2430"></circle><text x="232" y="131" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="600">7</text></svg></div>
 <div style="min-width: 0"><h3 style="margin: 0 0 14px; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.015em">Inside a Maxi panel</h3><ol style="margin: 0; padding-left: 1.4em; max-width: 30em"><li style="padding: 4px 0 4px 6px">Toughened glass lets the sun in and keeps the wind off.</li><li style="padding: 4px 0 4px 6px">Silicone rubber tubes carry the pool water and take up the heat.</li><li style="padding: 4px 0 4px 6px">Insulation slows heat loss through the back.</li><li style="padding: 4px 0 4px 6px">A tray closes the panel underneath.</li><li style="padding: 4px 0 4px 6px">An aluminium frame holds it all together.</li><li style="padding: 4px 0 4px 6px">PPR header pipes bring the water in and out.</li><li style="padding: 4px 0 4px 6px">PPR swivel unions join one panel to the next.</li></ol></div>
@@ -209,16 +215,16 @@
 </div></div>
 <div style="padding: 26px {{pad}}px 0; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
 <label style="max-width: 100%"><span style="display: block; margin-bottom: 6px">Collector</span><select value="{{panelIx}}" onChange="{{setPanel}}" style="{{boxSel}}; max-width: 100%"><sc-for list="{{panelOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label><span style="display: block; margin-bottom: 6px">Roof is near</span><select value="{{city}}" onChange="{{setCity}}" style="{{boxSel}}"><sc-for list="{{cities}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label><span style="display: block; margin-bottom: 6px">Nearest city</span><select value="{{city}}" onChange="{{setCity}}" style="{{boxSel}}"><sc-for list="{{cities}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <sc-for list="{{steps}}" as="d" hint-placeholder-count="3"><div><span style="display: block; margin-bottom: 6px">{{d.name}}</span><div style="display: flex; align-items: center; gap: 6px"><button type="button" class="press solid" aria-label="{{d.less}}" onClick="{{d.down}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16" stroke="currentColor" stroke-width="2"></path></svg></button><span style="min-width: 84px; text-align: center; font-size: 30px; font-weight: 300; line-height: 48px">{{d.val}}</span><button type="button" class="press solid" aria-label="{{d.more}}" onClick="{{d.up}}" style="{{sq}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H16M9 2V16" stroke="currentColor" stroke-width="2"></path></svg></button></div></div></sc-for>
-<div style="max-width: 100%"><span style="display: block">{{count}} {{unit}}, model {{code}}</span><output style="display: block; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -.03em">{{need}} m²</output></div>
+<div style="max-width: 100%"><span style="display: block">Collector area needed</span><output style="display: block; font-size: 60px; font-weight: 300; line-height: 1; letter-spacing: -.03em">{{need}} m²</output><span style="display: block; margin-top: 8px">{{count}} {{unit}}, model {{code}}, {{total}} m² in total</span></div>
 </div>
 <p style="margin: 20px 0 0; padding: 0 {{pad}}px; max-width: 46em" aria-live="polite">{{verdict}}</p>
-<p style="margin: 8px 0 0; padding: 0 {{pad}}px; max-width: 46em">Cooler climates may need more panels. We’ll confirm the number in your quote.</p>
+<p style="margin: 8px 0 0; padding: 0 {{pad}}px; max-width: 46em">This is a first estimate. Shade, a cooler climate or a longer season may need more panels. We’ll confirm the number in your quote.</p>
 </section>
 <section aria-label="Compare roof faces" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px {{pad}}px">
 <div style="max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: {{faceCols}}; gap: 34px {{colGap}}px; align-items: center">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which side of the roof?</h2><p style="margin: 24px 0 0; max-width: 28em">Each bar is the collector your pool needs on that face, near {{cityName}} at a {{tilt}}° pitch. The shortest bar costs least. Pick one to turn the house.</p></div>
+<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which side of the roof?</h2><p style="margin: 24px 0 0; max-width: 28em">Each bar is the collector your pool needs on that face, near {{cityName}} at a {{tilt}}° pitch. The shortest bar needs the least collector area. Pick one to turn the house.</p></div>
 <div style="min-width: 0"><sc-for list="{{faces}}" as="f" hint-placeholder-count="8"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 3px 0; border: 0; background: none; color: #1B2430; text-align: left; cursor: pointer; font: {{f.wt}} 20px/1.2 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums tabular-nums"><span>{{f.name}}</span><span style="display: flex; align-items: center; gap: 12px"><span class="bar" style="display: block; flex: none; height: 30px; width: calc({{f.f}} * (100% - 76px)); background: {{f.bg}}"></span><span style="white-space: nowrap">{{f.m2}} m²</span></span></button></sc-for></div>
 </div></section>
 <div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
@@ -239,8 +245,9 @@
 <details><summary>How many panels does my pool need?</summary><p>It depends on the pool size, the type of collector, which way the roof faces, its pitch and where you are. The planner on this page gives an estimate, and we confirm the number in your quote. Cooler climates may need more panels.</p></details>
 <details><summary>Which way should the roof face?</summary><p>A roof facing the equator usually gets the most sun: north in the southern hemisphere and south in the northern hemisphere. The planner compares all eight directions for your city.</p></details>
 <details><summary>What is the warranty on solar collectors?</summary><p>Five years on Ezy panels, Maxi panels and EPDM strips.</p></details>
-<details><summary>How long does an order take?</summary><p>Solar collectors take 15 days to make, plus shipping.</p></details>
-<details><summary>How do I ask for a quote?</summary><p>Set your pool size, city, roof and collector on this page, then send the request by email or WhatsApp. Add a photo of the roof.</p></details>
+<details><summary>How long does an order take, and is there a minimum?</summary><p>Solar collectors take 15 days to make, plus shipping. There is no minimum order, so you can order for a single pool.</p></details>
+<details><summary>Do you supply dealers and importers?</summary><p>Yes. Poolmax supplies pool builders, dealers and importers, and exports to Oceania, Europe, Asia, North America and South America. Tell us your company, country and quantity in the request.</p></details>
+<details><summary>How do I ask for a quote?</summary><p>Set your pool size, city, roof and collector on this page, add your company and country, then send the request by email or WhatsApp.</p></details>
 </div>
 </section>
 
@@ -251,13 +258,17 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields roof">
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Roof faces<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="half">City<select value="{{city}}" onChange="{{setCity}}"><sc-for list="{{cities}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="half">Collector<select value="{{panelIx}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Length (4 to 12 m)<input type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Roof pitch (5 to 45°)<input type="number" inputmode="decimal" min="5" max="45" step="any" value="{{Tq}}" onInput="{{typeT}}" onChange="{{doneT}}"></label>
+<label class="half">Roof faces<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="half wide">City<select value="{{cityQ}}" onChange="{{setCityQ}}"><sc-for list="{{cityOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="most">Collector<select value="{{panelQ}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Pools to equip<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="half">Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label class="half">Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
 </div>
-<p class="extra">Quantity: {{count}}. Roof pitch: {{tilt}}°.</p>
+<p class="extra">{{estimate}}</p>
 <div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
 <p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
 </div>
@@ -267,16 +278,16 @@
 <footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>House, roof and terrace pictures are renderings. The brick house and panel pictures come from Poolmax.</footer>
 </div>
 `; document.body.appendChild(t); })();
-(function () { var t = document.createElement('template'); t.id = 'view-salt'; t.dataset.title = "Salt Water Pool Chlorinators, 5 to 50 g/h | Poolmax"; t.innerHTML = String.raw`
+(function () { var t = document.createElement('template'); t.id = 'view-salt'; t.dataset.title = "Salt Water Chlorinator Manufacturer, 5 to 50 g/h | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px {{pad}}px">
 <span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="index.html" style="padding: 10px 0; text-decoration: none">Covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar</a><a href="salt.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Salt</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="./" style="padding: 10px 0; text-decoration: none">{{nav.a}}</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">{{nav.b}}</a><a href="salt.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">{{nav.c}}</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="Clear water spreading through a green pool" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><img src="img/murky.webp" alt="Green pool beside a low house, turning clear from the far end" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none"><sc-for list="{{spread}}" as="f" hint-placeholder-count="4"><img src="img/clear.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; opacity: {{f.op}}; clip-path: {{f.clip}}"></sc-for></div>
-<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none">Clear water, made from salt</h1>
-<div style="position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">A salt chlorinator sits in the pump room and makes chlorine from the pool's own water. Poolmax makes it for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your cell</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
+<h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none"><span style="display: block; margin: 0 0 12px 3px; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: 0">Salt water chlorinators</span>Clear water, made from salt</h1>
+<div style="position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">A salt chlorinator sits in the pump room and makes chlorine from the pool's own water. Poolmax manufactures it for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Size your chlorinator</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
 <input class="vh" type="range" aria-label="How far the clear water has spread" min="0" max="100" step="5" value="{{Xr}}" onInput="{{setX}}" onChange="{{setX}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
 <div style="position: absolute; left: {{hx}}px; top: {{hy}}px; width: 0; height: 0"><span style="{{tag}}">Pull the clear water across</span><div class="grip" onPointerDown="{{dragX}}" style="position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: grab; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="transform: rotate(-27deg)"><path d="M10 9L2 17L10 25M24 9L32 17L24 25" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div></div>
 </section>
@@ -331,6 +342,7 @@
 <details><summary>What is the warranty on a chlorinator?</summary><p>Five years on the main unit and two years on the cell.</p></details>
 <details><summary>How long does an order take, and is there a minimum?</summary><p>A chlorinator takes 3 days to make, plus shipping. There is no minimum order, so you can order a single unit.</p></details>
 <details><summary>How do I choose a model?</summary><p>It depends on how much water the pool holds, how it is used and how long the pump runs each day. Set these on this page for an estimate, then send the request by email or WhatsApp with your country.</p></details>
+<details><summary>Do you supply dealers and importers?</summary><p>Yes. Poolmax supplies pool builders, dealers and importers, and exports to Oceania, Europe, Asia, North America and South America. Tell us your company, country and quantity in the request.</p></details>
 </div>
 </section>
 
@@ -341,11 +353,15 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Length<select value="{{Lt}}" onChange="{{setL}}"><sc-for list="{{Ls}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Width<select value="{{Wt}}" onChange="{{setW}}"><sc-for list="{{Ws}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Average depth<select value="{{Dt}}" onChange="{{setD}}"><sc-for list="{{Ds}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Length (4 to 12 m)<input type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Depth (0.8 to 2.5 m)<input type="number" inputmode="decimal" min="0.8" max="2.5" step="any" value="{{Dq}}" onInput="{{typeD}}" onChange="{{doneD}}"></label>
 <label>Model<select value="{{cell}}" onChange="{{setCell}}"><sc-for list="{{cellOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="full">Control box<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Controls<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Power<select value="{{volt}}" onChange="{{setVolt}}"><sc-for list="{{voltOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label>Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
+<label>Units needed<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
 </div>
 <p class="extra">{{use}}</p>
 <div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
@@ -354,6 +370,6 @@
 </div>
 </div>
 </section>
-<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>Pool, salt and terrace pictures are renderings. The picture of the control units comes from Poolmax.</footer>
+<footer style="padding: 20px {{pad}}px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>Pool, salt and terrace pictures are renderings. The clearing water shows the idea, not how fast a pool clears. The picture of the control units comes from Poolmax.</footer>
 </div>
 `; document.body.appendChild(t); })();
