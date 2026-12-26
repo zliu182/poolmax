@@ -116,9 +116,7 @@ select option{font-size:18px;color:#1B2430}
 .home p{margin:0;max-width:34em}
 .home .top{padding-left:var(--pad);padding-right:var(--pad)}
 .home .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#FFFFFF;font:600 19px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
-.home .btn.pale{background:var(--mist);color:var(--ink)}
 .home .top .btn{min-height:44px;margin-left:10px;padding:0 20px}
-.home .ask{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:6px}
 /* one pool, every product in its place */
 .scene{position:relative;overflow:hidden;background:#C3CDD3}
 .scene>div{position:relative}
@@ -131,43 +129,44 @@ select option{font-size:18px;color:#1B2430}
 .spot::after{content:'';position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FFFFFF;border:3px solid var(--ink);box-sizing:border-box}
 .spot:focus-visible{outline:0}.spot:focus-visible b,.spot:focus-visible i{outline:3px solid var(--sea);outline-offset:3px}
 .spot i{display:none}
+.spot.main{z-index:1}
+.spot.main b{font-size:clamp(15px,1.5vw,24px)}
 .at-salt b{transform:translateX(-26%)}
-.at-filters::before,.at-filters::after,.at-lids::before,.at-lids::after{display:none}
-.at-filters b{bottom:auto;top:4.1vw}
-.at-lids b{bottom:-1.1vw;transform:translateX(calc(-100% - 2.4vw))}
-.at-cleaners{--stem:3.2vw}.at-lights{--stem:5vw}.at-shower{--stem:5.6vw}
-.keys{display:none}
-.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 60px;padding:28px var(--pad)}
-.home .intro p{font-size:22px;line-height:1.35;max-width:36em}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
+.at-shower{--stem:5.6vw}
+/* the other products: a dot, and the name when pointed at */
+.spot:not(.main)::before{display:none}
+.spot:not(.main)::after{width:14px;height:14px;left:-7px;top:-7px;border:0;box-shadow:0 0 0 2px rgba(27,36,48,.55)}
+.spot:not(.main) b{opacity:0;bottom:16px;pointer-events:none;transition:opacity 160ms ease-out}
+.spot:not(.main):hover b,.spot:not(.main):focus-visible b{opacity:1}
+.at-cleaners b{transform:translateX(-70%)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 60px;padding:36px var(--pad) var(--gap)}
+.home .intro p{font-size:24px;line-height:1.35;max-width:32em}
+@media (min-width:760px){.home .intro .btn{display:none}}
+.intro ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}
+.intro li a{display:inline-flex;align-items:center;min-height:44px;color:#4A5563;text-decoration-color:#B9C6CC;text-underline-offset:6px}
 /* the three main product lines */
-.line{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center;background:var(--mist)}
-.line+.line{margin-top:12px}
+.line{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center}
+.line+.line{margin-top:clamp(40px,5vw,72px)}
 .line>img{width:100%;height:100%;min-height:460px;max-height:640px;object-fit:cover}
 .line>div{padding:36px var(--pad)}
 .line.flip>img{order:2}
 .home .line h2+p{margin-top:18px}
 .line dl{margin:22px 0 0}
-.line dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #B9C6CC}
+.line dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #D5DEE2}
 .line dt{color:#4A5563}.line dd{margin:0;font-weight:600}
 .home .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:22px}
 /* the other product lines */
 .more{padding:var(--gap) var(--pad)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:36px}
-.grid article{display:flex;flex-direction:column;align-items:flex-start}
-.grid article>div{width:100%;height:210px;margin-bottom:18px;display:grid;place-items:center}
-.grid article img{max-height:210px;object-fit:contain}
-.grid #lids img{width:100%;height:210px;object-fit:cover}
-.home .grid p{margin:6px 0 4px;font-size:18px;line-height:1.4}
-.grid .ask{margin-top:auto}
-.grid .unsure{background:var(--ink);color:#FFFFFF;padding:24px;justify-content:space-between;gap:20px}
-.home .unsure h3{font-weight:300;font-size:32px;line-height:1.1;letter-spacing:-.02em}
-.home .unsure p{margin:0}
-.home .unsure .btn{background:#FFFFFF;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 48px;margin-top:44px}
+.grid>*{display:block;text-decoration:none}
+.grid span{display:grid;place-items:center;width:100%;height:190px;margin-bottom:18px}
+.grid img{max-height:190px;object-fit:contain}
+.grid #lids img{width:100%;height:190px;object-fit:cover}
+.home .grid p{margin-top:6px;font-size:18px;line-height:1.4;color:#4A5563}
+.grid .unsure{align-self:end}
 /* installations and company */
 .jobs h2{padding:0 var(--pad)}
-.jobs ul{list-style:none;margin:30px 0 0;padding:0 var(--pad) 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad)}
-.jobs li{flex:0 0 clamp(260px,29vw,440px);scroll-snap-align:start;font-weight:600}
+.jobs ul{list-style:none;margin:30px 0 0;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .home .jobs img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding:var(--gap) var(--pad)}
 .who img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -185,26 +184,26 @@ select option{font-size:18px;color:#1B2430}
 .fields textarea:focus{outline:0;border-bottom-color:#0B6470;box-shadow:0 2px 0 #0B6470}
 .home .quote-note{margin:10px 0 0;max-width:42em}
 .home footer{padding:20px var(--pad) 28px;font-size:18px}
-@media (hover:hover) and (pointer:fine){.home .btn:hover,.home .unsure .btn:hover,.spot:hover b{background:var(--sea);color:#FFFFFF}}
+@media (hover:hover) and (pointer:fine){.home .btn:hover,.spot:hover b{background:var(--sea);color:#FFFFFF}.grid a:hover h3{text-decoration:underline;text-underline-offset:5px}}
 @media (max-width:1079px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.line dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 @media (max-width:899px){
 .scene h1{position:static;padding:20px var(--pad) 18px;background:#FFFFFF}
 .scene>div{width:122%;margin-left:-13%}
-.spot b,.spot::before,.spot::after{display:none}
-.spot i{display:grid;place-items:center;position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:var(--ink);font:600 16px/1 Ysabeau,Optima,sans-serif;font-variant-numeric:lining-nums;box-shadow:0 2px 8px rgba(10,20,30,.35)}
-.at-lids i{left:-22px}.at-filters i{top:0}.at-cleaners i{left:4px}
-.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;list-style:none;margin:0;padding:10px var(--pad) 0}
-.keys a{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid #C9D4D9;font-weight:600;font-size:18px;line-height:1.15;text-decoration:none}
-.keys i{flex:none;width:1.1em;font-style:normal;color:var(--sea)}
-.intro{padding-top:22px}.home .intro p{font-size:20px}
+.spot:not(.main){display:none}
+.spot{--stem:22px}
+.intro{padding-top:24px}.home .intro p{font-size:21px}
 }
 @media (max-width:759px){
 .home .top .btn{display:none}
 .line,.who,.form{grid-template-columns:minmax(0,1fr)}
 .line>img,.line.flip>img{order:0;min-height:0;height:auto;aspect-ratio:4/3}.line>div{padding:26px var(--pad) 32px}
 .line dl div{grid-template-columns:8.2em minmax(0,1fr);gap:12px}
-.grid{gap:36px 18px}.grid article>div,.grid #lids img{height:140px}.grid article img{max-height:140px}
-.home .grid h3{font-size:20px}.home .grid p{font-size:17px}.grid .unsure{padding:18px}.home .unsure h3{font-size:25px}
+.intro{grid-template-columns:minmax(0,1fr)}.intro .btn{justify-self:start}
+.line>div{padding:24px var(--pad) 8px}
+.grid{gap:40px 20px}.grid span{height:130px}.grid img{max-height:130px}.grid #lids img{height:130px}
+.home .grid h3{font-size:20px}.home .grid p{font-size:17px}
+.jobs ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad)}
+.jobs li{flex:0 0 78%;scroll-snap-align:start}
 .who img{order:-1}
 }
 </style>
@@ -220,36 +219,36 @@ select option{font-size:18px;color:#1B2430}
 <section class="scene" aria-label="Products around a pool">
 <h1><span>Poolmax, pool equipment manufacturer in Shenzhen, China</span>Pool equipment for builders, dealers and importers</h1>
 <div><img src="img/hero.webp" alt="Pool with a half-closed slatted cover beside a house with solar panels on the roof and pool equipment along the wall" width="2000" height="1000">
-<sc-for list="{{places}}" as="p"><a class="{{p.cls}}" href="{{p.href}}" style="{{p.css}}"><b>{{p.name}}</b><i>{{p.n}}</i></a></sc-for></div>
+<sc-for list="{{places}}" as="p"><a class="{{p.cls}}" href="{{p.href}}" style="{{p.css}}"><b>{{p.name}}</b></a></sc-for></div>
 </section>
-<ol class="keys"><sc-for list="{{places}}" as="p"><li><a href="{{p.href}}"><i>{{p.n}}</i>{{p.name}}</a></li></sc-for></ol>
-<section class="intro" aria-label="About Poolmax"><p>Poolmax makes automatic pool covers, solar heating and salt chlorinators, and supplies the other equipment a pool needs. Ask for one product or for everything in one request.</p><div class="acts"><a class="btn press" href="#quote">Get a quote</a><a class="btn pale press" href="#main-covers">See the products</a></div></section>
+<section class="intro" aria-label="About Poolmax"><p>Poolmax makes automatic pool covers, solar heating and salt chlorinators, and supplies the other equipment a pool needs.</p><a class="btn press" href="#quote">Get a quote</a>
+<ul aria-label="Other products"><sc-for list="{{also}}" as="a"><li><a href="{{a.href}}">{{a.name}}</a></li></sc-for></ul></section>
 <section class="line" id="main-covers">
 <img src="img/italy.webp" alt="Blue slatted cover half open on a pool in Italy, rolled into a timber bench">
 <div><h2>Pool covers</h2>
-<p>Floating slats close over the pool at the push of a button and keep the heat in the water. Each cover is made to the size of the pool.</p>
-<dl><div><dt>Largest pool</dt><dd>7 × 20 m for covers on the deck</dd></div><div><dt>Ways to fit the roll</dt><dd>Seven, above or below the deck</dd></div><div><dt>Slat colours</dt><dd>Eight</dd></div><div><dt>Warranty</dt><dd>Three years</dd></div><div><dt>Production</dt><dd>15 days</dd></div></dl>
-<p class="go"><a class="btn press" href="covers.html">Set your pool size</a><a class="ask" href="#quote" onClick="{{askCovers}}">Ask for a quote</a></p></div>
+<p>Floating slats close over the pool at the push of a button and keep the heat in. Each one is made to the size of the pool.</p>
+<dl><div><dt>Largest pool</dt><dd>7 × 20 m for covers on the deck</dd></div><div><dt>Warranty</dt><dd>Three years</dd></div><div><dt>Production</dt><dd>15 days</dd></div></dl>
+<p class="go"><a class="btn press" href="covers.html">Set your pool size</a></p></div>
 </section>
 <section class="line flip" id="main-solar">
 <img src="img/solar.webp" alt="Black solar panels on the roof of a brick house beside a pool">
 <div><h2>Solar heating</h2>
-<p>Pool water runs through black panels on the roof and comes back warm. The panels heat water. They do not make electricity.</p>
-<dl><div><dt>Panel types</dt><dd>Ezy, glazed Maxi and flexible EPDM</dd></div><div><dt>Sizes</dt><dd>From 3 × 0.38 m strips to 4 × 1 m panels</dd></div><div><dt>Warranty</dt><dd>Five years</dd></div><div><dt>Production</dt><dd>15 days</dd></div></dl>
-<p class="go"><a class="btn press" href="solar.html">Plan your panels</a><a class="ask" href="#quote" onClick="{{askSolar}}">Ask for a quote</a></p></div>
+<p>Black panels on the roof warm the pool water. They do not make electricity.</p>
+<dl><div><dt>Panel types</dt><dd>Ezy, glazed Maxi and flexible EPDM</dd></div><div><dt>Warranty</dt><dd>Five years</dd></div><div><dt>Production</dt><dd>15 days</dd></div></dl>
+<p class="go"><a class="btn press" href="solar.html">Plan your panels</a></p></div>
 </section>
 <section class="line" id="main-salt">
 <img src="img/chlor.webp" alt="Rows of chlorinator control units, with blue screens">
 <div><h2>Salt chlorinators</h2>
 <p>A little salt in the pool water becomes chlorine, so nobody has to add it by hand every day.</p>
-<dl><div><dt>Models</dt><dd>Six, from 5 to 50 g of chlorine an hour</dd></div><div><dt>Largest pool</dt><dd>100 m³</dd></div><div><dt>Warranty</dt><dd>Five years on the main unit, two on the cell</dd></div><div><dt>Production</dt><dd>3 days</dd></div></dl>
-<p class="go"><a class="btn press" href="salt.html">Find your model</a><a class="ask" href="#quote" onClick="{{askSalt}}">Ask for a quote</a></p></div>
+<dl><div><dt>Largest pool</dt><dd>100 m³</dd></div><div><dt>Warranty</dt><dd>Five years, two on the cell</dd></div><div><dt>Production</dt><dd>3 days</dd></div></dl>
+<p class="go"><a class="btn press" href="salt.html">Find your model</a></p></div>
 </section>
 <section class="more" id="more"><h2>More for the same pool</h2>
-<div class="grid"><sc-for list="{{more}}" as="m"><article id="{{m.id}}"><div><img src="{{m.img}}" alt="{{m.alt}}" loading="lazy"></div><h3>{{m.name}}</h3><p>{{m.text}}</p><a class="ask" href="#quote" onClick="{{m.ask}}">Ask for a quote</a></article></sc-for><article class="unsure"><h3>Not sure what the pool needs?</h3><p>Send us the plan or a photo and tell us the country.</p><a class="btn press" href="#quote">Ask us</a></article></div>
+<div class="grid"><sc-for list="{{more}}" as="m"><a id="{{m.id}}" href="#quote" onClick="{{m.ask}}"><span><img src="{{m.img}}" alt="{{m.alt}}" loading="lazy"></span><h3>{{m.name}}</h3><p>{{m.text}}</p></a></sc-for><div class="unsure"><h3>Need something here?</h3><p>Choose a product to add it to your quote request.</p></div></div>
 </section>
-<section class="jobs"><h2>Covers already in place</h2><ul tabindex="0" aria-label="Installation photos"><sc-for list="{{jobs}}" as="j"><li><img src="{{j.img}}" alt="{{j.alt}}" loading="lazy">{{j.place}}</li></sc-for></ul></section>
-<section class="who"><div><h2>Made and shipped from Shenzhen</h2><p>Shenzhen Poolmax Pool Equipment Co., Ltd. exports to Oceania, Europe, Asia, North America and South America.</p><p>There is no minimum order for covers, solar panels or chlorinators. You can order for a single pool.</p></div><img src="img/factory.webp" alt="Poolmax building in Shenzhen" loading="lazy"></section>
+<section class="jobs"><h2>Covers already in place</h2><ul aria-label="Installation photos"><sc-for list="{{jobs}}" as="j"><li><img src="{{j.img}}" alt="{{j.alt}}" loading="lazy">{{j.place}}</li></sc-for></ul></section>
+<section class="who"><div><h2>Made and shipped from Shenzhen</h2><p>Poolmax exports to Oceania, Europe, Asia, North America and South America. Covers, solar panels and chlorinators have no minimum order.</p></div><img src="img/factory.webp" alt="Poolmax building in Shenzhen" loading="lazy"></section>
 <section class="many" id="quote" ref="{{quoteRef}}"><h2>Ask for a quote</h2>
 <div class="form">
 <div role="group" aria-label="Which products?"><span class="ask-for">Which products? Choose one or more</span><div class="chips"><sc-for list="{{products}}" as="c"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.name}}</button></sc-for></div></div>
