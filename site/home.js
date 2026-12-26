@@ -1,17 +1,10 @@
 /* Home page: every product in its place around one pool, and one quote request for several products */
 (function () {
-/* x and y: where the product is in hero.webp, in percent. to: the section it opens.
-   Only the three main lines carry a label on the picture; the rest are dots that show their name on hover */
+/* The three main lines. x and y: where the product is in hero.webp, in percent. to: the section it opens */
 var PLACES = [
-  { name: 'Pool covers', to: 'main-covers', main: true, at: 'covers', x: 52, y: 87 },
-  { name: 'Solar heating', to: 'main-solar', main: true, at: 'solar', x: 42.4, y: 35.25 },
-  { name: 'Salt chlorinators', to: 'main-salt', main: true, at: 'salt', x: 20.33, y: 63.94 },
-  { name: 'Filters and pumps', to: 'filters', at: 'filters', x: 16.97, y: 77.22 },
-  { name: 'Heat pumps', to: 'heat-pumps', at: 'heat', x: 50.22, y: 66.55 },
-  { name: 'Solar showers', to: 'showers', at: 'shower', x: 73.24, y: 53.35 },
-  { name: 'Pool lights', to: 'lights', at: 'lights', x: 78.93, y: 81.28 },
-  { name: 'Pool cleaners', to: 'cleaners', at: 'cleaners', x: 85.13, y: 86.06 },
-  { name: 'Skimmer lids', to: 'lids', at: 'lids', x: 76.25, y: 94.05 }
+  { name: 'Pool covers', to: 'main-covers', at: 'covers', x: 52, y: 87 },
+  { name: 'Solar heating', to: 'main-solar', at: 'solar', x: 42.4, y: 35.25 },
+  { name: 'Salt chlorinators', to: 'main-salt', at: 'salt', x: 20.33, y: 63.94 }
 ];
 /* Product lines without a page of their own. Facts from the 2026 catalogue */
 var MORE = [
@@ -28,7 +21,7 @@ var JOBS = [
   { img: 'img/spain.webp', place: 'Spain', alt: 'Blue cover on a pool beside a terrace with a sea view' },
   { img: 'img/hainan.webp', place: 'Hainan, China', alt: 'White cover closed on a courtyard pool' }
 ];
-var PRODUCTS = ['Pool covers', 'Solar heating', 'Salt chlorinators'].concat(MORE.map((m) => m.name));
+var PRODUCTS = ['Automatic pool covers', 'Solar heating', 'Salt chlorinators'].concat(MORE.map((m) => m.name));
 /* keep a number and its unit on one line */
 var tight = (t) => t.replace(/(\d) (m|mm|kW|m²)(?![\w²])/g, '$1\u00a0$2').replace(/ × /g, '\u00a0×\u00a0');
 class HomePage extends DCLogic {
@@ -42,7 +35,7 @@ class HomePage extends DCLogic {
     var body = 'Hello,\n\nPlease quote for:\n' + ['Products: ' + (want.join(', ') || 'not chosen yet'), told('Country or region', SHARED.country, SHARED.country), 'Company: ' + SHARED.company.trim(), 'Pool size, quantity or questions: ' + note].join('\n') + '\n';
     return Object.assign(buyer, {
       quoteRef: this.quoteRef, toQuote: () => this.quote.scrollIntoView(),
-      places: PLACES.map((p, i) => ({ n: i + 1, name: p.name, href: '#' + p.to, cls: 'spot at-' + p.at + (p.main ? ' main' : ''), css: 'left: ' + p.x + '%; top: ' + p.y + '%' })),
+      places: PLACES.map((p) => ({ name: p.name, href: '#' + p.to, cls: 'spot at-' + p.at, css: 'left: ' + p.x + '%; top: ' + p.y + '%' })),
       also: MORE.map((m) => ({ name: m.name, href: '#' + m.id })),
       more: MORE.map((m) => ({ id: m.id, img: m.img, name: m.name, alt: m.alt, text: tight(m.text), ask: () => this.add(m.name) })), jobs: JOBS,
       products: PRODUCTS.map((n) => ({ name: n, on: s.want.indexOf(n) >= 0, pick: () => this.setState({ want: s.want.indexOf(n) >= 0 ? this.state.want.filter((z) => z !== n) : this.state.want.concat(n) }) })),
