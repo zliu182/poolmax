@@ -141,14 +141,15 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Length (4 to 20 m)<input type="number" inputmode="decimal" min="4" max="20" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 7 m)<input type="number" inputmode="decimal" min="2.5" max="7" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Length (4 to 20 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="20" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 7 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="7" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
 <label>Shape<select value="{{shape}}" onChange="{{setShape}}"><sc-for list="{{shapeOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Slat colour<select value="{{colIx}}" onChange="{{setCol}}"><sc-for list="{{colOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="full">Roll position<select value="{{mech}}" onChange="{{setMech}}"><sc-for list="{{mechOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
-<label>Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
-<label>Covers needed<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label>Covers needed<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="full">New or existing pool<select value="{{poolAge}}" onChange="{{setPool}}"><sc-for list="{{poolOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 </div>
 <sc-if value="{{check}}"><p class="extra">{{check}}</p></sc-if>
 <div class="send">
@@ -258,15 +259,17 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields roof">
-<label>Length (4 to 12 m)<input type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 6 m)<input type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
-<label>Roof pitch (5 to 45°)<input type="number" inputmode="decimal" min="5" max="45" step="any" value="{{Tq}}" onInput="{{typeT}}" onChange="{{doneT}}"></label>
+<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Roof pitch (5 to 45°)<input placeholder="Type here" type="number" inputmode="decimal" min="5" max="45" step="any" value="{{Tq}}" onInput="{{typeT}}" onChange="{{doneT}}"></label>
 <label class="half">Roof faces<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="half wide">City<select value="{{cityQ}}" onChange="{{setCityQ}}"><sc-for list="{{cityOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="most">Collector<select value="{{panelQ}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Pools to equip<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
-<label class="half">Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
-<label class="half">Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
+<label>Pools to equip<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="half">Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label class="half wide">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="most">Roof notes<input placeholder="Material, shade, free area" type="text" value="{{roofNotes}}" onInput="{{setRoofNotes}}"></label>
+<label class="wide">Months of use<input placeholder="Type here" type="text" value="{{months}}" onInput="{{setMonths}}"></label>
 </div>
 <p class="extra">{{estimate}}</p>
 <div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
@@ -353,15 +356,16 @@
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Length (4 to 12 m)<input type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 6 m)<input type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
-<label>Depth (0.8 to 2.5 m)<input type="number" inputmode="decimal" min="0.8" max="2.5" step="any" value="{{Dq}}" onInput="{{typeD}}" onChange="{{doneD}}"></label>
+<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Depth (0.8 to 2.5 m)<input placeholder="Type here" type="number" inputmode="decimal" min="0.8" max="2.5" step="any" value="{{Dq}}" onInput="{{typeD}}" onChange="{{doneD}}"></label>
 <label>Model<select value="{{cell}}" onChange="{{setCell}}"><sc-for list="{{cellOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Controls<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Power<select value="{{volt}}" onChange="{{setVolt}}"><sc-for list="{{voltOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
-<label>Country<input type="text" autocomplete="country-name" value="{{country}}" onInput="{{setCountry}}"></label>
-<label>Units needed<input type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label>Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label>Units needed<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label class="full">New or existing pool<select value="{{poolAge}}" onChange="{{setPool}}"><sc-for list="{{poolOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 </div>
 <p class="extra">{{use}}</p>
 <div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
