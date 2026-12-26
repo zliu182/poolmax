@@ -102,7 +102,7 @@ line(c) { var t = clamp(c, 0, 99.99) / 5, i = Math.floor(t), f = t - i, a = EDGE
 clip(c) { if (c < .5) return 'polygon(0 0, 0 0, 0 0)'; var l = this.line(c), z = EDGE[0]; return 'polygon(' + [z[0], z[1], l[1], l[0]].map((q) => ((q[0] - 15) / .8).toFixed(2) + '% ' + ((q[1] - 52) / .36).toFixed(2) + '%').join(', ') + ')'; }
 pic(w0, hh, fx, fy) { var w = Math.max(w0, hh * 1.6), h = w / 1.6; return { x: Math.round(-(w - w0) * fx), y: Math.round(Math.min(0, (hh - h) * fy)), w: Math.round(w), h: Math.round(h) }; }
 heroPic(s) { var q; if (s.w < 760) { q = this.pic(s.w, 700 * (this.heroTall(s) - 331) / 441, .46, 1); q.y = 95; return q; } return this.pic(s.w, this.heroTall(s), .5, 0); }
-heroTall(s) { return s.w < 760 ? clamp(s.h - 80, 560, 770) : Math.round(clamp(Math.min(s.h - 80, clamp(s.w / 1.6, 900, 1240)), 540, 1240)); }
+heroTall(s) { return s.w < 760 ? clamp(s.h - 112, 560, 770) : Math.round(clamp(Math.min(s.h - 80, clamp(s.w / 1.6, 900, 1240)), 540, 1240)); }
 dragHero(e) {
 var p = this.heroPic(this.state), mid = (c) => { var l = this.line(c); return (l[0][0] + l[1][0]) / 2; };
 this.grab(e, ['C'], (dx, dy, st) => { var x = mid(st.C) + dx / p.w * 100, c = 0, lo = 0, hi = 100, i; for (i = 0; i < 14; i++) { c = (lo + hi) / 2; if (mid(c) < x) lo = c; else hi = c; } return { C: x <= mid(0) ? 0 : x >= mid(100) ? 100 : c }; });
@@ -139,7 +139,7 @@ var body = 'Hello,\n\nPlease quote for this pool cover:\n' + [told('Roll positio
 var btn = 'min-height: 54px; padding: 0 26px; border: 0; background: ' + ink + '; color: #FFFFFF; font: 600 20px/1 Ysabeau, Optima, sans-serif; cursor: pointer';
 var typeL = this.typed('L', FULL.L), typeW = this.typed('W', FULL.W), ho = this.heroTall(s), mk = (ph ? Math.min(s.w - 36, 360) : mid ? 320 : 380) / 13.4;
 return Object.assign(buyer, {
-nav: s.w < 900 ? { a: 'Covers', b: 'Solar', c: 'Salt' } : { a: 'Pool covers', b: 'Solar heating', c: 'Salt chlorinators' }, heroRef: this.heroRef, planRef: this.planRef, quoteRef: this.quoteRef, wide: !ph, ph: ph, pad: pad, padIn: ph ? pad : 28, gap: ph ? 64 : 120, gapS: ph ? 52 : 84, colGap: ph ? 0 : Math.round(s.w * .07), h2: Math.round(clamp(s.w * .05, 40, 72)),
+heroRef: this.heroRef, planRef: this.planRef, quoteRef: this.quoteRef, wide: !ph, ph: ph, pad: pad, padIn: ph ? pad : 28, gap: ph ? 64 : 120, gapS: ph ? 52 : 84, colGap: ph ? 0 : Math.round(s.w * .07), h2: Math.round(clamp(s.w * .05, 40, 72)),
 heroH: ho, pic: this.heroPic(s), noteR: ph ? 18 : 28, noteW: ph ? s.w : 336 + pad, h1Top: ph ? 20 : 30, h1Size: Math.round(ph ? clamp(s.w * .118, 40, 80) : clamp(s.w * .048, 48, 88)), h1Max: ph ? '6.4em' : 'none',
 sceneNew: SCENE[s.col], sceneOld: SCENE[s.old], heroClip: this.clip(s.C), fullClip: this.clip(100), wipeClip: this.clip(s.wipe), hx: (l[0][0] + l[1][0]) / 2, hy: (l[0][1] + l[1][1]) / 2, Cr: Math.round(s.C / 5) * 5,
 setC: (e) => { this.halt('C'); this.setState({ C: +e.target.value }); }, dragHero: (e) => this.dragHero(e), toPlan: () => this.goTo(this.plan), toQuote: () => this.goTo(this.quote), btn: btn, main: ph ? btn.replace('0 26px', '0 12px').replace('600 20px', '600 18px') + '; white-space: nowrap' : btn, quiet: btn.replace('0 26px', '0 12px').replace('600 20px', '600 18px').replace('background: ' + ink + '; color: #FFFFFF', 'background: #E4EAEC; color: ' + ink), sq: 'width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: ' + ink + '; cursor: pointer',
