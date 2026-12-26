@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Automatic Slatted Pool Cover Manufacturer | Poolmax</title>
-<meta name="description" content="Poolmax makes automatic slatted pool covers to size for pool builders, dealers and importers. Deck, bench and rail models fit pools up to 7 × 20 m. Ask for a trade quote.">
+<title>Pool Equipment Manufacturer in China | Poolmax</title>
+<meta name="description" content="Poolmax makes automatic pool covers, solar pool heating and salt chlorinators in Shenzhen, China, and supplies the other equipment a pool needs. Trade quotes.">
 <link rel="canonical" href="https://poolmaxpool.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Poolmax">
-<meta property="og:title" content="Automatic Slatted Pool Cover Manufacturer | Poolmax">
-<meta property="og:description" content="Poolmax makes automatic slatted pool covers to size for pool builders, dealers and importers. Deck, bench and rail models fit pools up to 7 × 20 m. Ask for a trade quote.">
+<meta property="og:title" content="Pool Equipment Manufacturer in China | Poolmax">
+<meta property="og:description" content="Poolmax makes automatic pool covers, solar pool heating and salt chlorinators in Shenzhen, China, and supplies the other equipment a pool needs. Trade quotes.">
 <meta property="og:url" content="https://poolmaxpool.ca/">
 <meta property="og:image" content="https://poolmaxpool.ca/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,6 +52,13 @@ select option{font-size:18px;color:#1B2430}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .top nav{display:flex;align-items:center;gap:26px;font-weight:600;white-space:nowrap}
 @media (max-width:759px){.top{flex-wrap:wrap;gap:2px;padding-top:10px;padding-bottom:0}.top nav{width:100%;justify-content:space-between;gap:10px;font-size:clamp(15px,4.7vw,19px)}}
+.logo{background:#1B2430;padding:8px 14px;line-height:0}
+.logo img{display:block;width:102px;height:36px}
+.top nav a{padding:10px 0;text-decoration:none}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:7px}
+@media (max-width:1079px){.top nav{gap:18px}}
+@media (min-width:760px) and (max-width:899px){.top nav{gap:12px;font-size:17px}.top nav button{margin-left:0!important}}
+@media (max-width:759px){.top{position:relative}.top .all{position:absolute;right:18px;top:16px}}
 /* How it works, on the salt page */
 .how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
 .how li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;max-width:36em}
@@ -99,15 +106,162 @@ select option{font-size:18px;color:#1B2430}
 .send>button{background:#FFFFFF;color:#1B2430}
 .quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
 @media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
+/* Home page */
+.home{--ink:#1B2430;--sea:#0B6470;--mist:#E4EAEC;--pad:clamp(18px,3.3vw,48px);--gap:clamp(56px,8vw,112px);background:#FFFFFF;color:var(--ink);font:400 20px/1.45 Ysabeau,Optima,'Gill Sans',sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+.home *{box-sizing:border-box;min-width:0}
+.home img{display:block;max-width:100%}
+.home h1,.home h2{margin:0;font-weight:300;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.home h2{font-size:clamp(38px,4.4vw,64px)}
+.home h3{margin:0;font-weight:600;font-size:22px;line-height:1.2}
+.home p{margin:0;max-width:34em}
+.home .top{padding-left:var(--pad);padding-right:var(--pad)}
+.home .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#FFFFFF;font:600 19px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
+.home .top .btn{min-height:44px;margin-left:10px;padding:0 20px}
+/* one pool, every product in its place */
+.scene{position:relative;overflow:hidden;background:#C3CDD3}
+.scene>div{position:relative}
+.home .scene img{width:100%;height:auto;aspect-ratio:2}
+.scene h1{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(16px,2.1vw,40px);font-size:clamp(34px,4.5vw,84px)}
+.scene h1 span{display:block;margin:0 0 .35em 3px;font-weight:600;font-size:clamp(17px,1.5vw,24px);line-height:1.2;letter-spacing:0}
+.spot{position:absolute;width:0;height:0;--stem:3.6vw}
+.spot b{position:absolute;left:0;bottom:calc(var(--stem) - 1px);transform:translateX(-50%);padding:.42em .7em;background:#FFFFFF;color:var(--ink);font-weight:600;font-size:clamp(15px,1.5vw,24px);line-height:1.15;white-space:nowrap;box-shadow:0 4px 18px rgba(10,20,30,.22);transition:background-color 160ms ease-out,color 160ms ease-out}
+.spot::before{content:'';position:absolute;left:-1px;bottom:0;width:2px;height:var(--stem);background:#FFFFFF}
+.spot::after{content:'';position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FFFFFF;border:3px solid var(--ink);box-sizing:border-box}
+.spot:focus-visible{outline:0}.spot:focus-visible b{outline:3px solid var(--sea);outline-offset:3px}
+.at-salt b{transform:translateX(-26%)}
+.intro{padding:36px var(--pad) var(--gap)}
+.home .intro p{font-size:24px;line-height:1.35;max-width:32em}
+@media (min-width:760px){.home .intro .btn{display:none}}
+.home .intro .terms{margin-top:16px;font-size:18px}
+.intro ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}
+.intro li a{display:inline-flex;align-items:center;min-height:44px;color:#4A5563;text-decoration-color:#B9C6CC;text-underline-offset:6px}
+/* the three main product lines */
+.line{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center}
+.line+.line{margin-top:clamp(40px,5vw,72px)}
+.line>img{width:100%;height:100%;min-height:460px;max-height:640px;object-fit:cover}
+.line>div{padding:36px var(--pad)}
+.line.flip>img{order:2}
+.home .line h2+p{margin-top:18px}
+.line dl{margin:22px 0 0}
+.line dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #D5DEE2}
+.line dt{color:#4A5563}.line dd{margin:0;font-weight:600}
+.home .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:22px}
+/* the other product lines */
+.more{padding:var(--gap) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 48px;margin-top:44px}
+.grid span{display:grid;place-items:center;width:100%;height:190px;margin-bottom:18px}
+.grid img{max-height:190px;object-fit:contain}
+.grid #lids img{width:100%;height:190px;object-fit:cover}
+.grid a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-decoration-color:#8FA3AC;text-decoration-thickness:1px;text-underline-offset:6px}
+.home .grid p{margin-top:8px;font-size:18px;line-height:1.4;color:#4A5563}
+/* installations and company */
+.jobs h2{padding:0 var(--pad)}
+.jobs ul{list-style:none;margin:30px 0 0;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home .jobs img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding:var(--gap) var(--pad)}
+.who img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.home .who p{margin-top:18px}
+/* one request for several products */
+.many{background:var(--mist);padding:clamp(36px,5vw,64px) var(--pad)}
+.form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);margin-top:22px}
+.form .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ask-for{font-size:16px;color:#4A5563}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:44px;padding:0 16px;border:0;background:#FFFFFF;color:var(--ink);font:600 20px/1.1 Ysabeau,Optima,sans-serif;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
+.chips button[aria-pressed=true]{background:var(--sea);color:#FFFFFF}
+.fields textarea{display:block;width:100%;padding:6px 2px;border:0;border-bottom:1px solid #8FA3AC;border-radius:0;background:transparent;color:#0B5560;font:400 20px/1.3 Ysabeau,Optima,sans-serif;resize:vertical}
+.fields textarea:focus{outline:0;border-bottom-color:#0B6470;box-shadow:0 2px 0 #0B6470}
+.home .quote-note{margin:10px 0 0;max-width:42em}
+.home footer{padding:20px var(--pad) 28px;font-size:18px}
+@media (hover:hover) and (pointer:fine){.home .btn:hover,.spot:hover b{background:var(--sea);color:#FFFFFF}.grid a:hover{color:var(--sea)}}
+@media (max-width:1079px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.line dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (max-width:899px){
+.scene h1{position:static;padding:20px var(--pad) 18px;background:#FFFFFF}
+.scene>div{width:122%;margin-left:-13%}
+.spot{--stem:22px}
+.intro{padding-top:24px}.home .intro p{font-size:21px}
+}
+@media (max-width:759px){
+.home .top .btn{display:none}
+.line,.who,.form{grid-template-columns:minmax(0,1fr)}
+.line>img,.line.flip>img{order:0;min-height:0;height:auto;aspect-ratio:4/3}.line>div{padding:26px var(--pad) 32px}
+.line dl div{grid-template-columns:8.2em minmax(0,1fr);gap:12px}
+.home .intro .btn{margin-top:20px}
+.many .send>*{width:100%;justify-content:center}.many .send>button{background:none;text-decoration:underline;text-underline-offset:6px}
+.line>div{padding:24px var(--pad) 8px}
+.grid{gap:40px 20px}.grid span{height:130px}.grid img{max-height:130px}.grid #lids img{height:130px}
+.home .grid h3{font-size:20px}.home .grid p{font-size:17px}
+.jobs ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad)}
+.jobs li{flex:0 0 78%;scroll-snap-align:start}
+.who img{order:-1}
+}
 </style>
 </head>
 <body>
 <div id="root"></div><!--/root-->
+<template id="view-home" data-title="Pool Equipment Manufacturer in China | Poolmax" data-description="Poolmax makes automatic pool covers, solar pool heating and salt chlorinators in Shenzhen, China, and supplies the other equipment a pool needs. Trade quotes.">
+<div class="home">
+<header class="top">
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><button type="button" class="btn press" onClick="{{toQuote}}">Get a quote</button></nav>
+</header>
+<section class="scene" aria-label="Products around a pool">
+<h1><span>Poolmax makes pool equipment in Shenzhen, China, for builders, dealers and importers</span>Pool covers, solar heating, salt chlorinators and more</h1>
+<div><img src="img/hero.webp" alt="Pool with a half-closed slatted cover beside a house with solar panels on the roof and pool equipment along the wall" width="2000" height="1000">
+<sc-for list="{{places}}" as="p"><a class="{{p.cls}}" href="{{p.href}}" style="{{p.css}}"><b>{{p.name}}</b></a></sc-for></div>
+</section>
+<section class="intro" aria-label="About Poolmax"><p>Poolmax also supplies:</p>
+<ul><sc-for list="{{also}}" as="a"><li><a href="{{a.href}}">{{a.name}}</a></li></sc-for></ul>
+<p class="terms">No minimum order for pool covers, solar heating and salt chlorinators.</p>
+<a class="btn press" href="#quote">Get a quote</a></section>
+<section class="line" id="main-covers">
+<img src="img/italy.webp" alt="Blue slatted cover half open on a pool in Italy, rolled into a timber bench">
+<div><h2>Automatic pool covers</h2>
+<p>Floating slats unroll over the pool at the push of a button and keep the heat in. Each one is made to the size of the pool.</p>
+<dl><div><dt>Pool size</dt><dd>Up to 7 × 20 m with the roll on the deck</dd></div><div><dt>Warranty</dt><dd>Three years</dd></div><div><dt>Production time</dt><dd>15 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="covers.html">See pool covers</a></p></div>
+</section>
+<section class="line flip" id="main-solar">
+<img src="img/solar.webp" alt="Black solar panels on the roof of a brick house beside a pool">
+<div><h2>Solar heating</h2>
+<p>Black panels on the roof warm the pool water. They do not make electricity.</p>
+<dl><div><dt>Panel types</dt><dd>Light plastic, glass-covered or flexible rubber</dd></div><div><dt>Warranty</dt><dd>Five years</dd></div><div><dt>Production time</dt><dd>15 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="solar.html">See solar heating</a></p></div>
+</section>
+<section class="line" id="main-salt">
+<img src="img/chlor.webp" alt="Rows of chlorinator control units, with blue screens">
+<div><h2>Salt chlorinators</h2>
+<p>A little salt in the pool water becomes chlorine, so nobody has to add it by hand every day.</p>
+<dl><div><dt>Pool volume</dt><dd>Up to 100 m³ of water</dd></div><div><dt>Warranty</dt><dd>Five years on the main unit, two years on the cell</dd></div><div><dt>Production time</dt><dd>3 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="salt.html">See salt chlorinators</a></p></div>
+</section>
+<section class="more" id="more"><h2>Other pool equipment</h2>
+<div class="grid"><sc-for list="{{more}}" as="m"><div id="{{m.id}}"><span><img src="{{m.img}}" alt="{{m.alt}}" loading="lazy"></span><h3>{{m.name}}</h3><p>{{m.text}}</p><a href="#quote" aria-label="Add {{m.name}} to quote" onClick="{{m.ask}}">Add to quote</a></div></sc-for></div>
+</section>
+<section class="jobs"><h2>Installed pool covers</h2><ul aria-label="Installation photos"><sc-for list="{{jobs}}" as="j"><li><img src="{{j.img}}" alt="{{j.alt}}" loading="lazy">{{j.place}}</li></sc-for></ul></section>
+<section class="who"><div><h2>Shipped from Shenzhen</h2><p>Poolmax exports to Oceania, Europe, Asia, North America and South America.</p></div><img src="img/factory.webp" alt="Poolmax building in Shenzhen" loading="lazy"></section>
+<section class="many" id="quote" ref="{{quoteRef}}"><h2>Ask for a quote</h2>
+<div class="form">
+<div role="group" aria-label="Which products?"><span class="ask-for">Which products? Choose one or more</span><div class="chips"><sc-for list="{{products}}" as="c"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.name}}</button></sc-for></div></div>
+<div>
+<div class="fields">
+<label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="full">Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label class="full">Pool size, quantity or questions<textarea rows="2" value="{{note}}" onInput="{{setNote}}"></textarea></label>
+</div>
+<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<p class="quote-note">The buttons open your email or WhatsApp with this request already written. You can add a pool plan or photo there.<br>Email: <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. Phone and WhatsApp: <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>.</p>
+</div>
+</div>
+</section>
+<footer>The large pool picture and the skimmer lid are computer images, not real projects. The other pictures come from Poolmax.</footer>
+</div>
+</template>
 <template id="view-covers" data-title="Automatic Slatted Pool Cover Manufacturer | Poolmax" data-description="Poolmax makes automatic slatted pool covers to size for pool builders, dealers and importers. Deck, bench and rail models fit pools up to 7 × 20 m. Ask for a trade quote.">
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Pool covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html" aria-current="page">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 
 <section ref="{{heroRef}}" aria-label="Pool and cover" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(90deg, rgb(140,168,194), rgb(127,157,187))">
@@ -274,8 +428,8 @@ select option{font-size:18px;color:#1B2430}
 <template id="view-solar" data-title="Solar Pool Heating Panel Manufacturer | Poolmax" data-description="Poolmax makes polypropylene, glazed and EPDM solar pool collectors for pool builders, dealers and importers. Size a system for the roof, then ask for a trade quote.">
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html" aria-current="page">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="House through the day" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><sc-for list="{{frames}}" as="f" hint-placeholder-count="11"><img src="{{f.src}}" alt="{{f.alt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: {{f.op}}"></sc-for></div>
@@ -392,8 +546,8 @@ select option{font-size:18px;color:#1B2430}
 <template id="view-salt" data-title="Salt Water Chlorinator Manufacturer, 5 to 50 g/h | Poolmax" data-description="Poolmax makes salt chlorinators for pools up to 100 m³, with pump and light timers and optional solar heating control. Find a model, then ask for a trade quote.">
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar heating</a><a href="salt.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html" aria-current="page">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="Clear water spreading through a green pool" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><img src="img/murky.webp" alt="Green pool beside a low house, turning clear from the far end" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none"><sc-for list="{{spread}}" as="f" hint-placeholder-count="4"><img src="img/clear.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; opacity: {{f.op}}; clip-path: {{f.clip}}"></sc-for></div>
@@ -493,6 +647,7 @@ select option{font-size:18px;color:#1B2430}
 </div>
 </template>
 <script src="app.js"></script>
+<script src="home.js"></script>
 <script src="covers.js"></script>
 <script src="solar.js"></script>
 <script src="salt.js"></script>
