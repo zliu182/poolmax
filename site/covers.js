@@ -10,9 +10,16 @@ var MECH = [
 { id: 'bench', model: '18200', need: 'Hide the roll, keep the skimmer', at: 'inside a bench', name: 'Bench slatted cover', why: 'A bench with a stainless steel frame and wood-plastic boards hides the roll. It suits skimmer pools and infinity pools.', sec: 'img/sec_b.webp', secAlt: 'Cut through a pool: the roll sits inside a timber bench', photo: 'img/bench.webp', alt: 'Timber bench housing a cover reel at the end of a blue pool' },
 { id: 'slide', model: '18300', need: 'The unit has to move away', at: 'on rails', name: 'Slide bench slatted cover', why: 'The bench runs on rails. Once the cover is wound in, the whole unit slides back from the water. The rails can be up to 4 m long.', sec: 'img/sec_r.webp', secAlt: 'Cut through a pool: the bench has rolled back on its rails', photo: 'img/slide.webp', alt: 'Drawing of a sliding bench unit on rails' }
 ];
+/* no drawing for these yet, so they are offered in the quote request only */
+var MORE = [
+{ id: 'pit', model: '19100', at: 'in a pit beside the pool', name: 'Pit slatted cover' },
+{ id: 'floor', model: '19300', at: 'in the pool floor', name: 'Pool floor slatted cover', wide: 6 },
+{ id: 'under', model: '19400', at: 'inside an underwater bench', name: 'Underwater bench slatted cover', wide: 6 }
+];
 var SHAPES = [['rect', 'Rectangular'], ['roman', 'Roman-end'], ['cut', 'Cut-corner'], ['taper', 'Tapered']];
 var SW = 17.6, SH = 9.2, OX = 2.6, OY = 1.55;
-var LIM = { C: [0, 100], L: [4, 12], W: [2.5, 6] };
+/* the drawing stops at 12 x 6 m; sizes can be entered up to the largest cover */
+var LIM = { C: [0, 100], L: [4, 12], W: [2.5, 6] }, FULL = { L: [4, 20], W: [2.5, 7] };
 function shapePts(id, L, W) {
 var p = [], i, t, x, y;
 if (id === 'rect') return [[0, 0], [L, 0], [L, W], [0, W]];
@@ -39,25 +46,25 @@ function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 class Component extends DCLogic {
 constructor(props) {
-super(props);
-this.state = { C: 58, L: 9.2, W: 4.6, shape: 'rect', mech: 'sub', col: 4, old: 4, wipe: 100, w: 1440, copied: 0 };
+super(props); this.max = { L: 20, W: 7 };
+this.state = { C: 58, L: 9.2, W: 4.6, shape: 'rect', mech: 'sub', more: '', col: 4, old: 4, wipe: 100, w: 1440, h: 900, copied: 0 };
 this.anim = {};
 this.heroRef = (el) => { this.hero = el; }; this.planRef = (el) => { this.plan = el; }; this.quoteRef = (el) => { this.quote = el; };
 }
 componentDidMount() {
-this.fit = () => { var w = document.documentElement.clientWidth; if (w !== this.state.w) this.setState({ w: w }); };
+this.fit = () => { var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight; if (w !== this.state.w || (w >= 760 && h !== this.state.h)) this.setState({ w: w, h: h }); };
 this.fit(); window.addEventListener('resize', this.fit);
 if (!calm() && !this.resumed) { this.setState({ C: 0 }); this.spring('C', 0, 58, 0, 14); }
 }
 componentWillUnmount() { window.removeEventListener('resize', this.fit); if (this.stop) this.stop(); Object.keys(this.anim).forEach((k) => cancelAnimationFrame(this.anim[k].id)); clearTimeout(this.tm); }
-fromShared() { this.state.L = SHARED.L; this.state.W = SHARED.W; this.state.wipe = 100; }
+fromShared() { super.fromShared(); this.state.wipe = 100; }
 halt(key) { if (this.anim[key]) { cancelAnimationFrame(this.anim[key].id); delete this.anim[key]; } }
 now(key) { return this.anim[key] ? this.anim[key].x : this.state[key]; }
 /* critically damped spring that starts from the current value and speed, so a new touch can take over at any time */
 spring(key, from, to, vel, stiff) {
 this.halt(key);
 if (calm()) { var o = {}; o[key] = to; this.setState(o); return; }
-var a = { x: from, v: vel, t: 0 }, w = Math.sqrt(stiff), tiny = key === 'L' || key === 'W' ? .004 : .08;
+var a = { x: from, v: vel, t: 0, to: to }, w = Math.sqrt(stiff), tiny = key === 'L' || key === 'W' ? .004 : .08;
 var step = (t) => {
 var dt = Math.min(.034, a.t ? (t - a.t) / 1000 : .016), i, o = {}; a.t = t;
 for (i = 0; i < 4; i++) { a.v += (-stiff * (a.x - to) - 2 * w * a.v) * dt / 4; a.x += a.v * dt / 4; }
@@ -65,18 +72,18 @@ if (key === 'C' || key === 'wipe') { if (a.x < 0 || a.x > 100) { a.x = clamp(a.x
 if (Math.abs(a.x - to) < tiny && Math.abs(a.v) < tiny * 10) { a.x = to; delete this.anim[key]; } else a.id = requestAnimationFrame(step);
 o[key] = a.x; this.setState(o);
 };
-this.anim[key] = a; a.id = requestAnimationFrame(step);
+this.anim[key] = a; a.id = requestAnimationFrame(step); this.setState({});
 }
 /* one gesture helper: values follow the finger exactly, then keep the speed of the hand */
 grab(e, keys, read) {
 if (e.button) return; e.preventDefault(); if (this.stop) this.stop();
 var id = e.pointerId, sx = e.clientX, sy = e.clientY, start = {}, log = [];
-keys.forEach((k) => { start[k] = this.now(k); this.halt(k); });
+keys.forEach((k) => { start[k] = Math.min(this.now(k), LIM[k][1]); this.halt(k); });
 var move = (ev) => {
 if (ev.pointerId !== id) return;
 var v = read(ev.clientX - sx, ev.clientY - sy, start), o = {};
 keys.forEach((k) => { var a = LIM[k][0], b = LIM[k][1], x = v[k]; o[k] = k === 'C' ? clamp(x, a, b) : x < a ? a - .3 * (1 - 1 / ((a - x) + 1)) : x > b ? b + .3 * (1 - 1 / ((x - b) + 1)) : x; });
-log.push([ev.timeStamp, o]); while (log.length > 2 && ev.timeStamp - log[0][0] > 90) log.shift(); this.setState(o);
+log.push([ev.timeStamp, o]); while (log.length > 2 && ev.timeStamp - log[0][0] > 90) log.shift(); this.setState(o); this.mark(keys);
 };
 this.stop = (ev) => {
 if (ev && ev.pointerId !== id) return;
@@ -94,25 +101,25 @@ window.addEventListener('pointermove', move); window.addEventListener('pointerup
 line(c) { var t = clamp(c, 0, 99.99) / 5, i = Math.floor(t), f = t - i, a = EDGE[i], b = EDGE[i + 1]; return [0, 1].map((q) => [0, 1].map((r) => a[q][r] + (b[q][r] - a[q][r]) * f)); }
 clip(c) { if (c < .5) return 'polygon(0 0, 0 0, 0 0)'; var l = this.line(c), z = EDGE[0]; return 'polygon(' + [z[0], z[1], l[1], l[0]].map((q) => ((q[0] - 15) / .8).toFixed(2) + '% ' + ((q[1] - 52) / .36).toFixed(2) + '%').join(', ') + ')'; }
 pic(w0, hh, fx, fy) { var w = Math.max(w0, hh * 1.6), h = w / 1.6; return { x: Math.round(-(w - w0) * fx), y: Math.round(Math.min(0, (hh - h) * fy)), w: Math.round(w), h: Math.round(h) }; }
-heroPic(s) { var q; if (s.w < 760) { q = this.pic(s.w, 700, .46, 1); q.y = 70; return q; } return this.pic(s.w, this.heroTall(s), .5, 0); }
-heroTall(s) { return Math.round(clamp(s.w / 1.6, 900, 1240)); }
+heroPic(s) { var q; if (s.w < 760) { q = this.pic(s.w, 700 * (this.heroTall(s) - 331) / 441, .46, 1); q.y = 95; return q; } return this.pic(s.w, this.heroTall(s), .5, 0); }
+heroTall(s) { return s.w < 760 ? clamp(s.h - 80, 560, 770) : Math.round(clamp(Math.min(s.h - 80, clamp(s.w / 1.6, 900, 1240)), 540, 1240)); }
 dragHero(e) {
 var p = this.heroPic(this.state), mid = (c) => { var l = this.line(c); return (l[0][0] + l[1][0]) / 2; };
 this.grab(e, ['C'], (dx, dy, st) => { var x = mid(st.C) + dx / p.w * 100, c = 0, lo = 0, hi = 100, i; for (i = 0; i < 14; i++) { c = (lo + hi) / 2; if (mid(c) < x) lo = c; else hi = c; } return { C: x <= mid(0) ? 0 : x >= mid(100) ? 100 : c }; });
 }
 geo(s) { var ph = s.w < 760; return { ph: ph, k: ph ? s.w / SH : s.w / SW }; }
 dragPlan(e, what) {
-var g = this.geo(this.state), L = this.state.L;
+var g = this.geo(this.state), L = Math.min(this.state.L, LIM.L[1]);
 this.grab(e, what === 'cover' ? ['C'] : ['L', 'W'], (dx, dy, st) => { var x = (g.ph ? dy : dx) / g.k, y = (g.ph ? -dx : dy) / g.k; return what === 'cover' ? { C: st.C + x / L * 100 } : { L: st.L + x, W: st.W + y }; });
 }
 pickCol(n) { var s = this.state; if (n === s.col) return; this.setState({ old: s.wipe > 50 ? s.col : s.old, col: n, wipe: 0 }); this.spring('wipe', 0, 100, 0, 55); }
-bump(key, d) { this.halt(key); var o = {}; o[key] = clamp(Math.round((this.state[key] + d) * 10) / 10, LIM[key][0], LIM[key][1]); this.setState(o); }
+bump(key, d) { var from = this.aim(key), o = {}; this.halt(key); o[key] = clamp(Math.round((from + d) * 10) / 10, FULL[key][0], FULL[key][1]); this.setState(o); this.mark([key]); }
 goTo(el) { if (el) el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }
 copy(text) { var done = (ok) => { this.setState({ copied: ok ? 1 : 2 }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ copied: 0 }), 2600); }; try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (err) { done(false); } }
 renderVals() {
-if (typeof SHARED !== 'undefined') { SHARED.L = clamp(this.state.L, 4, 12); SHARED.W = clamp(this.state.W, 2.5, 6); }
-var s = this.state, g = this.geo(s), k = g.k, ph = g.ph, mid = s.w < 1080, l = this.line(s.C), m = MECH.find((z) => z.id === s.mech), col = COLS[s.col].toLowerCase(), sh = SHAPES.find((z) => z[0] === s.shape)[1].toLowerCase();
-var Lr = clamp(Math.round(s.L * 10) / 10, 4, 12), Wr = clamp(Math.round(s.W * 10) / 10, 2.5, 6), Lt = Lr.toFixed(1), Wt = Wr.toFixed(1), P = shapePts(s.shape, s.L, s.W), cx = s.L * s.C / 100, H = s.W * k, px = (v) => (v * k).toFixed(1) + 'px';
+var Lr = this.size('L', FULL.L), Wr = this.size('W', FULL.W), drawn = (k) => this.state[k] > LIM[k][1] + .31 ? LIM[k][1] : this.state[k]; this.share(Lr, Wr);
+var s = Object.assign({}, this.state, { L: drawn('L'), W: drawn('W') }), g = this.geo(s), k = g.k, ph = g.ph, mid = s.w < 1080, l = this.line(s.C), m = MECH.find((z) => z.id === s.mech), col = COLS[s.col].toLowerCase(), sh = SHAPES.find((z) => z[0] === s.shape)[1].toLowerCase();
+var Lt = metres(Lr), Wt = metres(Wr), P = shapePts(s.shape, s.L, s.W), cx = s.L * s.C / 100, H = s.W * k, px = (v) => (v * k).toFixed(1) + 'px';
 var A = area(shapePts(s.shape, Lr, Wr)), openA = s.C > 99 ? 0 : area(shapePts(s.shape, Lr, Wr), Lr * s.C / 100);
 var abs = 'position: absolute; ', X = 1, box = abs + 'left: ' + px(-X) + '; top: ' + px(-X) + '; width: ' + px(s.L + 2 * X) + '; height: ' + px(s.W + 2 * X) + '; ';
 var ring = (dx, dy) => { var a = P.concat([P[0]]), out = a.map((q) => [q[0], q[1]]), inn = a.slice().reverse(); return 'polygon(evenodd, ' + poly(out, k, X, X) + ', ' + poly(inn, k, X + dx, X + dy) + ')'; };
@@ -124,14 +131,15 @@ var none = 'display: none', deepHalf = (top) => s.mech !== 'sub' ? none : abs + 
 var rail = (y) => s.mech !== 'slide' ? none : abs + 'left: ' + px(-2.35) + '; width: ' + px(2.3) + '; top: ' + px(y) + '; height: ' + px(.06) + '; background: linear-gradient(#E3E6E8, #7E868C); box-shadow: 0 2px 2px rgba(30,30,35,.4)';
 var ink = '#1B2430', lineCss = 'flex: 1; align-self: center; ', tick = '2px solid ' + ink, fs = ph ? 24 : Math.round(clamp(k * .42, 22, 38)), dimT = 'font-weight: 400; font-size: ' + fs + 'px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; ';
 var gripSize = ph ? 52 : 60, grip = 'position: absolute; width: ' + gripSize + 'px; height: ' + gripSize + 'px; left: ' + -gripSize / 2 + 'px; top: ' + -gripSize / 2 + 'px; border-radius: 50%; display: grid; place-items: center; touch-action: none; box-shadow: 0 5px 18px rgba(10,20,30,.4); ';
-var pad = s.w < 760 ? 18 : Math.round(clamp(s.w * .033, 24, 48)), spec = m.name + ' (model ' + m.model + ') for a ' + Lt + ' x ' + Wt + ' m ' + sh + ' pool, ' + col + ' slats, about ' + A.toFixed(0) + ' m² of cover.';
-var body = 'Hello,\n\nPlease quote for this cover:\n' + spec + '\n\nCountry: \nNew or existing pool: \n';
+var pad = s.w < 760 ? 18 : Math.round(clamp(s.w * .033, 24, 48)), q = MORE.find((z) => z.id === s.more) || m, sized = this.has('L') && this.has('W'), buyer = this.buyer(s, 'Covers needed');
+/* the largest size of 19200 and 19100 is not published, so the request says it needs checking */
+var check = !this.has('mech') ? '' : q.wide && this.has('W') && Wr > q.wide ? 'Model ' + q.model + ' fits pools up to ' + q.wide + ' m wide. Choose another roll position, or send it and we’ll suggest one.' : q.id === 'sub' || q.id === 'pit' ? 'We’ll check that model ' + q.model + ' fits your pool size before we quote.' : '';
+var body = 'Hello,\n\nPlease quote for this pool cover:\n' + [told('Model', this.has('mech'), q.model + ', ' + q.name.toLowerCase()), told('Pool length', this.has('L'), Lt + ' m'), told('Pool width', this.has('W'), Wt + ' m'), told('Pool shape', this.has('shape'), sh), told('Slat colour', this.has('col'), col)].concat(sized ? 'Estimated cover area: ' + A.toFixed(0) + ' m²' : [], check ? 'To check: size for model ' + q.model : []).join('\n') + '\n\n' + buyer.lines.join('\n') + '\nNew or existing pool: \n';
 var btn = 'min-height: 54px; padding: 0 26px; border: 0; background: ' + ink + '; color: #FFFFFF; font: 600 20px/1 Ysabeau, Optima, sans-serif; cursor: pointer';
-var opts = (a, b, st, cur) => { var o = [], v; for (v = a; v <= b + .001; v += st) o.push(v); if (!o.some((z) => Math.abs(z - cur) < .01)) o.push(cur); return o.sort((p, q) => p - q).map((z) => ({ v: z.toFixed(1), t: z.toFixed(1) + ' m' })); };
-var ho = ph ? 770 : this.heroTall(s), mk = (ph ? Math.min(s.w - 36, 360) : mid ? 320 : 380) / 13.4;
-return {
-heroRef: this.heroRef, planRef: this.planRef, quoteRef: this.quoteRef, wide: !ph, ph: ph, pad: pad, padIn: ph ? pad : 28, gap: ph ? 64 : 120, gapS: ph ? 52 : 84, colGap: ph ? 0 : Math.round(s.w * .07), h2: Math.round(clamp(s.w * .05, 40, 72)),
-heroH: ho, pic: this.heroPic(s), noteR: ph ? 18 : 28, noteW: ph ? Math.min(s.w - 16, 352) : 336 + pad, h1Top: ph ? 26 : 40, h1Size: Math.round(ph ? clamp(s.w * .142, 44, 84) : clamp(s.w * .061, 48, 100)), h1Max: ph ? '6.4em' : 'none',
+var typeL = this.typed('L', FULL.L), typeW = this.typed('W', FULL.W), ho = this.heroTall(s), mk = (ph ? Math.min(s.w - 36, 360) : mid ? 320 : 380) / 13.4;
+return Object.assign(buyer, {
+nav: s.w < 900 ? { a: 'Covers', b: 'Solar', c: 'Salt' } : { a: 'Pool covers', b: 'Solar heating', c: 'Salt chlorinators' }, heroRef: this.heroRef, planRef: this.planRef, quoteRef: this.quoteRef, wide: !ph, ph: ph, pad: pad, padIn: ph ? pad : 28, gap: ph ? 64 : 120, gapS: ph ? 52 : 84, colGap: ph ? 0 : Math.round(s.w * .07), h2: Math.round(clamp(s.w * .05, 40, 72)),
+heroH: ho, pic: this.heroPic(s), noteR: ph ? 18 : 28, noteW: ph ? s.w : 336 + pad, h1Top: ph ? 20 : 30, h1Size: Math.round(ph ? clamp(s.w * .118, 40, 80) : clamp(s.w * .048, 48, 88)), h1Max: ph ? '6.4em' : 'none',
 sceneNew: SCENE[s.col], sceneOld: SCENE[s.old], heroClip: this.clip(s.C), fullClip: this.clip(100), wipeClip: this.clip(s.wipe), hx: (l[0][0] + l[1][0]) / 2, hy: (l[0][1] + l[1][1]) / 2, Cr: Math.round(s.C / 5) * 5,
 setC: (e) => { this.halt('C'); this.setState({ C: +e.target.value }); }, dragHero: (e) => this.dragHero(e), toPlan: () => this.goTo(this.plan), toQuote: () => this.goTo(this.quote), btn: btn, main: ph ? btn.replace('0 26px', '0 12px').replace('600 20px', '600 18px') + '; white-space: nowrap' : btn, quiet: btn.replace('0 26px', '0 12px').replace('600 20px', '600 18px').replace('background: ' + ink + '; color: #FFFFFF', 'background: #E4EAEC; color: ' + ink), sq: 'width: 48px; height: 48px; padding: 0; border: 0; display: grid; place-items: center; background: #E4EAEC; color: ' + ink + '; cursor: pointer',
 slatCols: ph ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
@@ -149,22 +157,22 @@ dimL: abs + 'left: 0; top: ' + px(-.95) + '; width: ' + px(s.L) + '; height: ' +
 dimW: abs + 'left: ' + px(s.L + (ph ? .68 : .55)) + '; top: 0; width: ' + px(.4) + '; height: ' + px(s.W) + '; display: flex; flex-direction: column; align-items: center; gap: 10px; color: ' + ink, dimLineC: 'flex: 1; width: 14px; border-top: ' + tick + '; background: linear-gradient(' + ink + ', ' + ink + ') 50% 0 / 2px 100% no-repeat', dimLineD: 'flex: 1; width: 14px; border-bottom: ' + tick + '; background: linear-gradient(' + ink + ', ' + ink + ') 50% 0 / 2px 100% no-repeat', dimTextW: dimT + 'writing-mode: vertical-rl; transform: rotate(180deg)',
 coverGripAt: abs + 'left: ' + px(cx) + '; top: ' + px(s.W / 2), sizeGripAt: abs + 'left: ' + px(s.L) + '; top: ' + px(s.W), grip: grip + 'background: #FFFFFF', gripDark: grip + 'background: ' + ink, curC: ph ? 'ns-resize' : 'ew-resize', curS: ph ? 'nesw-resize' : 'nwse-resize', dragCover: (e) => this.dragPlan(e, 'cover'), dragSize: (e) => this.dragPlan(e, 'size'),
 Lt: Lt, Wt: Wt, steps: [['Length', 'L', Lt], ['Width', 'W', Wt]].map((z) => ({ name: z[0], val: z[2], less: z[0] + ', 10 cm less', more: z[0] + ', 10 cm more', down: () => this.bump(z[1], -.1), up: () => this.bump(z[1], .1) })),
-shapes: SHAPES.map((z) => ({ name: z[1], on: z[0] === s.shape, bg: z[0] === s.shape ? ink : '#E4EAEC', fg: z[0] === s.shape ? '#FFFFFF' : ink, d: 'M' + shapePts(z[0], 42, 20).map((q) => (q[0] + 2).toFixed(1) + ' ' + (q[1] + 3).toFixed(1)).join('L') + 'Z', pick: () => this.setState({ shape: z[0] }) })),
+shapes: SHAPES.map((z) => ({ name: z[1], on: z[0] === s.shape, bg: z[0] === s.shape ? ink : '#E4EAEC', fg: z[0] === s.shape ? '#FFFFFF' : ink, d: 'M' + shapePts(z[0], 42, 20).map((q) => (q[0] + 2).toFixed(1) + ' ' + (q[1] + 3).toFixed(1)).join('L') + 'Z', pick: () => { this.setState({ shape: z[0] }); this.mark(['shape']); } })),
 openText: openA < .05 ? A.toFixed(0) + ' m² covered' : openA.toFixed(0) + ' of ' + A.toFixed(0) + ' m² still open', toggle: () => this.spring('C', this.now('C'), this.state.C > 50 ? 0 : 100, 0, 12), toggleLabel: s.C > 50 ? 'Open the pool' : 'Close the pool',
 rollCols: ph ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 8fr)', noteCols: ph ? 'minmax(0, 1fr)' : 'minmax(0, 300px) minmax(0, 1fr)',
-needs: MECH.map((z) => { var on = z.id === s.mech; return { need: z.need, on: on, wt: on ? 600 : 400, fg: ink, line: on ? 'underline' : 'none', sec: z.sec, secAlt: on ? z.secAlt : '', op: on ? 1 : 0, pick: () => this.setState({ mech: z.id }) }; }), photo: m.photo, photoAlt: m.alt, mechTitle: m.name, mechWhy: m.why, mechFit: 'Model ' + m.model + (m.id === 'sub' ? '. Its width limit is tighter than for covers on the deck, so send us your pool size.' : ', for pools up to 7 × 20 m.'),
+needs: MECH.map((z) => { var on = z.id === s.mech; return { need: z.need, on: on, wt: on ? 600 : 400, fg: ink, line: on ? 'underline' : 'none', sec: z.sec, secAlt: on ? z.secAlt : '', op: on ? 1 : 0, pick: () => { this.setState({ mech: z.id, more: '' }); this.mark(['mech']); } }; }), photo: m.photo, photoAlt: m.alt, mechTitle: m.name, mechWhy: m.why, mechFit: 'Model ' + m.model + (m.id === 'sub' ? '. Its width limit is tighter than for covers on the deck, so send us your pool size.' : ', for pools up to 7 × 20 m.'),
 colH: ph ? 330 : Math.round(clamp(s.w * .45, 400, 680)), pic2: ph ? Object.assign(this.pic(s.w, 400, .5, 1), { y: -70 }) : this.pic(s.w, Math.round(clamp(s.w * .45, 400, 680)), .5, .93), colAlt: 'The same pool closed with ' + col + ' slats', swN: ph ? 4 : 8, swH: ph ? 92 : 190, swT: ph ? 150 : 270, swPad: ph ? 10 : 18,
-cols: COLS.map((z, n) => ({ name: z, on: n === s.col, img: SLAT[n], wt: n === s.col ? 600 : 400, bar: n === s.col ? ink : 'transparent', pick: () => this.pickCol(n) })),
-short: Lt + ' × ' + Wt + ' m' + (ph ? ', ' : ' ') + (ph ? col : sh + ', ' + col + ', roll ' + m.at),
+cols: COLS.map((z, n) => ({ name: z, on: n === s.col, img: SLAT[n], wt: n === s.col ? 600 : 400, bar: n === s.col ? ink : 'transparent', pick: () => { this.pickCol(n); this.mark(['col']); } })),
+short: (sized ? '' : 'Example: ') + Lt + ' × ' + Wt + ' m' + (ph ? ', ' : ' ') + (ph ? col : sh + ', ' + col + ', roll ' + q.at),
 duskH: ph ? 460 : 860, duskText: 'margin: 0; font-weight: 300; font-size: ' + Math.round(clamp(s.w * .045, 36, 64)) + 'px; line-height: 1.05; letter-spacing: -.03em; ' + (ph ? 'padding: 26px 18px 0' : 'position: absolute; left: ' + pad + 'px; bottom: 40px; max-width: 11em; color: #FFFFFF'),
 factCols: ph ? 'minmax(0, 1fr)' : 'minmax(0, 4fr) minmax(0, 7fr)', dlCols: ph ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
 facts: [['Largest pool', '7 × 20 m for covers on the deck, in a bench or on rails. Ask us about the submerged models'], ['Slats', 'Hollow polycarbonate, 14 mm thick, 4.6 kg per m²'], ['Drive', 'Low-voltage 285 W motor inside the roll, with a remote control'], ['Warranty', 'Three years on slats and motor'], ['Production time', '15 days, plus shipping'], ['Minimum order', 'None. You can order a single cover']].map((z) => ({ k: z[0], v: z[1] })),
-caption: Lt + ' × ' + Wt + ' m, about ' + A.toFixed(0) + ' m² of cover',
-shape: s.shape, mech: s.mech, colIx: String(s.col), shapeOpts: SHAPES.map((z) => ({ v: z[0], t: z[1] })), mechOpts: MECH.map((z) => ({ v: z.id, t: z.at[0].toUpperCase() + z.at.slice(1) })), colOpts: COLS.map((z, n) => ({ v: String(n), t: z })), Ls: opts(4, 12, .5, Lr), Ws: opts(2.5, 6, .5, Wr),
-setShape: (e) => this.setState({ shape: e.target.value }), setMech: (e) => this.setState({ mech: e.target.value }), setCol: (e) => this.pickCol(+e.target.value), setL: (e) => { this.halt('L'); this.setState({ L: +e.target.value }); }, setW: (e) => { this.halt('W'); this.setState({ W: +e.target.value }); },
-chat: 'https://wa.me/8613612818132?text=' + encodeURIComponent(body), mail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: ' + m.name + ', ' + Lt + ' x ' + Wt + ' m') + '&body=' + encodeURIComponent(body), planMail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Pool plan: oval or freeform') + '&body=' + encodeURIComponent('Hello,\n\nOur pool is oval or freeform. The plan is attached.\n\nCountry: \n'), bigMail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: cover for a larger pool') + '&body=' + encodeURIComponent('Hello,\n\nPlease quote for a cover for this pool:\nLength: \nWidth: \nShape: \nWhere the roll should go: \nSlat colour: \n\nCountry: \nNew or existing pool: \n'), copy: () => this.copy(body), copyLabel: s.copied === 1 ? 'Request copied' : s.copied === 2 ? 'Copy was blocked' : 'Copy the text',
+caption: sized ? Lt + ' × ' + Wt + ' m, about ' + A.toFixed(0) + ' m² of cover' : 'Example pool. Your size goes in the request once you choose it.', check: check,
+shape: this.has('shape') ? s.shape : '', mech: this.has('mech') ? q.id : '', colIx: this.has('col') ? String(s.col) : '', shapeOpts: CHOOSE.concat(SHAPES.map((z) => ({ v: z[0], t: z[1] }))), mechOpts: CHOOSE.concat(MECH.concat(MORE).map((z) => ({ v: z.id, t: z.at[0].toUpperCase() + z.at.slice(1) + ' (' + z.model + ')' }))), colOpts: CHOOSE.concat(COLS.map((z, n) => ({ v: String(n), t: z }))), Lq: this.has('L') ? Lt : '', Wq: this.has('W') ? Wt : '', typeL: typeL.input, doneL: typeL.change, typeW: typeW.input, doneW: typeW.change,
+setShape: this.pick('shape', (z) => this.setState({ shape: z })), setMech: this.pick('mech', (z) => this.setState(MECH.some((x) => x.id === z) ? { mech: z, more: '' } : { more: z })), setCol: this.pick('col', (z) => this.pickCol(+z)),
+chat: 'https://wa.me/8613612818132?text=' + encodeURIComponent(body), mail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: ' + (this.has('mech') ? q.name : 'slatted pool cover') + (sized ? ', ' + Lt + ' x ' + Wt + ' m' : '')) + '&body=' + encodeURIComponent(body), planMail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Pool plan: oval or freeform') + '&body=' + encodeURIComponent('Hello,\n\nOur pool is oval or freeform. The plan is attached.\n\nCountry: \n'), bigMail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: cover for a larger pool') + '&body=' + encodeURIComponent('Hello,\n\nPlease quote for a cover for this pool:\nLength: \nWidth: \nShape: \nWhere the roll should go: \nSlat colour: \n\nCountry: \nNew or existing pool: \n'), body: body, copy: () => this.copy(this.renderVals().body), copyLabel: s.copied === 1 ? 'Request copied' : s.copied === 2 ? 'Copy was blocked' : 'Copy the text',
 mini: { box: 'position: relative; width: ' + (13.4 * mk).toFixed(0) + 'px; height: ' + (7.4 * mk).toFixed(0) + 'px; overflow: hidden; background: url(img/pave.webp) ' + (-1.2 * mk).toFixed(0) + 'px ' + (-.9 * mk).toFixed(0) + 'px / ' + (SW * mk).toFixed(0) + 'px', cope: abs + 'inset: 0; background: #958D80; clip-path: polygon(' + poly(grow(P, .45), mk, (13.4 - s.L) / 2, (7.4 - s.W) / 2) + ')', pool: abs + 'inset: 0; clip-path: polygon(' + poly(P, mk, (13.4 - s.L) / 2, (7.4 - s.W) / 2) + ')', slats: abs + 'inset: 0; background: url(' + SLAT[s.col] + ') 0 0 / ' + (1.008 * mk).toFixed(1) + 'px auto repeat' }
-};
+});
 }
 }
 VIEWS.covers = Component;
