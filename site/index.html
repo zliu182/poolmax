@@ -90,10 +90,12 @@ select option{font-size:18px;color:#1B2430}
 .roof label{grid-column:span 2}
 .roof .half{grid-column:span 3}
 .roof .most{grid-column:span 4}
+.roof .row{grid-column:1/-1!important}
 .fields select,.fields input{display:block;box-sizing:border-box;width:100%;height:38px;padding:0 2px;border:0;border-bottom:1px solid #8FA3AC;border-radius:0;background:transparent;color:#0B5560;font:400 20px/1 Ysabeau,Optima,sans-serif;font-variant-numeric:lining-nums;cursor:pointer}
 .fields input:focus{outline:0;border-bottom-color:#0B6470;box-shadow:0 2px 0 #0B6470}
 .fields input{cursor:text;-moz-appearance:textfield}
 .fields input::placeholder{color:#0B5560;opacity:1}
+.fields input[aria-invalid=true]{border-bottom-color:#A3341F;box-shadow:0 2px 0 #A3341F}
 .fields input:focus::placeholder{color:transparent}
 .fields input::-webkit-inner-spin-button{display:none}
 .extra{margin:12px 0 0;font-size:18px;line-height:1.4}
@@ -104,6 +106,10 @@ select option{font-size:18px;color:#1B2430}
 .send>*{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0 18px;border:0;background:#1B2430;color:#FFFFFF;font:600 18px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
 .send>a:hover{color:#FFFFFF}
 .send>button{background:#FFFFFF;color:#1B2430}
+.extra.stop{color:#A3341F;font-weight:600}
+.send.off>*{opacity:.45;cursor:not-allowed}
+/* names the green and clear water as a drawing, on the picture itself */
+.illus{position:absolute;right:0;top:-28px;padding:3px 10px;background:#FFFFFF;font-size:16px;line-height:22px}
 .quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
 @media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
 /* Home page */
@@ -363,7 +369,7 @@ select option{font-size:18px;color:#1B2430}
 
 <div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
 <span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
+<button type="button" class="press solid" onClick="{{useSetup}}" style="flex: none; min-height: 48px; padding: 0 clamp(12px, 3vw, 22px); border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Quote this setup</button>
 </div>
 </div>
 
@@ -402,18 +408,19 @@ select option{font-size:18px;color:#1B2430}
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Length (4 to 20 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="20" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 7 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="7" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Length (4 to 20 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="20" step="any" aria-invalid="{{bad.L}}" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 7 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="7" step="any" aria-invalid="{{bad.W}}" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
 <label>Shape<select value="{{shape}}" onChange="{{setShape}}"><sc-for list="{{shapeOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Slat colour<select value="{{colIx}}" onChange="{{setCol}}"><sc-for list="{{colOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="full">Roll position<select value="{{mech}}" onChange="{{setMech}}"><sc-for list="{{mechOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
-<label>Number of covers<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label>Number of covers<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" aria-invalid="{{bad.qty}}" value="{{qty}}" onInput="{{setQty}}" onChange="{{doneQty}}"></label>
 <label class="full">New or existing pool<select value="{{poolAge}}" onChange="{{setPool}}"><sc-for list="{{poolOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 </div>
 <sc-if value="{{check}}"><p class="extra">{{check}}</p></sc-if>
-<div class="send">
+<sc-if value="{{stop}}"><p class="extra stop" role="alert">{{stop}}</p></sc-if>
+<div class="{{sendCls}}" onClick="{{guard}}">
 <a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a>
 <button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button>
 </div>
@@ -486,12 +493,12 @@ select option{font-size:18px;color:#1B2430}
 </section>
 <section aria-label="Compare roof faces" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px {{pad}}px">
 <div style="max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: {{faceCols}}; gap: 34px {{colGap}}px; align-items: center">
-<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which way should the panels face?</h2><p style="margin: 24px 0 0; max-width: 28em">Each bar shows the panel area your pool needs if the panels face that way, near {{cityName}} on a {{tilt}}° roof. A shorter bar means fewer panels. Press a bar to choose it.</p></div>
+<div style="min-width: 0"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which way should the panels face?</h2><p style="margin: 24px 0 0; max-width: 28em">Each bar shows the panel area your pool needs if the panels face that way, near {{cityName}} on a {{tilt}}° roof. A shorter bar means less panel area, so you may need fewer panels. Press a bar to choose it.</p></div>
 <div style="min-width: 0"><sc-for list="{{faces}}" as="f" hint-placeholder-count="8"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 3px 0; border: 0; background: none; color: #1B2430; text-align: left; cursor: pointer; font: {{f.wt}} 20px/1.2 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums tabular-nums"><span>{{f.name}}</span><span style="display: flex; align-items: center; gap: 12px"><span class="bar" style="display: block; flex: none; height: 30px; width: calc({{f.f}} * (100% - 76px)); background: {{f.bg}}"></span><span style="white-space: nowrap">{{f.m2}} m²</span></span></button></sc-for></div>
 </div></section>
 <div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
 <span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
+<button type="button" class="press solid" onClick="{{useSetup}}" style="flex: none; min-height: 48px; padding: 0 clamp(12px, 3vw, 22px); border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Quote this setup</button>
 </div>
 </div>
 <section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
@@ -521,20 +528,22 @@ select option{font-size:18px;color:#1B2430}
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields roof">
-<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
-<label>Roof angle (5 to 45°)<input placeholder="Type here" type="number" inputmode="decimal" min="5" max="45" step="any" value="{{Tq}}" onInput="{{typeT}}" onChange="{{doneT}}"></label>
+<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" aria-invalid="{{bad.L}}" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" aria-invalid="{{bad.W}}" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Roof angle (5 to 45°)<input placeholder="Type here" type="number" inputmode="decimal" min="5" max="45" step="any" aria-invalid="{{bad.tilt}}" value="{{Tq}}" onInput="{{typeT}}" onChange="{{doneT}}"></label>
 <label class="half">Panel direction<select value="{{faceIx}}" onChange="{{setFace}}"><sc-for list="{{faceOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="half wide">City<select value="{{cityQ}}" onChange="{{setCityQ}}"><sc-for list="{{cityOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<sc-if value="{{other}}"><label class="row">Your city<input placeholder="Type here" type="text" autocomplete="address-level2" value="{{town}}" onInput="{{setTown}}"></label></sc-if>
 <label class="most">Panel type<select value="{{panelQ}}" onChange="{{setPanel}}"><sc-for list="{{quoteOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label>Number of pools<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label>Number of pools<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" aria-invalid="{{bad.qty}}" value="{{qty}}" onInput="{{setQty}}" onChange="{{doneQty}}"></label>
 <label class="half">Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
 <label class="half wide">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
-<label class="most">Roof notes<input placeholder="Material, shade, free area" type="text" value="{{roofNotes}}" onInput="{{setRoofNotes}}"></label>
-<label class="wide">Months of use<input placeholder="Type here" type="text" value="{{months}}" onInput="{{setMonths}}"></label>
+<label class="half wide">Roof notes<input placeholder="Such as material, shade, free area" type="text" value="{{roofNotes}}" onInput="{{setRoofNotes}}"></label>
+<label class="half wide">Months of use, water temperature<input placeholder="Such as May to September, 28 °C" type="text" value="{{months}}" onInput="{{setMonths}}"></label>
 </div>
 <p class="extra">{{estimate}}</p>
-<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<sc-if value="{{stop}}"><p class="extra stop" role="alert">{{stop}}</p></sc-if>
+<div class="{{sendCls}}" onClick="{{guard}}"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
 <p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
 </div>
 </div>
@@ -552,7 +561,7 @@ select option{font-size:18px;color:#1B2430}
 <section ref="{{heroRef}}" aria-label="Clear water spreading through a green pool" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><img src="img/murky.webp" alt="Green pool beside a low house, turning clear from the far end" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none"><sc-for list="{{spread}}" as="f" hint-placeholder-count="4"><img src="img/clear.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; opacity: {{f.op}}; clip-path: {{f.clip}}"></sc-for></div>
 <h1 style="position: absolute; left: {{pad}}px; top: {{h1Top}}px; margin: 0; font-weight: 300; font-size: {{h1Size}}px; line-height: .96; letter-spacing: -.035em; max-width: {{h1Max}}; pointer-events: none"><span style="display: block; margin: 0 0 12px 3px; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: 0">Salt water chlorinators</span>Pool chlorine, made from salt</h1>
-<div style="position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><p style="margin: 0 0 18px; line-height: 1.35">Your pool makes its own chlorine from a little salt, so you don’t have to add it by hand every day. Poolmax makes the units for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Find your model</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
+<div style="position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: {{noteW}}px; background: #FFFFFF; padding: 22px {{noteR}}px 0 {{pad}}px"><span class="illus">Illustration</span><p style="margin: 0 0 18px; line-height: 1.35">Your pool makes its own chlorine from a little salt, so you don’t have to add it by hand every day. Poolmax makes the units for pool builders, dealers and importers.</p><div style="display: flex; gap: 8px"><button type="button" class="press solid" onClick="{{toPlan}}" style="{{main}}">Find your model</button><sc-if value="{{ph}}"><button type="button" class="press" onClick="{{toQuote}}" style="{{quiet}}">Get a quote</button></sc-if></div></div>
 <input class="vh" type="range" aria-label="How far the clear water has spread" min="0" max="100" step="5" value="{{Xr}}" onInput="{{setX}}" onChange="{{setX}}" style="position: absolute; opacity: 0; width: 1px; height: 1px">
 <div style="position: absolute; left: {{hx}}px; top: {{hy}}px; width: 0; height: 0"><sc-if value="{{hint.hero.on}}"><div style="{{hint.hero.at}}"><span class="ring" style="{{hint.hero.ring}}"></span><span class="tip" style="{{hint.hero.tip}}">{{hint.hero.text}}</span></div></sc-if><div class="grip" onPointerDown="{{dragX}}" style="position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; cursor: grab; touch-action: none; box-shadow: 0 6px 24px rgba(10,20,30,.35)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="transform: rotate(-27deg)"><path d="M4 17H30M11 10L4 17L11 24M23 10L30 17L23 24" fill="none" stroke="#1B2430" stroke-width="2"></path></svg></div></div>
 </section>
@@ -562,7 +571,7 @@ select option{font-size:18px;color:#1B2430}
 <ol class="how">
 <li><svg viewBox="0 0 112 84" aria-hidden="true"><path d="M14 46V72H98V46" fill="#3F8F96"></path><path d="M8 40H14V72H98V40H104" fill="none" stroke="#1B2430" stroke-width="2"></path><path d="M62 8L88 16L80 38L56 24Z" fill="#FFFFFF" stroke="#1B2430" stroke-width="2" stroke-linejoin="round"></path><g fill="#FFFFFF" stroke="#1B2430"><rect x="47" y="26" width="5" height="5"></rect><rect x="41" y="34" width="5" height="5"></rect><rect x="49" y="38" width="5" height="5"></rect></g><g fill="#FFFFFF"><rect x="42" y="52" width="5" height="5"></rect><rect x="28" y="60" width="5" height="5"></rect><rect x="56" y="59" width="5" height="5"></rect><rect x="74" y="54" width="5" height="5"></rect></g></svg><span><b>1. Add a little salt to the pool.</b> About 3 to 4 kg for every 1,000 litres of water.</span></li>
 <li><svg viewBox="0 0 112 84" aria-hidden="true"><path d="M0 34H112V58H0Z" fill="#3F8F96"></path><path d="M0 34H28M84 34H112M0 58H28M84 58H112" stroke="#1B2430" stroke-width="2"></path><rect x="28" y="24" width="56" height="44" fill="#3F8F96" stroke="#1B2430" stroke-width="2"></rect><path d="M40 30V62M50 30V62M60 30V62M70 30V62" stroke="#1B2430" stroke-width="3"></path><path d="M50 24V12H60V24" fill="none" stroke="#1B2430" stroke-width="2"></path><g fill="#FFFFFF"><rect x="5" y="39" width="5" height="5"></rect><rect x="15" y="47" width="5" height="5"></rect></g><path d="M90 46H104M99 41L104 46L99 51" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg><span><b>2. The unit turns salt into chlorine.</b> Pool water flows between metal plates, in a part called the cell. A low electric current does the work.</span></li>
-<li><svg viewBox="0 0 112 84" aria-hidden="true"><path d="M14 40V72H98V40Z" fill="#7CC4C8"></path><path d="M8 34H14V72H98V34H104" fill="none" stroke="#1B2430" stroke-width="2"></path><path d="M42 21A17 17 0 0 1 72 21M72 11V22H61" fill="none" stroke="#1B2430" stroke-width="2"></path><path d="M34 57L42 65L57 49" fill="none" stroke="#FFFFFF" stroke-width="4"></path><g fill="#FFFFFF"><rect x="70" y="48" width="5" height="5"></rect><rect x="82" y="58" width="5" height="5"></rect></g></svg><span><b>3. The chlorine cleans the water.</b> Then it turns back into salt, and the unit uses it again.</span></li>
+<li><svg viewBox="0 0 112 84" aria-hidden="true"><path d="M14 40V72H98V40Z" fill="#7CC4C8"></path><path d="M8 34H14V72H98V34H104" fill="none" stroke="#1B2430" stroke-width="2"></path><path d="M42 21A17 17 0 0 1 72 21M72 11V22H61" fill="none" stroke="#1B2430" stroke-width="2"></path><path d="M34 57L42 65L57 49" fill="none" stroke="#FFFFFF" stroke-width="4"></path><g fill="#FFFFFF"><rect x="70" y="48" width="5" height="5"></rect><rect x="82" y="58" width="5" height="5"></rect></g></svg><span><b>3. The chlorine disinfects the water.</b> Then most of it turns back into salt, and the unit uses it again.</span></li>
 </ol>
 <dl class="asked">
 <div><dt>Is it like sea water?</dt><dd>No. The pool has 0.3 to 0.4% salt, about a tenth of the salt in sea water.</dd></div>
@@ -587,14 +596,14 @@ select option{font-size:18px;color:#1B2430}
 <p style="margin: 20px 0 0; padding: 0 {{pad}}px; max-width: 46em" aria-live="polite">{{verdict}}</p>
 </section>
 <section aria-label="Choose a model" style="margin-top: {{gap}}px; background: #E4EAEC; padding: {{gapS}}px {{pad}}px"><div style="max-width: 1344px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which model fits your pool?</h2><p style="margin: 0; max-width: 27em">The white bars show how many hours a day each model must run to make enough chlorine. A larger model needs fewer hours. The bold row fits your pool. Press another row to change it.</p></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 60px"><h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Which model fits your pool?</h2><p style="margin: 0; max-width: 27em">The white bars show how many hours a day each model needs to make enough chlorine at full output. A larger model needs fewer hours. The bold row fits your pool. Press another row to change it.</p></div>
 <div style="display: grid; grid-template-columns: {{bandCols}}; margin-top: 34px"><span style="{{bandPad}}"></span><div style="display: flex; justify-content: space-between; padding-bottom: 6px"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><span style="{{bandPad}}"></span></div>
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" aria-label="{{c.label}}" onClick="{{c.pick}}" style="display: grid; grid-template-columns: {{bandCols}}; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: #1B2430; text-align: left; cursor: pointer; font: 400 20px/1.25 Ysabeau, Optima, sans-serif; font-variant-numeric: lining-nums tabular-nums"><span style="{{c.name}}">{{c.g}}</span><span style="{{band}}"><span class="bar" style="{{c.bar}}">{{c.h}}</span></span><span style="{{c.lifeCss}}">{{c.life}}</span></button></sc-for>
 <p style="margin: 22px 0 0; max-width: 46em">{{note}}</p>
 </div></section>
 <div style="position: sticky; bottom: 0; z-index: 2; margin-top: 28px; background: #1B2430; color: #FFFFFF; padding: 12px {{pad}}px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px">
 <span style="line-height: 1.25">{{short}}</span>
-<button type="button" class="press solid" onClick="{{toQuote}}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button>
+<button type="button" class="press solid" onClick="{{useSetup}}" style="flex: none; min-height: 48px; padding: 0 clamp(12px, 3vw, 22px); border: 0; background: #FFFFFF; color: #1B2430; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Quote this setup</button>
 </div>
 </div>
 <section aria-label="Facts for your order" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: {{gap}}px {{pad}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
@@ -604,7 +613,7 @@ select option{font-size:18px;color:#1B2430}
 <section class="faq" aria-label="Common questions" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 {{pad}}px {{gap}}px; display: grid; grid-template-columns: {{factCols}}; gap: 32px {{colGap}}px">
 <h2 style="margin: 0; font-weight: 300; font-size: {{h2}}px; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance">Common questions</h2>
 <div>
-<details><summary>What does a salt chlorinator do?</summary><p>It makes chlorine from a little salt in the pool water, so nobody has to add chlorine by hand every day. The chlorine cleans the water, then turns back into salt.</p></details>
+<details><summary>What does a salt chlorinator do?</summary><p>It makes chlorine from a little salt in the pool water, so nobody has to add chlorine by hand every day. The chlorine disinfects the water, and then most of it turns back into salt.</p></details>
 <details><summary>Which chlorinator models does Poolmax make?</summary><p>X5CL, X10CL, X15CL, X20CL, X30CL and X50CL. The number is the grams of chlorine the unit makes in an hour.</p></details>
 <details><summary>Can a chlorinator also control solar pool heating?</summary><p>Yes. The CLS models add a solar pump controller and show the water temperature.</p></details>
 <details><summary>What does the control box do?</summary><p>It has two pump timers, a light timer, adjustable output and a self-cleaning cell. It stops if the pump runs dry.</p></details>
@@ -625,19 +634,20 @@ select option{font-size:18px;color:#1B2430}
 <div class="sum">
 <h2>Your quote request</h2>
 <div class="fields">
-<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
-<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
-<label>Depth (0.8 to 2.5 m)<input placeholder="Type here" type="number" inputmode="decimal" min="0.8" max="2.5" step="any" value="{{Dq}}" onInput="{{typeD}}" onChange="{{doneD}}"></label>
+<label>Length (4 to 12 m)<input placeholder="Type here" type="number" inputmode="decimal" min="4" max="12" step="any" aria-invalid="{{bad.L}}" value="{{Lq}}" onInput="{{typeL}}" onChange="{{doneL}}"></label>
+<label>Width (2.5 to 6 m)<input placeholder="Type here" type="number" inputmode="decimal" min="2.5" max="6" step="any" aria-invalid="{{bad.W}}" value="{{Wq}}" onInput="{{typeW}}" onChange="{{doneW}}"></label>
+<label>Depth (0.8 to 2.5 m)<input placeholder="Type here" type="number" inputmode="decimal" min="0.8" max="2.5" step="any" aria-invalid="{{bad.D}}" value="{{Dq}}" onInput="{{typeD}}" onChange="{{doneD}}"></label>
 <label>Model<select value="{{cell}}" onChange="{{setCell}}"><sc-for list="{{cellOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Solar pump control<select value="{{solar}}" onChange="{{setCtrl}}"><sc-for list="{{ctrlOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Voltage<select value="{{volt}}" onChange="{{setVolt}}"><sc-for list="{{voltOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 <label>Company<input placeholder="Type here" type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
-<label>Number of units<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" value="{{qty}}" onInput="{{setQty}}"></label>
+<label>Total number of units<input placeholder="Type here" type="number" inputmode="numeric" min="1" step="1" aria-invalid="{{bad.qty}}" value="{{qty}}" onInput="{{setQty}}" onChange="{{doneQty}}"></label>
 <label class="full">New or existing pool<select value="{{poolAge}}" onChange="{{setPool}}"><sc-for list="{{poolOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
 </div>
 <p class="extra">{{use}}</p>
-<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<sc-if value="{{stop}}"><p class="extra stop" role="alert">{{stop}}</p></sc-if>
+<div class="{{sendCls}}" onClick="{{guard}}"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
 <p class="quote-note">The email goes to <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. You can also call or WhatsApp <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>. {{ask}}</p>
 </div>
 </div>
