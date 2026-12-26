@@ -1,0 +1,8 @@
+# Browsers must ask for the newest page on every visit. Without this Hostinger lets them
+# keep an old page for 7 days. Scripts carry a version in their link, so they may stay cached.
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header unset Expires
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
