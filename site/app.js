@@ -1,6 +1,6 @@
 /* Small view layer. Each view is a <template> with {{holes}} and a class with renderVals().
    sc-for repeats its children, sc-if shows them; attributes and text update in place. */
-var VIEWS = {}, SHARED = { L: 9.2, W: 4.6, set: {}, company: '', country: '' };
+var VIEWS = {}, SHARED = { L: 9.2, W: 4.6, set: {}, company: '', country: '', pool: '' };
 /* sizes are shown to 10 cm, or to 1 cm when the buyer typed it that way */
 function metres(n) { return n.toFixed(Math.round(n * 100) % 10 ? 2 : 1); }
 /* Plan of the buyer's pool beside the quote request, on the pages that show plain water */
@@ -42,13 +42,16 @@ class DCLogic {
   /* who is asking and for how many, on every page */
   buyer(s, unit) {
     var says = (k, v) => k + ': ' + (v || '').trim();
-    return { company: SHARED.company, country: SHARED.country, qty: s.qty || '', setCompany: (e) => { SHARED.company = e.target.value; this.setState({}); }, setCountry: (e) => { SHARED.country = e.target.value; this.setState({}); }, setQty: (e) => this.setState({ qty: e.target.value }),
-      lines: [says(unit, s.qty), says('Company', SHARED.company), says('Country', SHARED.country)] };
+    return { company: SHARED.company, country: SHARED.country, countryOpts: COUNTRIES, poolAge: SHARED.pool, poolOpts: POOLS, qty: s.qty || '', setCompany: (e) => { SHARED.company = e.target.value; this.setState({}); }, setCountry: (e) => { SHARED.country = e.target.value; this.setState({}); }, setPool: (e) => { SHARED.pool = e.target.value; this.setState({}); }, setQty: (e) => this.setState({ qty: e.target.value }),
+      lines: [says(unit, s.qty), says('Company', SHARED.company), told('Country or region', SHARED.country, SHARED.country)],
+      pool: told('New or existing pool', SHARED.pool, SHARED.pool) };
   }
 }
 /* one line of a quote request */
 function told(name, known, value) { return name + ': ' + (known ? value : 'not chosen yet'); }
-var CHOOSE = [{ v: '', t: 'Choose' }];
+var CHOOSE = [{ v: '', t: 'Choose' }], options = (l) => CHOOSE.concat(l.map((t) => ({ v: t, t: t })));
+var POOLS = options(['New pool', 'Existing pool']);
+var COUNTRIES = options("Afghanistan|Åland Islands|Albania|Algeria|American Samoa|Andorra|Angola|Anguilla|Antigua & Barbuda|Argentina|Armenia|Aruba|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bermuda|Bhutan|Bolivia|Bosnia & Herzegovina|Botswana|Brazil|British Virgin Islands|Brunei|Bulgaria|Burkina Faso|Burundi|Cambodia|Cameroon|Canada|Cape Verde|Caribbean Netherlands|Cayman Islands|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo - Brazzaville|Congo - Kinshasa|Cook Islands|Costa Rica|Côte d'Ivoire|Croatia|Cuba|Curaçao|Cyprus|Czechia|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Falkland Islands|Faroe Islands|Fiji|Finland|France|French Guiana|French Polynesia|Gabon|Gambia|Georgia|Germany|Ghana|Gibraltar|Greece|Greenland|Grenada|Guadeloupe|Guam|Guatemala|Guernsey|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Isle of Man|Israel|Italy|Jamaica|Japan|Jersey|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Macao|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Martinique|Mauritania|Mauritius|Mayotte|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Montserrat|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Caledonia|New Zealand|Nicaragua|Niger|Nigeria|Niue|Norfolk Island|North Korea|North Macedonia|Northern Mariana Islands|Norway|Oman|Pakistan|Palau|Palestinian Territories|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Puerto Rico|Qatar|Réunion|Romania|Russia|Rwanda|Samoa|San Marino|São Tomé & Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Sint Maarten|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|St. Barthélemy|St. Helena|St. Kitts & Nevis|St. Lucia|St. Martin|St. Pierre & Miquelon|St. Vincent & Grenadines|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tokelau|Tonga|Trinidad & Tobago|Tunisia|Türkiye|Turkmenistan|Turks & Caicos Islands|Tuvalu|U.S. Virgin Islands|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Venezuela|Vietnam|Wallis & Futuna|Yemen|Zambia|Zimbabwe".split('|'));
 (function () {
   var get = (v, p) => p.trim().split('.').reduce((a, k) => (a == null ? a : a[k]), v);
   var fill = (t, v) => t.replace(/{{([^}]+)}}/g, (m, p) => { var x = get(v, p); return x == null ? '' : x; });
