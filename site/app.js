@@ -106,23 +106,25 @@ var COUNTRIES = options("Afghanistan|Åland Islands|Albania|Algeria|American Sam
     /* a handle pulses when it first comes into view, not while it is off the screen */
     if (self.IntersectionObserver) { var see = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('live'); see.unobserve(e.target); } }), { threshold: 1 }); root.querySelectorAll('.ring').forEach((el) => see.observe(el)); }
   }
-  /* each view has its own page (index, solar, salt), so search engines can list them; #solar links from before still work */
-  var viewOf = (url) => { var h = url.hash.slice(1), f = url.pathname.split('/').pop().replace(/\.html$/, ''); return VIEWS[h] ? h : VIEWS[f] ? f : 'covers'; };
+  /* each view has its own page (index is home), so search engines can list them; #solar links from before still work */
+  var viewOf = (url) => { var h = url.hash.slice(1), f = url.pathname.split('/').pop().replace(/\.html$/, ''); return VIEWS[h] ? h : VIEWS[f] ? f : 'home'; };
+  /* a link such as ./#more opens the page at that section */
+  var jump = () => { var to = location.hash.length > 1 && !VIEWS[location.hash.slice(1)] && document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView(); };
   var wanted = () => viewOf(location);
   self.startSite = function () {
     root = document.getElementById('root');
     var hot = self.claude && self.claude.hot;
-    var go = (d) => { d = d || {}; if (d.shared) Object.assign(SHARED, d.shared); show(wanted(), d.name === wanted() ? d.state : null); };
+    var go = (d) => { d = d || {}; if (d.shared) Object.assign(SHARED, d.shared); show(wanted(), d.name === wanted() ? d.state : null); jump(); };
     if (hot && hot.snapshot) hot.snapshot(() => ({ name: name, state: live && live.state, shared: SHARED }));
     if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);
-    var sync = () => { if (wanted() !== name) { show(wanted()); scrollTo(0, 0); } };
+    var sync = () => { if (wanted() !== name) { show(wanted()); scrollTo(0, 0); jump(); } };
     addEventListener('hashchange', sync); addEventListener('popstate', sync);
     /* switch pages in place, so the pool size carries over */
     document.addEventListener('click', (e) => {
-      var a = e.target.closest('nav a');
+      var a = e.target.closest('.top a');
       if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       try { history.pushState(null, '', a.href); } catch (err) { return; }
-      e.preventDefault(); sync();
+      e.preventDefault(); if (wanted() === name) { if (location.hash) jump(); else scrollTo(0, 0); } else sync();
     });
   };
 })();

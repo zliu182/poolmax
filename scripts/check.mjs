@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = { covers: 'index.html', solar: 'solar.html', salt: 'salt.html' };
+const PAGES = { home: 'index.html', covers: 'covers.html', solar: 'solar.html', salt: 'salt.html' };
 const VIEWS = Object.keys(PAGES);
 const CHROME = process.env.CHROME || 'google-chrome';
 const errors = [];
@@ -38,7 +38,7 @@ for (const file of files) {
   if (left.length) warnings.push(`${file}: text still to fill in: ${left.join(', ')}`);
 }
 
-// Open each product page in a real browser: it must draw, with no script errors or missing files.
+// Open each page in a real browser: it must draw, with no script errors or missing files.
 const titles = new Set();
 for (const view of VIEWS) {
   if (!existsSync(`dist/${PAGES[view]}`)) { errors.push(`${PAGES[view]} is missing`); continue; }
@@ -54,7 +54,7 @@ for (const view of VIEWS) {
   if ((raw.match(/<h1/g) || []).length !== 1) errors.push(`${view}: HTML needs exactly one main heading`);
   try {
     const graph = JSON.parse(raw.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    if (!graph.find((g) => g['@type'] === 'FAQPage').mainEntity.length) errors.push(`${view}: no questions in the structured data`);
+    if (view !== 'home' && !graph.find((g) => g['@type'] === 'FAQPage')?.mainEntity.length) errors.push(`${view}: no questions in the structured data`);
   } catch { errors.push(`${view}: structured data is missing or broken`); }
   const title = readFileSync(`dist/${PAGES[view]}`, 'utf8').match(/<title>([^<]*)/)?.[1];
   if (!title || titles.has(title)) errors.push(`${view}: needs its own search title`);
