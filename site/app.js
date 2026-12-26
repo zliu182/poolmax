@@ -9,6 +9,10 @@ function poolPlan(s, L, W) {
   var rect = (pad) => 'position: absolute; left: ' + px((13.4 - L) / 2 - pad) + '; top: ' + px((7.4 - W) / 2 - pad) + '; width: ' + px(L + 2 * pad) + '; height: ' + px(W + 2 * pad) + '; ';
   return { box: 'position: relative; width: ' + px(13.4) + '; height: ' + px(7.4) + '; overflow: hidden; background: url(img/pave.webp) ' + px(-1.2) + ' ' + px(-.9) + ' / ' + px(17.6), cope: rect(.45) + 'background: #958D80', pool: rect(0) + 'background: url(img/water.webp) center / cover #3F8F96' };
 }
+/* The label and the pulse on a handle. r: radius of the handle, up: label above it or below, turn: undoes the turned drawing on phones */
+function hintAt(on, text, r, up, small, turn) {
+  return { on: on, text: text, at: 'position: absolute; left: 0; top: 0; width: 0; height: 0' + (turn ? '; transform: rotate(' + turn + 'deg)' : ''), ring: 'left: ' + -r + 'px; top: ' + -r + 'px; width: ' + 2 * r + 'px; height: ' + 2 * r + 'px', tip: (up ? 'bottom: ' : 'top: ') + (r + 12) + 'px; font-size: ' + (small ? 16 : 19) + 'px' };
+}
 class DCLogic {
   constructor(props) { this.props = props; this.state = {}; }
   setState(u) {
@@ -99,6 +103,8 @@ var COUNTRIES = options("Afghanistan|Åland Islands|Albania|Algeria|American Sam
     c.redraw = () => { var v = c.renderVals(); parts.forEach((b) => b.set && b.set(v)); };
     parts.forEach((b) => root.append(b.el));
     c.redraw(); if (c.componentDidMount) c.componentDidMount();
+    /* a handle pulses when it first comes into view, not while it is off the screen */
+    if (self.IntersectionObserver) { var see = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('live'); see.unobserve(e.target); } }), { threshold: 1 }); root.querySelectorAll('.ring').forEach((el) => see.observe(el)); }
   }
   /* each view has its own page (index, solar, salt), so search engines can list them; #solar links from before still work */
   var viewOf = (url) => { var h = url.hash.slice(1), f = url.pathname.split('/').pop().replace(/\.html$/, ''); return VIEWS[h] ? h : VIEWS[f] ? f : 'covers'; };
