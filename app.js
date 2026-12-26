@@ -23,34 +23,66 @@ class DCLogic {
   aim(k) { return this.anim[k] ? this.anim[k].to : this.state[k]; }
   size(k, l) { var r = this.stop ? 10 : 100; return Math.min(l[1], Math.max(l[0], Math.round(this.aim(k) * r) / r)); }
   /* The page opens on an example pool. Only what the buyer has set counts as chosen; pool length and width count on every page */
-  has(k) { return k === 'L' || k === 'W' ? !!SHARED.set[k] && SHARED[k] <= this.max[k] : !!(this.state.set || {})[k]; }
+  has(k) { return k === 'L' || k === 'W' ? !!SHARED.set[k] && this.odd(k) === undefined : !!(this.state.set || {})[k]; }
+  /* A typed number this page cannot draw or calculate with. It goes into the request as typed, never changed to one that fits */
+  odd(k) {
+    if (k !== 'L' && k !== 'W') return (this.state.odd || {})[k];
+    var n = SHARED[k], l = this.lim[k];
+    return SHARED.set[k] && (n < l[0] || n > l[1]) ? n : undefined;
+  }
+  setOdd(k, n) {
+    if (k !== 'L' && k !== 'W') { this.mark([k], true); this.setState({ odd: Object.assign({}, this.state.odd, { [k]: n }) }); return; }
+    var drawn = this.size(k, this.lim[k]); this.halt(k); this.from[k] = drawn; SHARED[k] = n; SHARED.set[k] = true; this.setState({ [k]: drawn });
+  }
+  /* no pool or roof has this size, so it is a typing mistake */
+  wrong(k) { var n = this.odd(k), l = REAL[k]; return n !== undefined && (n < l[0] || n > l[1]); }
+  /* a size in the request: as set on the page, or as typed */
+  asked(k, text, show) { return this.has(k) ? text : this.odd(k) !== undefined && !this.wrong(k) ? show(this.odd(k)) : ''; }
+  ask(name, k, text) { var t = this.asked(k, text, metres); return told(name, t, t + ' m'); }
+  /* what the size field shows */
+  field(k, text) { return this.has(k) ? text : this.odd(k) !== undefined ? String(this.odd(k)) : ''; }
+  /* sizes outside this page's range, left alone while the buyer is still typing */
+  outside(keys) { return keys.filter((k) => this.state.typing !== k && this.odd(k) !== undefined && !this.wrong(k)); }
+  /* "Quote this setup": everything on show counts as chosen, except a size the buyer typed themselves */
+  useAll(keys) { this.mark(keys.filter((k) => this.odd(k) === undefined)); }
   mark(keys, off) {
     keys.forEach((k) => {
-      if (this.has(k) === !off) return;
-      if (k === 'L' || k === 'W') { SHARED.set[k] = !off; SHARED[k] = Math.min(SHARED[k], this.max[k]); this.setState({}); }
-      else this.setState({ set: Object.assign({}, this.state.set, { [k]: !off }) });
+      if (this.has(k) === !off && this.odd(k) === undefined) return;
+      if (k === 'L' || k === 'W') { SHARED.set[k] = !off; SHARED[k] = this.from[k] = this.size(k, this.lim[k]); this.setState({}); }
+      else this.setState({ set: Object.assign({}, this.state.set, { [k]: !off }), odd: Object.assign({}, this.state.odd, { [k]: undefined }) });
     });
   }
-  fromShared() { this.from = {}; ['L', 'W'].forEach((k) => { this.from[k] = this.state[k] = Math.min(SHARED[k], this.max[k]); }); }
-  share(L, W) { [['L', L], ['W', W]].forEach((z) => { if (z[1] !== this.from[z[0]]) this.from[z[0]] = SHARED[z[0]] = z[1]; }); }
+  fromShared() { this.from = {}; ['L', 'W'].forEach((k) => { this.from[k] = this.state[k] = Math.min(this.lim[k][1], Math.max(this.lim[k][0], SHARED[k])); }); }
+  share(L, W) { [['L', L], ['W', W]].forEach((z) => { if (z[1] !== this.from[z[0]] && this.odd(z[0]) === undefined) this.from[z[0]] = SHARED[z[0]] = z[1]; }); }
   /* a list in the quote request; the empty first line means not chosen yet */
   pick(k, f) { return (e) => { var v = e.target.value; this.mark([k], v === ''); if (v !== '') f(v); }; }
-  /* a typed number: used as soon as it is in range, and never replaced by an older value while it is not */
+  /* a typed number: used as soon as it is in range, and kept as typed when it is not */
   typed(k, l) {
-    var use = (n) => { this.halt(k); this.setState({ [k]: n }); this.mark([k]); }, read = (e) => parseFloat(e.target.value);
+    var use = (e) => {
+      var n = parseFloat(e.target.value);
+      if (isNaN(n)) this.mark([k], true);
+      else if (n < l[0] || n > l[1]) this.setOdd(k, n);
+      else { this.halt(k); this.setState({ [k]: n }); this.mark([k]); }
+    };
     return {
-      input: (e) => { var n = read(e); if (n >= l[0] && n <= l[1]) use(n); else this.mark([k], true); },
-      change: (e) => { var n = read(e); if (isNaN(n)) { e.target.value = ''; this.mark([k], true); return; } n = Math.min(l[1], Math.max(l[0], n)); e.target.value = n; use(n); }
+      input: (e) => { this.setState({ typing: k }); use(e); },
+      change: (e) => { this.setState({ typing: '' }); if (e.target.value === '') e.target.value = ''; use(e); }
     };
   }
-  /* who is asking and for how many, on every page */
-  buyer(s, unit) {
-    var says = (k, v) => k + ': ' + (v || '').trim();
-    return { company: SHARED.company, country: SHARED.country, countryOpts: COUNTRIES, poolAge: SHARED.pool, poolOpts: POOLS, qty: s.qty || '', setCompany: (e) => { SHARED.company = e.target.value; this.setState({}); }, setCountry: (e) => { SHARED.country = e.target.value; this.setState({}); }, setPool: (e) => { SHARED.pool = e.target.value; this.setState({}); }, setQty: (e) => this.setState({ qty: e.target.value }),
-      lines: [says(unit, s.qty), says('Company', SHARED.company), told('Country or region', SHARED.country, SHARED.country)],
+  /* Who is asking and for how many, on every page. sizes: the number fields to check, as [key, name].
+     stop: what has to be corrected before a request can be sent or copied */
+  buyer(s, unit, sizes) {
+    var says = (k, v) => k + ': ' + (v || '').trim(), qty = Number(s.qty), qtyWrong = !!s.qty && !(Number.isInteger(qty) && qty > 0), bad = { qty: String(qtyWrong) };
+    var wrong = (sizes || []).filter((z) => { var w = s.typing !== z[0] && this.wrong(z[0]); bad[z[0]] = String(w); return w; });
+    var stop = wrong.map((z) => 'Please check the ' + z[1] + '.').concat(qtyWrong ? unit + ' must be a whole number, 1 or more.' : []).join(' ');
+    return { bad: bad, stop: stop, sendCls: stop ? 'send off' : 'send', guard: (e) => { if (!stop) return; e.preventDefault(); var f = e.currentTarget.parentElement.querySelector('[aria-invalid=true]'); if (f) f.focus(); },
+      company: SHARED.company, country: SHARED.country, countryOpts: COUNTRIES, poolAge: SHARED.pool, poolOpts: POOLS, qty: s.qty || '', setCompany: (e) => { SHARED.company = e.target.value; this.setState({}); }, setCountry: (e) => { SHARED.country = e.target.value; this.setState({}); }, setPool: (e) => { SHARED.pool = e.target.value; this.setState({}); }, setQty: (e) => this.setState({ qty: e.target.value }), doneQty: (e) => { if (e.target.value === '') e.target.value = ''; },
+      lines: [told(unit, s.qty && !qtyWrong, qty), says('Company', SHARED.company), told('Country or region', SHARED.country, SHARED.country)],
       pool: told('New or existing pool', SHARED.pool, SHARED.pool) };
   }
 }
+/* sizes a real pool or roof can have: metres, and degrees for the roof */
+var REAL = { L: [.5, 100], W: [.5, 100], D: [.2, 20], tilt: [0, 90] };
 /* one line of a quote request */
 function told(name, known, value) { return name + ': ' + (known ? value : 'not chosen yet'); }
 var CHOOSE = [{ v: '', t: 'Choose' }], options = (l) => CHOOSE.concat(l.map((t) => ({ v: t, t: t })));

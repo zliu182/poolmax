@@ -90,10 +90,12 @@ select option{font-size:18px;color:#1B2430}
 .roof label{grid-column:span 2}
 .roof .half{grid-column:span 3}
 .roof .most{grid-column:span 4}
+.roof .row{grid-column:1/-1!important}
 .fields select,.fields input{display:block;box-sizing:border-box;width:100%;height:38px;padding:0 2px;border:0;border-bottom:1px solid #8FA3AC;border-radius:0;background:transparent;color:#0B5560;font:400 20px/1 Ysabeau,Optima,sans-serif;font-variant-numeric:lining-nums;cursor:pointer}
 .fields input:focus{outline:0;border-bottom-color:#0B6470;box-shadow:0 2px 0 #0B6470}
 .fields input{cursor:text;-moz-appearance:textfield}
 .fields input::placeholder{color:#0B5560;opacity:1}
+.fields input[aria-invalid=true]{border-bottom-color:#A3341F;box-shadow:0 2px 0 #A3341F}
 .fields input:focus::placeholder{color:transparent}
 .fields input::-webkit-inner-spin-button{display:none}
 .extra{margin:12px 0 0;font-size:18px;line-height:1.4}
@@ -104,6 +106,10 @@ select option{font-size:18px;color:#1B2430}
 .send>*{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0 18px;border:0;background:#1B2430;color:#FFFFFF;font:600 18px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
 .send>a:hover{color:#FFFFFF}
 .send>button{background:#FFFFFF;color:#1B2430}
+.extra.stop{color:#A3341F;font-weight:600}
+.send.off>*{opacity:.45;cursor:not-allowed}
+/* names the green and clear water as a drawing, on the picture itself */
+.illus{position:absolute;right:0;top:-28px;padding:3px 10px;background:#FFFFFF;font-size:16px;line-height:22px}
 .quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
 @media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
 /* Home page */
@@ -257,12 +263,12 @@ select option{font-size:18px;color:#1B2430}
 <footer>The large pool picture and the skimmer lid are computer images, not real projects. The other pictures come from Poolmax.</footer>
 </div>
 </div><!--/root-->
-<script src="views.js?v=14e0941e"></script>
-<script src="app.js?v=14e0941e"></script>
-<script src="home.js?v=14e0941e"></script>
-<script src="covers.js?v=14e0941e"></script>
-<script src="solar.js?v=14e0941e"></script>
-<script src="salt.js?v=14e0941e"></script>
+<script src="views.js?v=6f5456c5"></script>
+<script src="app.js?v=6f5456c5"></script>
+<script src="home.js?v=6f5456c5"></script>
+<script src="covers.js?v=6f5456c5"></script>
+<script src="solar.js?v=6f5456c5"></script>
+<script src="salt.js?v=6f5456c5"></script>
 <script>startSite();</script>
 </body>
 </html>
