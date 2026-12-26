@@ -42,6 +42,19 @@ select option{font-size:18px;color:#1B2430}
 .bar{transition:width 260ms cubic-bezier(.23,1,.32,1),left 260ms cubic-bezier(.23,1,.32,1)}
 .house{cursor:grab}.house:active{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.obj,.bar{transition:opacity 160ms ease-out;scale:1!important}}
+/* Logo and product menu. On a phone the menu gets its own row, so the product names stay in full */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.top nav{display:flex;align-items:center;gap:26px;font-weight:600;white-space:nowrap}
+@media (max-width:759px){.top{flex-wrap:wrap;gap:2px;padding-top:10px;padding-bottom:0}.top nav{width:100%;justify-content:space-between;gap:10px;font-size:clamp(15px,4.7vw,19px)}}
+/* How it works, on the salt page */
+.how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
+.how li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;max-width:36em}
+.how svg{display:block;width:112px;height:84px;background:#E4EAEC}
+.how b,.asked dt{font-weight:600}
+.asked{margin:28px 0 0;padding:20px 0 0;border-top:1px solid #C9D4D9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.asked dd{margin:2px 0 0}
+@media (max-width:1079px){.asked{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759px){.how li{grid-template-columns:88px minmax(0,1fr);gap:16px}.how svg{width:88px;height:66px}}
 /* Questions and answers above the quote request */
 .faq details{border-top:1px solid #C9D4D9}
 .faq details:last-child{border-bottom:1px solid #C9D4D9}
@@ -86,9 +99,9 @@ select option{font-size:18px;color:#1B2430}
 <body>
 <div id="root" data-static>
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
-<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 45px">
+<header class="top" style="padding-left: 45px; padding-right: 45px">
 <span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products" style="display: flex; align-items: center; gap: 4px 26px; font-weight: 600"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><button type="button" class="press solid" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button><!----></nav>
+<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><button type="button" class="press solid" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button><!----></nav>
 </header>
 <section aria-label="House through the day" style="position: relative; overflow: hidden; height: 733px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: 0px; top: -68px; width: 1351px; height: 844px"><img draggable="false" src="img/day07.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day08.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day09.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day10.webp" alt="House with black solar collectors on a metal roof above a pool" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 1"><img draggable="false" src="img/day11.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0.000"><img draggable="false" src="img/day12.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day13.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day14.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day15.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day16.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day17.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><!----></div>
@@ -201,11 +214,11 @@ select option{font-size:18px;color:#1B2430}
 <footer style="padding: 20px 45px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>House, roof and terrace pictures are renderings. The brick house and panel pictures come from Poolmax.</footer>
 </div>
 </div><!--/root-->
-<script src="views.js?v=124e64df"></script>
-<script src="app.js?v=124e64df"></script>
-<script src="covers.js?v=124e64df"></script>
-<script src="solar.js?v=124e64df"></script>
-<script src="salt.js?v=124e64df"></script>
+<script src="views.js?v=26ed2a80"></script>
+<script src="app.js?v=26ed2a80"></script>
+<script src="covers.js?v=26ed2a80"></script>
+<script src="solar.js?v=26ed2a80"></script>
+<script src="salt.js?v=26ed2a80"></script>
 <script>startSite();</script>
 </body>
 </html>
