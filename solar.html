@@ -52,6 +52,13 @@ select option{font-size:18px;color:#1B2430}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .top nav{display:flex;align-items:center;gap:26px;font-weight:600;white-space:nowrap}
 @media (max-width:759px){.top{flex-wrap:wrap;gap:2px;padding-top:10px;padding-bottom:0}.top nav{width:100%;justify-content:space-between;gap:10px;font-size:clamp(15px,4.7vw,19px)}}
+.logo{background:#1B2430;padding:8px 14px;line-height:0}
+.logo img{display:block;width:102px;height:36px}
+.top nav a{padding:10px 0;text-decoration:none}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:7px}
+@media (max-width:1079px){.top nav{gap:18px}}
+@media (min-width:760px) and (max-width:899px){.top nav{gap:12px;font-size:17px}.top nav button{margin-left:0!important}}
+@media (max-width:759px){.top{position:relative}.top .all{position:absolute;right:18px;top:16px}}
 /* How it works, on the salt page */
 .how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
 .how li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;max-width:36em}
@@ -99,6 +106,95 @@ select option{font-size:18px;color:#1B2430}
 .send>button{background:#FFFFFF;color:#1B2430}
 .quote-note{margin:10px 0 0;max-width:42em;font-size:16px;line-height:1.45}
 @media (max-width:759px){.quote{padding-top:32px;padding-bottom:32px}}
+/* Home page */
+.home{--ink:#1B2430;--sea:#0B6470;--mist:#E4EAEC;--pad:clamp(18px,3.3vw,48px);--gap:clamp(56px,8vw,112px);background:#FFFFFF;color:var(--ink);font:400 20px/1.45 Ysabeau,Optima,'Gill Sans',sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+.home *{box-sizing:border-box;min-width:0}
+.home img{display:block;max-width:100%}
+.home h1,.home h2{margin:0;font-weight:300;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.home h2{font-size:clamp(38px,4.4vw,64px)}
+.home h3{margin:0;font-weight:600;font-size:22px;line-height:1.2}
+.home p{margin:0;max-width:34em}
+.home .top{padding-left:var(--pad);padding-right:var(--pad)}
+.home .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#FFFFFF;font:600 19px/1 Ysabeau,Optima,sans-serif;text-decoration:none;cursor:pointer}
+.home .top .btn{min-height:44px;margin-left:10px;padding:0 20px}
+/* one pool, every product in its place */
+.scene{position:relative;overflow:hidden;background:#C3CDD3}
+.scene>div{position:relative}
+.home .scene img{width:100%;height:auto;aspect-ratio:2}
+.scene h1{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(16px,2.1vw,40px);font-size:clamp(34px,4.5vw,84px)}
+.scene h1 span{display:block;margin:0 0 .35em 3px;font-weight:600;font-size:clamp(17px,1.5vw,24px);line-height:1.2;letter-spacing:0}
+.spot{position:absolute;width:0;height:0;--stem:3.6vw}
+.spot b{position:absolute;left:0;bottom:calc(var(--stem) - 1px);transform:translateX(-50%);padding:.42em .7em;background:#FFFFFF;color:var(--ink);font-weight:600;font-size:clamp(15px,1.5vw,24px);line-height:1.15;white-space:nowrap;box-shadow:0 4px 18px rgba(10,20,30,.22);transition:background-color 160ms ease-out,color 160ms ease-out}
+.spot::before{content:'';position:absolute;left:-1px;bottom:0;width:2px;height:var(--stem);background:#FFFFFF}
+.spot::after{content:'';position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FFFFFF;border:3px solid var(--ink);box-sizing:border-box}
+.spot:focus-visible{outline:0}.spot:focus-visible b{outline:3px solid var(--sea);outline-offset:3px}
+.at-salt b{transform:translateX(-26%)}
+.intro{padding:36px var(--pad) var(--gap)}
+.home .intro p{font-size:24px;line-height:1.35;max-width:32em}
+@media (min-width:760px){.home .intro .btn{display:none}}
+.home .intro .terms{margin-top:16px;font-size:18px}
+.intro ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px}
+.intro li a{display:inline-flex;align-items:center;min-height:44px;color:#4A5563;text-decoration-color:#B9C6CC;text-underline-offset:6px}
+/* the three main product lines */
+.line{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center}
+.line+.line{margin-top:clamp(40px,5vw,72px)}
+.line>img{width:100%;height:100%;min-height:460px;max-height:640px;object-fit:cover}
+.line>div{padding:36px var(--pad)}
+.line.flip>img{order:2}
+.home .line h2+p{margin-top:18px}
+.line dl{margin:22px 0 0}
+.line dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #D5DEE2}
+.line dt{color:#4A5563}.line dd{margin:0;font-weight:600}
+.home .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:22px}
+/* the other product lines */
+.more{padding:var(--gap) var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 48px;margin-top:44px}
+.grid span{display:grid;place-items:center;width:100%;height:190px;margin-bottom:18px}
+.grid img{max-height:190px;object-fit:contain}
+.grid #lids img{width:100%;height:190px;object-fit:cover}
+.grid a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-decoration-color:#8FA3AC;text-decoration-thickness:1px;text-underline-offset:6px}
+.home .grid p{margin-top:8px;font-size:18px;line-height:1.4;color:#4A5563}
+/* installations and company */
+.jobs h2{padding:0 var(--pad)}
+.jobs ul{list-style:none;margin:30px 0 0;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home .jobs img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:10px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding:var(--gap) var(--pad)}
+.who img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.home .who p{margin-top:18px}
+/* one request for several products */
+.many{background:var(--mist);padding:clamp(36px,5vw,64px) var(--pad)}
+.form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);margin-top:22px}
+.form .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ask-for{font-size:16px;color:#4A5563}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:44px;padding:0 16px;border:0;background:#FFFFFF;color:var(--ink);font:600 20px/1.1 Ysabeau,Optima,sans-serif;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
+.chips button[aria-pressed=true]{background:var(--sea);color:#FFFFFF}
+.fields textarea{display:block;width:100%;padding:6px 2px;border:0;border-bottom:1px solid #8FA3AC;border-radius:0;background:transparent;color:#0B5560;font:400 20px/1.3 Ysabeau,Optima,sans-serif;resize:vertical}
+.fields textarea:focus{outline:0;border-bottom-color:#0B6470;box-shadow:0 2px 0 #0B6470}
+.home .quote-note{margin:10px 0 0;max-width:42em}
+.home footer{padding:20px var(--pad) 28px;font-size:18px}
+@media (hover:hover) and (pointer:fine){.home .btn:hover,.spot:hover b{background:var(--sea);color:#FFFFFF}.grid a:hover{color:var(--sea)}}
+@media (max-width:1079px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.line dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (max-width:899px){
+.scene h1{position:static;padding:20px var(--pad) 18px;background:#FFFFFF}
+.scene>div{width:122%;margin-left:-13%}
+.spot{--stem:22px}
+.intro{padding-top:24px}.home .intro p{font-size:21px}
+}
+@media (max-width:759px){
+.home .top .btn{display:none}
+.line,.who,.form{grid-template-columns:minmax(0,1fr)}
+.line>img,.line.flip>img{order:0;min-height:0;height:auto;aspect-ratio:4/3}.line>div{padding:26px var(--pad) 32px}
+.line dl div{grid-template-columns:8.2em minmax(0,1fr);gap:12px}
+.home .intro .btn{margin-top:20px}
+.many .send>*{width:100%;justify-content:center}.many .send>button{background:none;text-decoration:underline;text-underline-offset:6px}
+.line>div{padding:24px var(--pad) 8px}
+.grid{gap:40px 20px}.grid span{height:130px}.grid img{max-height:130px}.grid #lids img{height:130px}
+.home .grid h3{font-size:20px}.home .grid p{font-size:17px}
+.jobs ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad)}
+.jobs li{flex:0 0 78%;scroll-snap-align:start}
+.who img{order:-1}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://poolmaxpool.ca/#company","name":"Poolmax","legalName":"Shenzhen Poolmax Pool Equipment Co., Ltd.","url":"https://poolmaxpool.ca/","logo":"https://poolmaxpool.ca/img/logo.webp","email":"monica@poolmaxpool.com","telephone":"+86-136-1281-8132","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressCountry":"CN"}},{"@type":"FAQPage","@id":"https://poolmaxpool.ca/solar.html#faq","url":"https://poolmaxpool.ca/solar.html","name":"Solar Pool Heating Panel Manufacturer | Poolmax","inLanguage":"en","publisher":{"@id":"https://poolmaxpool.ca/#company"},"mainEntity":[{"@type":"Question","name":"How does solar pool heating work?","acceptedAnswer":{"@type":"Answer","text":"The filter pump sends pool water through black tubes on the roof. The sun heats the water on the way, and it flows back into the pool warmer."}},{"@type":"Question","name":"Do these panels make electricity?","acceptedAnswer":{"@type":"Answer","text":"No. They only heat pool water. Solar panels that make electricity are a different product."}},{"@type":"Question","name":"Which solar panels does Poolmax make?","acceptedAnswer":{"@type":"Answer","text":"Three types, also called solar collectors. Ezy panels are polypropylene, 1 m wide and 2, 3 or 4 m long. Maxi panels are covered with toughened glass and measure 1.6 × 0.7, 2 × 0.7 or 2 × 1 m. EPDM strips are flexible rubber, 0.38 or 0.72 m wide and 3 or 6 m long."}},{"@type":"Question","name":"What is the difference between Ezy and Maxi panels?","acceptedAnswer":{"@type":"Answer","text":"An Ezy panel is one piece of black polypropylene, with no glass on top. It is light but covers more of the roof. A Maxi panel has toughened glass and insulation that help it hold on to heat. It is much heavier but needs less roof area."}},{"@type":"Question","name":"How many panels does my pool need?","acceptedAnswer":{"@type":"Answer","text":"It depends on the pool size, the panel type, which way the panels face, the roof angle and where you are. The planner on this page gives an estimate, and we confirm the number in your quote. Cooler climates may need more panels."}},{"@type":"Question","name":"Which way should the panels face?","acceptedAnswer":{"@type":"Answer","text":"A roof facing the equator usually gets the most sun: north in the southern hemisphere and south in the northern hemisphere. The planner compares all eight directions for your city."}},{"@type":"Question","name":"What is the warranty on solar panels?","acceptedAnswer":{"@type":"Answer","text":"Five years on Ezy panels, Maxi panels and EPDM strips."}},{"@type":"Question","name":"How long does an order take, and is there a minimum?","acceptedAnswer":{"@type":"Answer","text":"Solar panels take 15 days to make, plus shipping. There is no minimum order, so you can order for a single pool."}},{"@type":"Question","name":"Do you supply dealers and importers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Poolmax supplies pool builders, dealers and importers, and exports to Oceania, Europe, Asia, North America and South America. Tell us your company, country and quantity in the request."}},{"@type":"Question","name":"How do I ask for a quote?","acceptedAnswer":{"@type":"Answer","text":"Set your pool size, city, roof and panel type on this page, add your company and country, then send the request by email or WhatsApp."}}]}]}</script>
 </head>
@@ -106,8 +202,8 @@ select option{font-size:18px;color:#1B2430}
 <div id="root" data-static>
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: 45px; padding-right: 45px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><button type="button" class="press solid" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button><!----></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html" aria-current="page">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><button type="button" class="press solid" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button><!----></nav>
 </header>
 <section aria-label="House through the day" style="position: relative; overflow: hidden; height: 733px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: 0px; top: -68px; width: 1351px; height: 844px"><img draggable="false" src="img/day07.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day08.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day09.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day10.webp" alt="House with black solar collectors on a metal roof above a pool" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 1"><img draggable="false" src="img/day11.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0.000"><img draggable="false" src="img/day12.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day13.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day14.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day15.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day16.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><img draggable="false" src="img/day17.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0"><!----></div>
@@ -221,11 +317,12 @@ select option{font-size:18px;color:#1B2430}
 <footer style="padding: 20px 45px 28px; font-size: 18px">Shenzhen Poolmax Pool Equipment Co., Ltd. makes pool equipment in Shenzhen, China, and exports to Oceania, Europe, Asia, North America and South America.<br>House, roof and terrace pictures are computer images, not real projects. The brick house and panel pictures come from Poolmax.</footer>
 </div>
 </div><!--/root-->
-<script src="views.js?v=4ded3b4d"></script>
-<script src="app.js?v=4ded3b4d"></script>
-<script src="covers.js?v=4ded3b4d"></script>
-<script src="solar.js?v=4ded3b4d"></script>
-<script src="salt.js?v=4ded3b4d"></script>
+<script src="views.js?v=14e0941e"></script>
+<script src="app.js?v=14e0941e"></script>
+<script src="home.js?v=14e0941e"></script>
+<script src="covers.js?v=14e0941e"></script>
+<script src="solar.js?v=14e0941e"></script>
+<script src="salt.js?v=14e0941e"></script>
 <script>startSite();</script>
 </body>
 </html>

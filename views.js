@@ -1,8 +1,66 @@
+(function () { var t = document.createElement('template'); t.id = 'view-home'; t.dataset.title = "Pool Equipment Manufacturer in China | Poolmax"; t.innerHTML = String.raw`
+<div class="home">
+<header class="top">
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><button type="button" class="btn press" onClick="{{toQuote}}">Get a quote</button></nav>
+</header>
+<section class="scene" aria-label="Products around a pool">
+<h1><span>Poolmax makes pool equipment in Shenzhen, China, for builders, dealers and importers</span>Pool covers, solar heating, salt chlorinators and more</h1>
+<div><img src="img/hero.webp" alt="Pool with a half-closed slatted cover beside a house with solar panels on the roof and pool equipment along the wall" width="2000" height="1000">
+<sc-for list="{{places}}" as="p"><a class="{{p.cls}}" href="{{p.href}}" style="{{p.css}}"><b>{{p.name}}</b></a></sc-for></div>
+</section>
+<section class="intro" aria-label="About Poolmax"><p>Poolmax also supplies:</p>
+<ul><sc-for list="{{also}}" as="a"><li><a href="{{a.href}}">{{a.name}}</a></li></sc-for></ul>
+<p class="terms">No minimum order for pool covers, solar heating and salt chlorinators.</p>
+<a class="btn press" href="#quote">Get a quote</a></section>
+<section class="line" id="main-covers">
+<img src="img/italy.webp" alt="Blue slatted cover half open on a pool in Italy, rolled into a timber bench">
+<div><h2>Automatic pool covers</h2>
+<p>Floating slats unroll over the pool at the push of a button and keep the heat in. Each one is made to the size of the pool.</p>
+<dl><div><dt>Pool size</dt><dd>Up to 7 × 20 m with the roll on the deck</dd></div><div><dt>Warranty</dt><dd>Three years</dd></div><div><dt>Production time</dt><dd>15 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="covers.html">See pool covers</a></p></div>
+</section>
+<section class="line flip" id="main-solar">
+<img src="img/solar.webp" alt="Black solar panels on the roof of a brick house beside a pool">
+<div><h2>Solar heating</h2>
+<p>Black panels on the roof warm the pool water. They do not make electricity.</p>
+<dl><div><dt>Panel types</dt><dd>Light plastic, glass-covered or flexible rubber</dd></div><div><dt>Warranty</dt><dd>Five years</dd></div><div><dt>Production time</dt><dd>15 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="solar.html">See solar heating</a></p></div>
+</section>
+<section class="line" id="main-salt">
+<img src="img/chlor.webp" alt="Rows of chlorinator control units, with blue screens">
+<div><h2>Salt chlorinators</h2>
+<p>A little salt in the pool water becomes chlorine, so nobody has to add it by hand every day.</p>
+<dl><div><dt>Pool volume</dt><dd>Up to 100 m³ of water</dd></div><div><dt>Warranty</dt><dd>Five years on the main unit, two years on the cell</dd></div><div><dt>Production time</dt><dd>3 days, plus shipping</dd></div></dl>
+<p class="go"><a class="btn press" href="salt.html">See salt chlorinators</a></p></div>
+</section>
+<section class="more" id="more"><h2>Other pool equipment</h2>
+<div class="grid"><sc-for list="{{more}}" as="m"><div id="{{m.id}}"><span><img src="{{m.img}}" alt="{{m.alt}}" loading="lazy"></span><h3>{{m.name}}</h3><p>{{m.text}}</p><a href="#quote" aria-label="Add {{m.name}} to quote" onClick="{{m.ask}}">Add to quote</a></div></sc-for></div>
+</section>
+<section class="jobs"><h2>Installed pool covers</h2><ul aria-label="Installation photos"><sc-for list="{{jobs}}" as="j"><li><img src="{{j.img}}" alt="{{j.alt}}" loading="lazy">{{j.place}}</li></sc-for></ul></section>
+<section class="who"><div><h2>Shipped from Shenzhen</h2><p>Poolmax exports to Oceania, Europe, Asia, North America and South America.</p></div><img src="img/factory.webp" alt="Poolmax building in Shenzhen" loading="lazy"></section>
+<section class="many" id="quote" ref="{{quoteRef}}"><h2>Ask for a quote</h2>
+<div class="form">
+<div role="group" aria-label="Which products?"><span class="ask-for">Which products? Choose one or more</span><div class="chips"><sc-for list="{{products}}" as="c"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.name}}</button></sc-for></div></div>
+<div>
+<div class="fields">
+<label class="full">Country or region<select autocomplete="country-name" value="{{country}}" onChange="{{setCountry}}"><sc-for list="{{countryOpts}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></label>
+<label class="full">Company<input type="text" autocomplete="organization" value="{{company}}" onInput="{{setCompany}}"></label>
+<label class="full">Pool size, quantity or questions<textarea rows="2" value="{{note}}" onInput="{{setNote}}"></textarea></label>
+</div>
+<div class="send"><a class="press solid" href="{{mail}}">Email this request</a><a class="press solid" href="{{chat}}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="press solid" onClick="{{copy}}">{{copyLabel}}</button></div>
+<p class="quote-note">The buttons open your email or WhatsApp with this request already written. You can add a pool plan or photo there.<br>Email: <a href="mailto:monica@poolmaxpool.com">monica@poolmaxpool.com</a>. Phone and WhatsApp: <a href="tel:+8613612818132" style="white-space: nowrap">+86 136 1281 8132</a>.</p>
+</div>
+</div>
+</section>
+<footer>The large pool picture and the skimmer lid are computer images, not real projects. The other pictures come from Poolmax.</footer>
+</div>
+`; document.body.appendChild(t); })();
 (function () { var t = document.createElement('template'); t.id = 'view-covers'; t.dataset.title = "Automatic Slatted Pool Cover Manufacturer | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Pool covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html" aria-current="page">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 
 <section ref="{{heroRef}}" aria-label="Pool and cover" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(90deg, rgb(140,168,194), rgb(127,157,187))">
@@ -169,8 +227,8 @@
 (function () { var t = document.createElement('template'); t.id = 'view-solar'; t.dataset.title = "Solar Pool Heating Panel Manufacturer | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Solar heating</a><a href="salt.html" style="padding: 10px 0; text-decoration: none">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html" aria-current="page">Solar heating</a><a href="salt.html">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="House through the day" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><sc-for list="{{frames}}" as="f" hint-placeholder-count="11"><img src="{{f.src}}" alt="{{f.alt}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: {{f.op}}"></sc-for></div>
@@ -287,8 +345,8 @@
 (function () { var t = document.createElement('template'); t.id = 'view-salt'; t.dataset.title = "Salt Water Chlorinator Manufacturer, 5 to 50 g/h | Poolmax"; t.innerHTML = String.raw`
 <div style="background: #FFFFFF; color: #1B2430; font: 400 20px/1.5 Ysabeau, Optima, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums tabular-nums">
 <header class="top" style="padding-left: {{pad}}px; padding-right: {{pad}}px">
-<span style="background: #1B2430; padding: 8px 14px; line-height: 0"><img src="img/logo.webp" alt="Poolmax" width="102" height="36" style="display: block; width: 102px; height: 36px"></span>
-<nav aria-label="Products"><a href="./" style="padding: 10px 0; text-decoration: none">Pool covers</a><a href="solar.html" style="padding: 10px 0; text-decoration: none">Solar heating</a><a href="salt.html" aria-current="page" style="padding: 10px 0; text-underline-offset: 7px">Salt chlorinators</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
+<a class="logo" href="./" aria-label="Poolmax home"><img src="img/logo.webp" alt="" width="102" height="36"></a>
+<nav aria-label="Products"><a href="covers.html">Pool covers</a><a href="solar.html">Solar heating</a><a href="salt.html" aria-current="page">Salt chlorinators</a><a class="all" href="./#more">More products</a><sc-if value="{{wide}}"><button type="button" class="press solid" onClick="{{toQuote}}" style="min-height: 44px; margin-left: 10px; padding: 0 20px; border: 0; background: #1B2430; color: #FFFFFF; font: 600 19px/1 Ysabeau, Optima, sans-serif; cursor: pointer">Get a quote</button></sc-if></nav>
 </header>
 <section ref="{{heroRef}}" aria-label="Clear water spreading through a green pool" style="position: relative; overflow: hidden; height: {{heroH}}px; background: linear-gradient(#8FA9BF, #C6D2D8)">
 <div style="position: absolute; left: {{pic.x}}px; top: {{pic.y}}px; width: {{pic.w}}px; height: {{pic.h}}px"><img src="img/murky.webp" alt="Green pool beside a low house, turning clear from the far end" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none"><sc-for list="{{spread}}" as="f" hint-placeholder-count="4"><img src="img/clear.webp" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; opacity: {{f.op}}; clip-path: {{f.clip}}"></sc-for></div>

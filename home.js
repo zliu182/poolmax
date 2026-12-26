@@ -1,0 +1,48 @@
+/* Home page: every product in its place around one pool, and one quote request for several products */
+(function () {
+/* The three main lines. x and y: where the product is in hero.webp, in percent. to: the section it opens */
+var PLACES = [
+  { name: 'Pool covers', to: 'main-covers', at: 'covers', x: 52, y: 87 },
+  { name: 'Solar heating', to: 'main-solar', at: 'solar', x: 42.4, y: 35.25 },
+  { name: 'Salt chlorinators', to: 'main-salt', at: 'salt', x: 20.33, y: 63.94 }
+];
+/* Product lines without a page of their own. Facts from the 2026 catalogue */
+var MORE = [
+  { id: 'manual', img: 'img/reel.webp', name: 'Manual covers and reels', text: 'Slatted covers with a hand wheel, for pools up to 5 × 12 m, and reels for bubble covers.', alt: 'Blue bubble cover on a steel reel with hand wheels' },
+  { id: 'showers', img: 'img/shower.webp', name: 'Solar showers', text: 'The sun warms the water in the column. From 1.2 to 2.3 m tall.', alt: 'Eight black solar shower columns of different heights' },
+  { id: 'filters', img: 'img/filter.webp', name: 'Filters and pumps', text: 'Sand filters from 400 to 1400 mm across, and pumps from 0.37 to 2.2 kW.', alt: 'Green sand filter with a pump on the same base' },
+  { id: 'heat-pumps', img: 'img/heat.webp', name: 'Heat pumps', text: 'Heating power from 2.6 to 86 kW, for small and commercial pools.', alt: 'Grey pool heat pump with a round fan' },
+  { id: 'lights', img: 'img/light.webp', name: 'Pool lights', text: 'White, blue or colour-changing, with remote control.', alt: 'Round pool light with a steel rim' },
+  { id: 'cleaners', img: 'img/robot.webp', name: 'Pool cleaners', text: 'A cordless robot for pools up to 200 m², and a suction cleaner.', alt: 'Grey cordless pool cleaning robot' },
+  { id: 'lids', img: 'img/lid.webp', name: 'Skimmer lids', text: 'Stainless steel frames that hold your own tile or stone.', alt: 'Steel skimmer lid filled with the same stone as the deck' }
+];
+var JOBS = [
+  { img: 'img/sydney.webp', place: 'Sydney, Australia', alt: 'Blue cover closed on a garden pool' },
+  { img: 'img/spain.webp', place: 'Spain', alt: 'Blue cover on a pool beside a terrace with a sea view' },
+  { img: 'img/hainan.webp', place: 'Hainan, China', alt: 'White cover closed on a courtyard pool' }
+];
+var PRODUCTS = ['Automatic pool covers', 'Solar heating', 'Salt chlorinators'].concat(MORE.map((m) => m.name));
+/* keep a number and its unit on one line */
+var tight = (t) => t.replace(/(\d) (m|mm|kW|m²)(?![\w²])/g, '$1\u00a0$2').replace(/ × /g, '\u00a0×\u00a0');
+class HomePage extends DCLogic {
+  constructor(props) { super(props); this.state = { want: [], copied: 0 }; this.quoteRef = (el) => { this.quote = el; }; }
+  fromShared() { /* no pool size on this page */ }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  copyText(text) { var done = (ok) => { this.setState({ copied: ok ? 1 : 2 }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ copied: 0 }), 2600); }; try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (err) { done(false); } }
+  add(name) { if (this.state.want.indexOf(name) < 0) this.setState({ want: this.state.want.concat(name) }); }
+  renderVals() {
+    var s = this.state, buyer = this.buyer(s, ''), want = PRODUCTS.filter((n) => s.want.indexOf(n) >= 0), note = (s.note || '').trim();
+    var body = 'Hello,\n\nPlease quote for:\n' + ['Products: ' + (want.join(', ') || 'not chosen yet'), told('Country or region', SHARED.country, SHARED.country), 'Company: ' + SHARED.company.trim(), 'Pool size, quantity or questions: ' + note].join('\n') + '\n';
+    return Object.assign(buyer, {
+      quoteRef: this.quoteRef, toQuote: () => this.quote.scrollIntoView(),
+      places: PLACES.map((p) => ({ name: p.name, href: '#' + p.to, cls: 'spot at-' + p.at, css: 'left: ' + p.x + '%; top: ' + p.y + '%' })),
+      also: MORE.map((m) => ({ name: m.name, href: '#' + m.id })),
+      more: MORE.map((m) => ({ id: m.id, img: m.img, name: m.name, alt: m.alt, text: tight(m.text), ask: () => this.add(m.name) })), jobs: JOBS,
+      products: PRODUCTS.map((n) => ({ name: n, on: s.want.indexOf(n) >= 0, pick: () => this.setState({ want: s.want.indexOf(n) >= 0 ? this.state.want.filter((z) => z !== n) : this.state.want.concat(n) }) })),
+      note: s.note || '', setNote: (e) => this.setState({ note: e.target.value }), copyLabel: s.copied === 1 ? 'Request copied' : s.copied === 2 ? 'Copy was blocked' : 'Copy the text',
+      chat: 'https://wa.me/8613612818132?text=' + encodeURIComponent(body), mail: 'mailto:monica@poolmaxpool.com?subject=' + encodeURIComponent('Quote: ' + (want.join(', ') || 'pool equipment')) + '&body=' + encodeURIComponent(body), copy: () => this.copyText(body)
+    });
+  }
+}
+VIEWS.home = HomePage;
+})();
